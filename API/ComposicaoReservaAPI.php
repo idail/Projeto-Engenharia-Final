@@ -100,6 +100,23 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
 
             echo json_encode($resultado_alterar_servico_composicao);
         }
+    }else if($processo_composicao_reserva === "inserir_composicao_servico_orcamento_reserva")
+    {
+        $recebe_descricao_composicao_orcamento_servico = $dados["valor_descricao_composicao_orcamento_servico"];
+        $recebe_sigla_unidade_medida_composicao_orcamento_servico = $dados["valor_sigla_unidade_medida_composicao_orcamento_servico"];
+        $recebe_quantidade_composicao_orcamento_servico = $dados["valor_quantidade_composicao_orcamento_servico"];
+        $recebe_preco_unitario_composicao_orcamento_servico = $dados["valor_preco_unitario_composicao_orcamento_servico"];
+        $recebe_total_composicao_orcamento_servico = $dados["valor_total_composicao_orcamento_servico"];
+
+        $recebe_codigo_auxiliar_servico_composicao_orcamento = $dados["valor_codigo_servico_auxiliar_composicao_orcamento"];
+
+        $recebe_codigo_servico_composicao_orcamento = $dados["valor_codigo_servico_composicao_orcamento"];
+
+        $resultado_cadastro_composicao_orcamento_servico = $composicao_reserva_controladora->cadastrarComposicaoVindaOrcamentoReserva($recebe_descricao_composicao_orcamento_servico,$recebe_sigla_unidade_medida_composicao_orcamento_servico,
+        $recebe_quantidade_composicao_orcamento_servico,$recebe_preco_unitario_composicao_orcamento_servico,$recebe_total_composicao_orcamento_servico
+        ,"","",$recebe_codigo_auxiliar_servico_composicao_orcamento,$recebe_codigo_servico_composicao_orcamento);
+
+        echo json_encode($resultado_cadastro_composicao_orcamento_servico);
     }
 
     // $processo_composicao_reserva = $_POST["processo_composicao_reserva"];
