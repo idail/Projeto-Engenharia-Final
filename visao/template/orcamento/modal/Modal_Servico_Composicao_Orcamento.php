@@ -1,5 +1,21 @@
+<style>
+    #modal-informacoes-servico-composicao-orcamento-especifico .modal-dialog {
+        max-height: 95vh;
+    }
+
+    #modal-informacoes-servico-composicao-orcamento-especifico .modal-content {
+        max-height: 95vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #modal-informacoes-servico-composicao-orcamento-especifico .modal-body {
+        overflow-y: auto !important;
+        flex: 1 1 auto;
+    }
+</style>
 <div id="modal-informacoes-servico-composicao-orcamento-especifico" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="dark-header-modalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header modal-colored-header bg-dark">
                 <h4 class="modal-title" id="dark-header-modalLabel">Composição Especifica</h4>
