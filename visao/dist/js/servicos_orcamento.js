@@ -1,0 +1,18 @@
+$(document).ready(function(){
+    $("#exibi-mensagem-servico-quando-inserido-reserva").hide();
+    $("#exibi-mensagem-servico-quando-alterado").hide();
+    $("#exibi-mensagem-erro-inserir-servico-reserva").hide();
+    $("#exibi-mensagem-erro-alterar-servico-reserva").hide();
+    $("#exibi-mensagem-erro-ao-buscar-servico-reserva").hide();
+    $("#exibi-mensagem-composicao-inserida-reserva").hide();
+    $("#exibi-mensagem-composicao-excluida-reserva").hide();
+    $("#exibi-mensagem-falha-ao-excluir-composicao-reserva").hide();
+    $("#exibi-mensagem-composicao-alterada-reserva").hide();
+    $("#exibi-mensagem-falha-composicao-alterada-reserva").hide();
+    $("#exibi-mensagem-falha-inserir-composicao-reserva").hide();
+    $("#exibi-mensagem-falha-ao-buscar-composicao-reserva").hide();
+    $("#exibi-mensagem-falha-ao-buscar-insumo-servico-para-composicao-reserva").hide();
+    $("#exibi-mensagem-falha-ao-buscar-insumo-servico-para-alteracao-composicao-reserva").hide();
+    $("#servico-excluido-reserva").hide();
+    $("#falha-excluir-servico-reserva").hide();
+});

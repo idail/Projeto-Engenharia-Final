@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projeto Controle Engenharia</title>
+    <link href="../dist/css/style.min.css" rel="stylesheet">
+
+    <style>
+        /* Mantém a imagem de fundo sempre cobrindo a tela */
+        .auth-wrapper {
+    min-height: 100vh;
+    /* background: url(../assets/images/big/auth-bg.jpg) no-repeat center center; */
+    /* background-size: cover; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+        /* Caixa de login */
+        .auth-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 420px; /* limite no desktop */
+            padding: 25px;
+        }
+
+        /* Logo */
+        .auth-box img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            .auth-box {
+                max-width: 95%;
+                margin: 15px;
+            }
+
+            .auth-box img {
+                max-width: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="auth-wrapper">
+            <div class="auth-box">
+                <div class="text-center">
+                    <img src="../template/imagens/logo_rd_construcoes_engenharia.jpg" alt="RD Construções">
+                </div>
+                <h2 class="mt-3 text-center">Acesse o Sistema</h2>
+                <p class="text-center">Digite seu usuário e senha para acessar o sistema</p>
+
+                <form class="mt-4">
+                    <div class="form-group">
+                        <label class="text-dark" for="usuario">Usuário</label>
+                        <input class="form-control" id="usuario" type="text" placeholder="Digite seu usuário">
+                    </div>
+                    <div class="form-group">
+                        <label class="text-dark" for="senha">Senha</label>
+                        <input class="form-control" id="senha" type="password" placeholder="Digite sua senha">
+                    </div>
+                    <button type="button" id="acesso" class="btn btn-dark btn-block">Acessar</button>
+                </form>
+
+                <div class="alert alert-danger mt-3 d-none" id="mensagem-erro-ao-logar" role="alert">
+                    <span id="corpo-mensagem-erro-ao-logar"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="../assets/libs/popper.js/dist/umd/popper.min.js"></script>
+    <script src="../assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../dist/js/acesso.js"></script>
+    <script>
+        $(".preloader ").fadeOut();
+    </script>
+</body>
+
+</html>

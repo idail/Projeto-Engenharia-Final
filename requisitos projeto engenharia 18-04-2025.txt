@@ -1,0 +1,11 @@
+Requisitos 18/04/2025
+1 - Verificar se a tabela EAP esta correta
+2 - Pedir para o Henrique mostrar como esta as telas de insumos, servicos na parte reserva do sienge e a busca para ver os registros localizados, e confirmar que os registros reservados não são os das tabelas
+3 - Mostrar as opções de menu acima
+4 - Mostrar o cadastramento das etapas e do serviço
+5 - Mostrar a planilha de obras
+6 - Verificar após o orçamento o relatorio a ser implementando e o quanto falta
+
+
+Valor - 1.000.000,0000
+nos relatorios sao apenas duas casas 1.000.000,00

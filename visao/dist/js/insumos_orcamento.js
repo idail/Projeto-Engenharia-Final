@@ -1,0 +1,17 @@
+$(document).ready(function(e){
+    $("#exibi-mensagem-insumo-quando-inserido-reserva").hide();
+    $("#exibi-mensagem-insumo-quando-alterado-reserva").hide();
+    $("#exibi-mensagem-erro-inserir-insumo-reserva").hide();
+    $("#exibi-mensagem-erro-buscar-insumo-alteracao-reserva").hide();
+    $("#exibi-mensagem-detalhe-preco-quando-excluido-reserva").hide();
+    $("#exibi-mensagem-falha-ao-excluir-precos-detalhes-reserva").hide();
+    $("#exibi-mensagem-detalhe-preco-quando-inserido-reserva").hide();
+    $("#exibi-mensagem-detalhe-preco-quando-alterado-reserva").hide();
+    $("#exibi-mensagem-falha-ao-alterar-detalhes-precos-reserva").hide();
+    $("#exibi-mensagem-falha-ao-inserir-detalhes-precos-reserva").hide();
+    $("#exibi-mensagem-falha-ao-buscar-detalhes-precos-reserva").hide();
+    $("#exibi-mensagem-preencher-campo-preco-reserva").hide();
+    $("#exibi-mensagem-preencher-campo-vazio-busca-insumos-reserva").hide();
+    $("#insumo-excluido-reserva").hide();
+    $("#falha-excluir-insumo-reserva").hide();
+});

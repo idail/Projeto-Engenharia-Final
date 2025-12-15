@@ -1,0 +1,79 @@
+<style>
+    #modal-exibi-tabela-servico-composicao-orcamento {
+        z-index: 1060;
+        /* Maior que a modal principal */
+    }
+
+    #modal-exibi-tabela-servico-composicao-orcamento .modal-backdrop {
+        z-index: 1055;
+        /* Garante que o backdrop fique abaixo da modal filha */
+    }
+
+    #modal-busca-servico-composicao-orcamento {
+        z-index: 1050;
+        /* Modal principal */
+    }
+
+    #modal-busca-servico-composicao-orcamento .modal-backdrop {
+        z-index: 1045;
+        /* Backdrop da modal principal */
+    }
+</style>
+<!-- Modal para EXIBIR Tabelas de Insumos -->
+<div id="modal-exibi-tabela-servico-composicao-orcamento" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="nova-modal-label" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-colored-header bg-dark">
+                <h4 class="modal-title" id="dark-header-modalLabel">Selecionar Tabelas</h4>
+                <button type="button" class="close" onclick="$('#modal-exibi-tabela-servico-composicao-orcamento').modal('hide');" aria-label="Fechar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0 mb-4">Lista de Tabelas</h5>
+                <div class="row">
+                    <div class="form-group col-lg-8 col-12">
+                        <label for="exampleFormControlSelect1" class="mt-0">Informe a pesquisa:</label>
+                        <input type="text" class="form-control" placeholder="Nome da Tabela" id="filtro-tabela-servico-composicao-orcamento">
+                    </div>
+                    <div class="form-group mb-4 col-lg-4 col-5">
+                        <label for="exampleFormControlSelect1" class="mt-0">Filtrar por:</label>
+                        <select class="form-control" id="filtro-selecionado-tabela-servico-composicao-orcamento">
+                            <option value="todos">Todos</option>
+                            <option value="numero">Número</option>
+                            <option value="nome">Nome Tabela</option>
+                        </select>
+                    </div>
+                    <div class="form-group ml-4 col-lg-11 col-11">
+                        <button type="button" class="btn btn-light ml-2 alinha-botoes-pesquisa-modais" id="limpar-filtros-tabelas-servico-composicao-orcamento">Limpar</button>
+                        <button type="button" class="btn btn-dark alinha-botoes-pesquisa-modais" id="filtrar-tabelas-servico-composicao-orcamento">Pesquisar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive mt-3">
+                <table class="table table-bordered table-responsive-lg">
+                    <thead>
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Número</th>
+                            <th scope="col">Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exibi-tabelas-servico-composicao-orcamento">
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-danger" id="mensagem-falha-busca-tabelas-servico-composicao-orcamento" role="alert">
+                <span id="corpo-mensagem-falha-busca-tabelas-servico-composicao-orcamento"></span>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" onclick="$('#modal-exibi-tabela-servico-composicao-orcamento').modal('hide');">Fechar</button>
+                <button type="button" class="btn btn-dark" id="selecao-tabela-servico-composicao-orcamento">Selecionar</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

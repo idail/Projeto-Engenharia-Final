@@ -1,0 +1,70 @@
+<?php
+//é importado a classe unidademedidacontroladora.php
+require("../controladora/ControleRegistroReservaControladora.php");
+//O valor diz aos navegadores para permitir que o código de solicitação de qualquer origem acesse o recurso
+header('Access-Control-Allow-Origin: *');
+//Especifica um ou mais métodos permitidos ao acessar um recurso em resposta a uma solicitação de comprovação
+header("Access-Control-Allow-Methods: POST , GET");
+
+$controle_registro_reserva_controladora = new ControleRegistroReservaControladora();
+
+if($_SERVER["REQUEST_METHOD"] === "POST")
+{
+    $processo_controle_registro_reserva = $_POST["processo_controle_registro_reserva"];
+
+    $recebe_gravar_registros_tabela_reserva = $_POST["valor_gravacao_registros_reserva"];
+
+    $recebe_gravacao_registros_reserva_convertido_booleana = filter_var($recebe_gravar_registros_tabela_reserva,FILTER_VALIDATE_BOOL);
+
+    if($recebe_gravacao_registros_reserva_convertido_booleana === false)
+    {
+        if($processo_controle_registro_reserva === "inserir_controle_registro_reserva")
+        {
+            $recebe_codigo_obra_orcamento_registro_reserva = $_POST["valor_codigo_obra_orcamento"];
+
+            $recebe_tipo_nivel_registro_reserva = $_POST["valor_tipo_nivel_orcamento"];
+
+            $recebe_codigo_unidade_construtiva_registro_reserva = $_POST["valor_codigo_unidade_construtiva_registro_reserva"];
+
+            $recebe_nome_unidade_construtiva_registro_reserva = $_POST["valor_nome_unidade_construtiva_registro_reserva"];
+
+            $recebe_gravacao_registros_reserva_convertido_booleana = true;
+
+            $resultado_cadastro_registro_reserva = 
+            $controle_registro_reserva_controladora->cadastroControleRegistroReserva($recebe_gravacao_registros_reserva_convertido_booleana,
+            $recebe_codigo_obra_orcamento_registro_reserva,
+            $recebe_codigo_unidade_construtiva_registro_reserva,$recebe_tipo_nivel_registro_reserva,$recebe_nome_unidade_construtiva_registro_reserva);
+
+            echo json_encode($resultado_cadastro_registro_reserva);
+        }
+    }else{
+        if($processo_controle_registro_reserva === "atualizar_controle_registro_reserva_apos_atualizar_orcamento")
+        {
+            $recebe_codigo_obra_atualizar_registro_reserva = $_POST["valor_codigo_obra_atualizar_registro_reserva"];
+
+            $recebe_codigo_unidade_construtiva_atualizar_registro_reserva = $_POST["valor_codigo_unidade_construtiva_atualizar_registro_reserva"];
+
+            $resultado_atualizar_registro_reserva_apos_atualizar_orcamento = 
+            $controle_registro_reserva_controladora->atualizaRegistroReserva(0,$recebe_codigo_obra_atualizar_registro_reserva,$recebe_codigo_unidade_construtiva_atualizar_registro_reserva);
+            echo json_encode($resultado_atualizar_registro_reserva_apos_atualizar_orcamento);
+        }
+    }
+}else if($_SERVER["REQUEST_METHOD"] === "GET")
+{
+    $processo_controle_registro_reserva = $_GET["processo_controle_registro_reserva"];
+
+    if($processo_controle_registro_reserva === "controle_registro_reserva")
+    {
+        $recebe_codigo_obra_orcamento_registro_reserva = $_GET["valor_codigo_obra_orcamento_registro_reserva"];
+
+        $recebe_codigo_unidade_construtiva_registro_reserva = $_GET["valor_codigo_unidade_construtiva_registro_reserva"];
+
+        $recebe_nome_unidade_construtiva_registro_reserva = $_GET["valor_nome_unidade_construtiva_registro_reserva"];
+
+        $resultado_controle_registro_reserva = $controle_registro_reserva_controladora->controleRegistroReserva($recebe_codigo_obra_orcamento_registro_reserva,
+        $recebe_codigo_unidade_construtiva_registro_reserva,$recebe_nome_unidade_construtiva_registro_reserva);
+
+        echo json_encode($resultado_controle_registro_reserva);
+    }
+}
+?>
