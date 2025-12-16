@@ -1799,6 +1799,7 @@ $("#selecao-obra-atualiza-orcamento").click(function (e) {
       debugger;
       if (indice === 0) {
         $("#codigo-obra-atualiza-orcamento").val(valor);
+        carregarUnidadesConstrutivas(valor);
       } else {
         $("#nome-obra-atualiza-orcamento").val(valor);
       }
@@ -1807,6 +1808,256 @@ $("#selecao-obra-atualiza-orcamento").click(function (e) {
 
   });
 });
+
+// function carregarUnidadesConstrutivas(codigoObra) {
+//   $.ajax({
+//     url: "../../API/UnidadeConstrutivaAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_unidade_construtiva: "buscar_unidades_construtiva",
+//       valor_filtro_unidade_construtiva: "todos",
+//       valor_nome_unidade_construtiva: "todos",
+//       valor_codigo_obra: codigoObra
+//     },
+//     success: function (retorno) {
+//       debugger;
+//       let select = $("#unidades-construtivas-atualiza-orcamento");
+//       select.html("");
+
+//       if (retorno.length === 0) {
+//         select.append("<option value=''>Nenhuma unidade encontrada</option>");
+//         return;
+//       }
+
+//       retorno.forEach(function (item) {
+//         select.append(
+//           "<option value='" + item.codigo_unidade_construtiva + "'>" +
+//           item.codigo_unidade_construtiva + " - " +
+//           item.nome_unidade_construtiva +
+//           "</option>"
+//         );
+//       });
+//     },
+//     error: function () {
+//       alert("Erro ao buscar unidades construtivas");
+//     }
+//   });
+// }
+
+function carregarUnidadesConstrutivas(codigoObra) {
+  $.ajax({
+    url: "../../API/UnidadeConstrutivaAPI.php",
+    type: "get",
+    dataType: "json",
+    data: {
+      processo_unidade_construtiva: "buscar_unidades_construtiva",
+      valor_filtro_unidade_construtiva: "todos",
+      valor_nome_unidade_construtiva: "todos",
+      valor_codigo_obra: codigoObra
+    },
+    success: function (retorno) {
+
+      let select = $("#unidades-construtivas-atualiza-orcamento");
+      select.html("");
+
+      if (retorno.length === 0) {
+        select.append("<option value=''>Nenhuma unidade encontrada</option>");
+        return;
+      }
+
+      retorno.forEach(function (item) {
+        select.append(
+          "<option " +
+          "value='" + item.codigo_unidade_construtiva + "' " +
+          "data-nome='" + item.nome_unidade_construtiva + "'" +
+          ">" +
+          item.codigo_unidade_construtiva + " - " +
+          item.nome_unidade_construtiva +
+          "</option>"
+        );
+      });
+    },
+    error: function () {
+      alert("Erro ao buscar unidades construtivas");
+    }
+  });
+}
+
+function obterUnidadesSelecionadas() {
+  debugger;
+  let unidades = [];
+
+  $("#unidades-construtivas-atualiza-orcamento option:selected").each(function () {
+    let valor = $(this).val(); // código
+    let texto = $(this).text(); // "codigo - nome"
+
+    let partes = texto.split(" - ");
+    let nome = partes.slice(1).join(" -"); // garante nomes com "-"
+
+    unidades.push({
+      codigo: valor,
+      nome: nome
+    });
+  });
+
+  return unidades;
+}
+
+
+
+// $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
+
+//   let unidadesSelecionadas = $(this).val();
+
+//   let selectOrcamentos = $("#orcamentos-atualiza-orcamento");
+
+//   selectOrcamentos.prop("disabled", true);
+//   selectOrcamentos.html("<option>Carregando orçamentos...</option>");
+
+//   if (!unidadesSelecionadas || unidadesSelecionadas.length === 0) {
+//     selectOrcamentos.html("<option>Selecione a(s) unidade(s) construtiva(s)</option>");
+//     return;
+//   }
+
+//   $.ajax({
+//     url: "../../API/ControleRegistroReservaAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_controle_registro_reserva: "controle_registro_reserva",
+//       valor_codigo_obra_orcamento_registro_reserva:
+//         recebe_codigo_obra_atualiza_orcamento,
+//       valor_codigo_unidade_construtiva_registro_reserva:
+//         recebe_codigo_unidade_construtiva_atualiza_orcamento,
+//       valor_nome_unidade_construtiva_registro_reserva: recebe_nome_unidade_construtiva_atualiza_orcamento,
+//     },
+//     success: function (retorno_registro_reserva) {
+
+//     },
+//     error: function (xhr, status, error) {
+//       console.log(error);
+//     },
+//   });
+// });
+
+$("#unidades-construtivas-atualiza-orcamento").on("change", function () {
+  debugger;
+
+  let unidadesSelecionadas = obterUnidadesSelecionadas();
+
+  let selectOrcamentos = $("#orcamentos-atualiza-orcamento");
+
+  selectOrcamentos.prop("disabled", true);
+  selectOrcamentos.html("<option>Carregando orçamentos...</option>");
+
+  if (!unidadesSelecionadas || unidadesSelecionadas.length === 0) {
+    selectOrcamentos.html("<option>Selecione a(s) unidade(s) construtiva(s)</option>");
+    return;
+  }
+
+  // separa em arrays (como o PHP espera)
+  let codigosUnidades = [];
+  let nomesUnidades = [];
+
+  unidadesSelecionadas.forEach(function (item) {
+    codigosUnidades.push(item.codigo);
+    nomesUnidades.push(item.nome);
+  });
+
+  $.ajax({
+    url: "../../API/ControleRegistroReservaAPI.php",
+    type: "get",
+    dataType: "json",
+    data: {
+      processo_controle_registro_reserva: "controle_registro_reserva_lote",
+      valor_codigo_obra_orcamento_registro_reserva:
+        $("#codigo-obra-atualiza-orcamento").val(),
+      "valor_codigo_unidade_construtiva_registro_reserva[]":
+        codigosUnidades,
+      "valor_nome_unidade_construtiva_registro_reserva[]":
+        nomesUnidades
+    },
+    success: function (retorno_registro_reserva) {
+      debugger;
+
+      console.log(retorno_registro_reserva);
+
+      // Agora, extrair os dados para a próxima requisição
+      var unidadesNomes = [];
+      retorno_registro_reserva.forEach(function (item) {
+        unidadesNomes.push(item.nome_unidade_construtiva_registro_reserva);
+      });
+
+      // Fazer a segunda requisição AJAX para buscar os orçamentos
+      $.ajax({
+        url: "../../API/OrcamentoAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_orcamento: "buscar_orcamentos_reserva_atualizar_orcamento",
+          valor_codigo_obra_orcamento_registro_reserva: $("#codigo-obra-atualiza-orcamento").val(),
+          "valor_nome_unidade_construtiva_registro_reserva[]": unidadesNomes
+        },
+        success: function (retorno_orcamentos_reserva) {
+          debugger;
+          console.log(retorno_orcamentos_reserva);
+
+          const select = document.getElementById("orcamentos-atualiza-orcamento");
+
+          // 1️⃣ Habilita primeiro
+          select.disabled = false;
+
+          // 2️⃣ Remove TODAS as opções corretamente
+          while (select.options.length > 0) {
+            select.remove(0);
+          }
+
+          // 3️⃣ (Opcional) option informativa
+          const optionPadrao = document.createElement("option");
+          optionPadrao.text = "Selecione a(s) unidade(s) construtiva(s)";
+          optionPadrao.disabled = true;
+          optionPadrao.selected = true;
+          select.add(optionPadrao);
+
+          // 4️⃣ Popula com os dados reais
+          retorno_orcamentos_reserva.forEach(function (item) {
+
+            const option = document.createElement("option");
+
+            option.value = item.codigo_orcamento_reserva;
+            option.text = item.nome_unidade_construtiva_orcamento_reserva;
+
+            option.dataset.codigoObra = item.codigo_obra_orcamento_reserva;
+            option.dataset.nomeUnidade = item.nome_unidade_construtiva_orcamento_reserva;
+
+            select.add(option);
+          });
+
+          // Aqui você pode processar os dados de orçamentos, por exemplo:
+          // - Exibir orçamentos em uma tabela
+          // - Mostrar mensagens de alerta ou atualizações
+          // - Liberar/permitir ações de atualização, conforme necessário
+
+        },
+        error: function (xhr, status, error) {
+          console.log("Erro na requisição de orçamentos: ", error);
+        }
+      });
+
+      // aqui depois você pode:
+      // - bloquear unidades sem controle
+      // - liberar orçamentos
+      // - mostrar alerta
+    },
+    error: function (xhr, status, error) {
+      console.log(error);
+    }
+  });
+});
+
+
+
 
 $(document).on("click", "#modal-obra-importar-revit", function (e) {
   e.preventDefault();
@@ -1976,282 +2227,302 @@ $("#selecao-obra-atualiza-quantitativos").click(function (e) {
   });
 });
 
-$(document).on("click", "#modal-unidade-construtiva-atualiza-orcamento", function (e) {
-  e.preventDefault();
+// $(document).on("click", "#modal-unidade-construtiva-atualiza-orcamento", function (e) {
+//   e.preventDefault();
 
-  debugger;
+//   debugger;
 
-  let recebe_codigo_obra_atualiza_orcamento = $("#codigo-obra-atualiza-orcamento").val();
+//   let recebe_codigo_obra_atualiza_orcamento = $("#codigo-obra-atualiza-orcamento").val();
 
-  if (recebe_codigo_obra_atualiza_orcamento === "") {
-    $("#corpo-mensagem-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").html(
-      "Favor selecionar a obra que deseja criar a unidade construtiva"
-    );
-    $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").show();
-    $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").fadeOut(
-      4000
-    );
-  } else {
-    $.ajax({
-      url: "../../API/UnidadeConstrutivaAPI.php",
-      type: "get",
-      dataType: "json",
-      data: {
-        processo_unidade_construtiva: "buscar_unidades_construtiva",
-        valor_filtro_unidade_construtiva: "todos",
-        valor_nome_unidade_construtiva: "todos",
-        valor_codigo_obra: recebe_codigo_obra_atualiza_orcamento,
-      },
-      success: function (retorno_unidade_construtiva) {
-        debugger;
+//   if (recebe_codigo_obra_atualiza_orcamento === "") {
+//     $("#corpo-mensagem-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").html(
+//       "Favor selecionar a obra que deseja criar a unidade construtiva"
+//     );
+//     $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").show();
+//     $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").fadeOut(
+//       4000
+//     );
+//   } else {
+//     $.ajax({
+//       url: "../../API/UnidadeConstrutivaAPI.php",
+//       type: "get",
+//       dataType: "json",
+//       data: {
+//         processo_unidade_construtiva: "buscar_unidades_construtiva",
+//         valor_filtro_unidade_construtiva: "todos",
+//         valor_nome_unidade_construtiva: "todos",
+//         valor_codigo_obra: recebe_codigo_obra_atualiza_orcamento,
+//       },
+//       success: function (retorno_unidade_construtiva) {
+//         debugger;
 
-        console.log(retorno_unidade_construtiva);
+//         console.log(retorno_unidade_construtiva);
 
-        recebe_tabela_unidade_construtiva = document.querySelector(
-          "#exibi-unidade-construtiva-atualiza-orcamento"
-        );
+//         recebe_tabela_unidade_construtiva = document.querySelector(
+//           "#exibi-unidade-construtiva-atualiza-orcamento"
+//         );
 
-        if (retorno_unidade_construtiva.length > 0) {
-          $("#exibi-unidade-construtiva-atualiza-orcamento").html("");
-          for (
-            let unidades_construtivas = 0;
-            unidades_construtivas < retorno_unidade_construtiva.length;
-            unidades_construtivas++
-          ) {
-            recebe_tabela_unidade_construtiva.innerHTML +=
-              "<tr>" +
-              "<td><input type='checkbox' name='valor_unidade_construtiva_atualiza_orcamento' id='valor-unidade-construtiva-atualiza-orcamento' value='" +
-              retorno_unidade_construtiva[unidades_construtivas]
-                .codigo_unidade_construtiva +
-              " - " +
-              retorno_unidade_construtiva[unidades_construtivas]
-                .nome_unidade_construtiva +
-              "'></td>" +
-              "<td>" + // Coluna expandida para input
-              "<div class='d-flex align-items-center'>" +
-              retorno_unidade_construtiva[unidades_construtivas]
-                .codigo_unidade_construtiva +
-              "</div>" +
-              "</td>" +
-              "<td>" + // Coluna expandida para input
-              "<div class='d-flex align-items-center'>" +
-              retorno_unidade_construtiva[unidades_construtivas]
-                .nome_unidade_construtiva +
-              "</div>" +
-              "</td>" +
-              "</tr>";
-          }
-          $("#exibi-unidade-construtiva-atualiza-orcamento").append(
-            recebe_tabela_unidade_construtiva
-          );
+//         if (retorno_unidade_construtiva.length > 0) {
+//           $("#exibi-unidade-construtiva-atualiza-orcamento").html("");
+//           // for (
+//           //   let unidades_construtivas = 0;
+//           //   unidades_construtivas < retorno_unidade_construtiva.length;
+//           //   unidades_construtivas++
+//           // ) {
+//           //   recebe_tabela_unidade_construtiva.innerHTML +=
+//           //     "<tr>" +
+//           //     "<td><input type='checkbox' name='valor_unidade_construtiva_atualiza_orcamento' id='valor-unidade-construtiva-atualiza-orcamento' value='" +
+//           //     retorno_unidade_construtiva[unidades_construtivas]
+//           //       .codigo_unidade_construtiva +
+//           //     " - " +
+//           //     retorno_unidade_construtiva[unidades_construtivas]
+//           //       .nome_unidade_construtiva +
+//           //     "'></td>" +
+//           //     "<td>" + // Coluna expandida para input
+//           //     "<div class='d-flex align-items-center'>" +
+//           //     retorno_unidade_construtiva[unidades_construtivas]
+//           //       .codigo_unidade_construtiva +
+//           //     "</div>" +
+//           //     "</td>" +
+//           //     "<td>" + // Coluna expandida para input
+//           //     "<div class='d-flex align-items-center'>" +
+//           //     retorno_unidade_construtiva[unidades_construtivas]
+//           //       .nome_unidade_construtiva +
+//           //     "</div>" +
+//           //     "</td>" +
+//           //     "</tr>";
+//           // }
+//           for (let i = 0; i < retorno_unidade_construtiva.length; i++) {
+//             recebe_tabela_unidade_construtiva.innerHTML +=
+//               "<tr>" +
+//               "<td>" +
+//               "<input type='checkbox' " +
+//               "name='valor_unidade_construtiva_atualiza_orcamento[]' " +
+//               "class='chk-unidade-construtiva' " +
+//               "value='" +
+//               retorno_unidade_construtiva[i].codigo_unidade_construtiva +
+//               "'>" +
+//               "</td>" +
+//               "<td>" +
+//               retorno_unidade_construtiva[i].codigo_unidade_construtiva +
+//               "</td>" +
+//               "<td>" +
+//               retorno_unidade_construtiva[i].nome_unidade_construtiva +
+//               "</td>" +
+//               "</tr>";
+//           }
 
-          // gerarOrcamento(
-          //   recebe_tabela_unidade_construtiva,
-          //   linhaContagemUnidadeConstrutiva
-          // );
+//           $("#exibi-unidade-construtiva-atualiza-orcamento").append(
+//             recebe_tabela_unidade_construtiva
+//           );
 
-          $("#modal-exibi-unidade-construtiva-atualiza-orcamento").modal("show");
-        } else {
-          $("#exibi-unidade-construtiva-atualiza-orcamento").append(
-            "<tr><td colspan='3'>Nenhum registro localizado</td></tr>"
-          );
-        }
-      },
-      error: function (xhr, status, error) {
-        $("#corpo-mensagem-falha-busca-unidade-construtiva-atualiza-orcament").html("Erro ao buscar unidades construtivas:" + error);
-        $("#mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").show().fadeOut(4000);
-      },
-    });
-  }
-});
+//           // gerarOrcamento(
+//           //   recebe_tabela_unidade_construtiva,
+//           //   linhaContagemUnidadeConstrutiva
+//           // );
 
-$("#filtro-selecionado-unidade-construtiva-atualiza-orcamento").change(function (e) {
-  e.preventDefault();
+//           $("#modal-exibi-unidade-construtiva-atualiza-orcamento").modal("show");
+//         } else {
+//           $("#exibi-unidade-construtiva-atualiza-orcamento").append(
+//             "<tr><td colspan='3'>Nenhum registro localizado</td></tr>"
+//           );
+//         }
+//       },
+//       error: function (xhr, status, error) {
+//         $("#corpo-mensagem-falha-busca-unidade-construtiva-atualiza-orcament").html("Erro ao buscar unidades construtivas:" + error);
+//         $("#mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").show().fadeOut(4000);
+//       },
+//     });
+//   }
+// });
 
-  debugger;
+// $("#filtro-selecionado-unidade-construtiva-atualiza-orcamento").change(function (e) {
+//   e.preventDefault();
 
-  let recebe_filtro_obra_planilha_obra = $(
-    "#filtro-selecionado-unidade-construtiva-atualiza-orcamento"
-  ).val();
+//   debugger;
 
-  if (recebe_filtro_obra_planilha_obra === "selecione")
-    $("#valor-filtro-unidade-construtiva-atualiza-orcamento").prop("disabled", true);
-  else if (recebe_filtro_obra_planilha_obra === "todos")
-    $("#valor-filtro-unidade-construtiva-atualiza-orcamento").prop("disabled", true);
-  else
-    $("#valor-filtro-unidade-construtiva-atualiza-orcamento").prop(
-      "disabled",
-      false
-    );
-});
+//   let recebe_filtro_obra_planilha_obra = $(
+//     "#filtro-selecionado-unidade-construtiva-atualiza-orcamento"
+//   ).val();
 
-let recebe_filtro_unidade_construtiva_atualiza_orcamento;
-let recebe_valor_filtro_unidade_construtiva_atualiza_orcamento;
-$("#filtrar-unidade-construtiva-atualiza-orcamento").click(function (e) {
-  e.preventDefault();
+//   if (recebe_filtro_obra_planilha_obra === "selecione")
+//     $("#valor-filtro-unidade-construtiva-atualiza-orcamento").prop("disabled", true);
+//   else if (recebe_filtro_obra_planilha_obra === "todos")
+//     $("#valor-filtro-unidade-construtiva-atualiza-orcamento").prop("disabled", true);
+//   else
+//     $("#valor-filtro-unidade-construtiva-atualiza-orcamento").prop(
+//       "disabled",
+//       false
+//     );
+// });
 
-  debugger;
+// let recebe_filtro_unidade_construtiva_atualiza_orcamento;
+// let recebe_valor_filtro_unidade_construtiva_atualiza_orcamento;
+// $("#filtrar-unidade-construtiva-atualiza-orcamento").click(function (e) {
+//   e.preventDefault();
 
-  recebe_filtro_unidade_construtiva_atualiza_orcamento = $(
-    "#filtro-selecionado-unidade-construtiva-atualiza-orcamento"
-  ).val();
-  recebe_valor_filtro_unidade_construtiva_atualiza_orcamento = $(
-    "#valor-filtro-unidade-construtiva-atualiza-orcamento"
-  ).val();
+//   debugger;
 
-  if (
-    recebe_filtro_unidade_construtiva_atualiza_orcamento ===
-    "nome_unidade_construtiva" &&
-    recebe_valor_filtro_unidade_construtiva_atualiza_orcamento === ""
-  ) {
-    $(
-      "#corpo-mensagem-campo-vazio-busca-unidade-construtiva-planilha-obra"
-    ).html("Favor informar o nome da obra para pesquisa");
-    $(
-      "#mensagem-falha-campo-vazio-busca-unidade-construtiva-planilha-obra"
-    ).show();
-    $(
-      "#mensagem-falha-campo-vazio-busca-unidade-construtiva-planilha-obra"
-    ).fadeOut(4000);
-  } else if (recebe_filtro_unidade_construtiva_atualiza_orcamento === "selecione") {
-    recebe_valor_filtro_unidade_construtiva_atualiza_orcamento = "todos";
-    buscar_unidades_construtivas_atualiza_orcamento(e);
-  } else if (recebe_filtro_unidade_construtiva_atualiza_orcamento === "todos") {
-    recebe_valor_filtro_unidade_construtiva_atualiza_orcamento = "todos";
-    buscar_unidades_construtivas_atualiza_orcamento(e);
-  } else {
-    buscar_unidades_construtivas_atualiza_orcamento(e);
-  }
-});
+//   recebe_filtro_unidade_construtiva_atualiza_orcamento = $(
+//     "#filtro-selecionado-unidade-construtiva-atualiza-orcamento"
+//   ).val();
+//   recebe_valor_filtro_unidade_construtiva_atualiza_orcamento = $(
+//     "#valor-filtro-unidade-construtiva-atualiza-orcamento"
+//   ).val();
 
-function buscar_unidades_construtivas_atualiza_orcamento(e) {
-  e.preventDefault();
+//   if (
+//     recebe_filtro_unidade_construtiva_atualiza_orcamento ===
+//     "nome_unidade_construtiva" &&
+//     recebe_valor_filtro_unidade_construtiva_atualiza_orcamento === ""
+//   ) {
+//     $(
+//       "#corpo-mensagem-campo-vazio-busca-unidade-construtiva-planilha-obra"
+//     ).html("Favor informar o nome da obra para pesquisa");
+//     $(
+//       "#mensagem-falha-campo-vazio-busca-unidade-construtiva-planilha-obra"
+//     ).show();
+//     $(
+//       "#mensagem-falha-campo-vazio-busca-unidade-construtiva-planilha-obra"
+//     ).fadeOut(4000);
+//   } else if (recebe_filtro_unidade_construtiva_atualiza_orcamento === "selecione") {
+//     recebe_valor_filtro_unidade_construtiva_atualiza_orcamento = "todos";
+//     buscar_unidades_construtivas_atualiza_orcamento(e);
+//   } else if (recebe_filtro_unidade_construtiva_atualiza_orcamento === "todos") {
+//     recebe_valor_filtro_unidade_construtiva_atualiza_orcamento = "todos";
+//     buscar_unidades_construtivas_atualiza_orcamento(e);
+//   } else {
+//     buscar_unidades_construtivas_atualiza_orcamento(e);
+//   }
+// });
 
-  debugger;
+// function buscar_unidades_construtivas_atualiza_orcamento(e) {
+//   e.preventDefault();
 
-  $.ajax({
-    url: "../../API/UnidadeConstrutivaAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_unidade_construtiva: "buscar_unidades_construtiva",
-      valor_filtro_unidade_construtiva:
-        recebe_filtro_unidade_construtiva_atualiza_orcamento,
-      valor_nome_unidade_construtiva:
-        recebe_valor_filtro_unidade_construtiva_atualiza_orcamento,
-      valor_codigo_obra: $("#codigo-obra-atualiza-orcamento").val(),
-    },
-    success: function (retorno_unidade_construtiva) {
-      debugger;
+//   debugger;
 
-      recebe_tabela_unidade_construtiva = document.querySelector(
-        "#exibi-unidade-construtiva-atualiza-orcamento"
-      );
+//   $.ajax({
+//     url: "../../API/UnidadeConstrutivaAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_unidade_construtiva: "buscar_unidades_construtiva",
+//       valor_filtro_unidade_construtiva:
+//         recebe_filtro_unidade_construtiva_atualiza_orcamento,
+//       valor_nome_unidade_construtiva:
+//         recebe_valor_filtro_unidade_construtiva_atualiza_orcamento,
+//       valor_codigo_obra: $("#codigo-obra-atualiza-orcamento").val(),
+//     },
+//     success: function (retorno_unidade_construtiva) {
+//       debugger;
 
-      if (retorno_unidade_construtiva.length > 0) {
-        $("#exibi-unidade-construtiva-atualiza-orcamento").html("");
-        for (
-          let unidades_construtivas = 0;
-          unidades_construtivas < retorno_unidade_construtiva.length;
-          unidades_construtivas++
-        ) {
-          recebe_tabela_unidade_construtiva.innerHTML +=
-            "<tr>" +
-            "<td><input type='checkbox' name='valor_unidade_construtiva_atualiza_orcamento' id='valor-unidade-construtiva-atualiza-orcamento' value='" +
-            retorno_unidade_construtiva[unidades_construtivas]
-              .codigo_unidade_construtiva +
-            " - " +
-            retorno_unidade_construtiva[unidades_construtivas]
-              .nome_unidade_construtiva +
-            "'></td>" +
-            "<td>" + // Coluna expandida para input
-            "<div class='d-flex align-items-center'>" +
-            retorno_unidade_construtiva[unidades_construtivas]
-              .codigo_unidade_construtiva +
-            "</div>" +
-            "</td>" +
-            "<td>" + // Coluna expandida para input
-            "<div class='d-flex align-items-center'>" +
-            retorno_unidade_construtiva[unidades_construtivas]
-              .nome_unidade_construtiva +
-            "</div>" +
-            "</td>" +
-            "</tr>";
-        }
-        $("#exibi-unidade-construtiva-atualiza-orcamento").append(
-          recebe_tabela_unidade_construtiva
-        );
+//       recebe_tabela_unidade_construtiva = document.querySelector(
+//         "#exibi-unidade-construtiva-atualiza-orcamento"
+//       );
 
-        // gerarOrcamento(
-        //   recebe_tabela_unidade_construtiva,
-        //   linhaContagemUnidadeConstrutiva
-        // );
-      } else {
-        $("#exibi-unidade-construtiva-atualiza-orcamento").append(
-          "<tr><td colspan='3'>Nenhum registro localizado</td></tr>"
-        );
-      }
-    },
-    error: function (xhr, status, error) {
-      $("#corpo-mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").html(
-        "Falha ao buscar unidades construtivas:" + error
-      );
-      $("#mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").show();
-      $("#mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").fadeOut(4000);
-    },
-  });
-}
+//       if (retorno_unidade_construtiva.length > 0) {
+//         $("#exibi-unidade-construtiva-atualiza-orcamento").html("");
+//         for (
+//           let unidades_construtivas = 0;
+//           unidades_construtivas < retorno_unidade_construtiva.length;
+//           unidades_construtivas++
+//         ) {
+//           recebe_tabela_unidade_construtiva.innerHTML +=
+//             "<tr>" +
+//             "<td><input type='checkbox' name='valor_unidade_construtiva_atualiza_orcamento' id='valor-unidade-construtiva-atualiza-orcamento' value='" +
+//             retorno_unidade_construtiva[unidades_construtivas]
+//               .codigo_unidade_construtiva +
+//             " - " +
+//             retorno_unidade_construtiva[unidades_construtivas]
+//               .nome_unidade_construtiva +
+//             "'></td>" +
+//             "<td>" + // Coluna expandida para input
+//             "<div class='d-flex align-items-center'>" +
+//             retorno_unidade_construtiva[unidades_construtivas]
+//               .codigo_unidade_construtiva +
+//             "</div>" +
+//             "</td>" +
+//             "<td>" + // Coluna expandida para input
+//             "<div class='d-flex align-items-center'>" +
+//             retorno_unidade_construtiva[unidades_construtivas]
+//               .nome_unidade_construtiva +
+//             "</div>" +
+//             "</td>" +
+//             "</tr>";
+//         }
+//         $("#exibi-unidade-construtiva-atualiza-orcamento").append(
+//           recebe_tabela_unidade_construtiva
+//         );
 
-function selecionarCheckboxUnidadeConstrutivaAtualizaOrcamento(checkboxSelecionado) {
-  debugger;
-  // Obtém todos os checkboxes na tabela
-  let checkboxes = document.querySelectorAll(
-    "input[name='valor_unidade_construtiva_atualiza_orcamento']"
-  );
+//         // gerarOrcamento(
+//         //   recebe_tabela_unidade_construtiva,
+//         //   linhaContagemUnidadeConstrutiva
+//         // );
+//       } else {
+//         $("#exibi-unidade-construtiva-atualiza-orcamento").append(
+//           "<tr><td colspan='3'>Nenhum registro localizado</td></tr>"
+//         );
+//       }
+//     },
+//     error: function (xhr, status, error) {
+//       $("#corpo-mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").html(
+//         "Falha ao buscar unidades construtivas:" + error
+//       );
+//       $("#mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").show();
+//       $("#mensagem-falha-busca-unidade-construtiva-atualiza-orcamento").fadeOut(4000);
+//     },
+//   });
+// }
 
-  // Itera sobre os checkboxes e desmarca os outros
-  checkboxes.forEach((checkbox) => {
-    if (checkbox !== checkboxSelecionado) {
-      checkbox.checked = false;
-    }
-  });
-}
+// function selecionarCheckboxUnidadeConstrutivaAtualizaOrcamento(checkboxSelecionado) {
+//   debugger;
+//   // Obtém todos os checkboxes na tabela
+//   let checkboxes = document.querySelectorAll(
+//     "input[name='valor_unidade_construtiva_atualiza_orcamento']"
+//   );
 
-$(document).on(
-  "click",
-  "input[name='valor_unidade_construtiva_atualiza_orcamento']",
-  function () {
-    selecionarCheckboxUnidadeConstrutivaAtualizaOrcamento(this);
-  }
-);
+//   // Itera sobre os checkboxes e desmarca os outros
+//   checkboxes.forEach((checkbox) => {
+//     if (checkbox !== checkboxSelecionado) {
+//       checkbox.checked = false;
+//     }
+//   });
+// }
+
+// $(document).on(
+//   "click",
+//   "input[name='valor_unidade_construtiva_atualiza_orcamento']",
+//   function () {
+//     selecionarCheckboxUnidadeConstrutivaAtualizaOrcamento(this);
+//   }
+// );
 
 
-let valores_unidade_construtiva_atualiza_orcamento;
+// let valores_unidade_construtiva_atualiza_orcamento;
 
-$("#selecao-unidade-construtiva-atualiza-orcamento").click(function (e) {
-  e.preventDefault();
+// $("#selecao-unidade-construtiva-atualiza-orcamento").click(function (e) {
+//   e.preventDefault();
 
-  debugger;
+//   debugger;
 
-  $('input[name="valor_unidade_construtiva_atualiza_orcamento"]:checked').each(
-    function () {
-      debugger;
-      valores_unidade_construtiva_atualiza_orcamento = this.value.split("-");
+//   $('input[name="valor_unidade_construtiva_atualiza_orcamento"]:checked').each(
+//     function () {
+//       debugger;
+//       valores_unidade_construtiva_atualiza_orcamento = this.value.split("-");
 
-      $(valores_unidade_construtiva_atualiza_orcamento).each(function (
-        indice,
-        valor
-      ) {
-        if (indice === 0) {
-          $("#codigo-unidade-construtiva-atualiza-orcamento").val(valor.trim());
-        } else {
-          $("#nome-unidade-construtiva-atualiza-orcamento").val(valor.trim());
-        }
-      });
-      $("#modal-exibi-unidade-construtiva-atualiza-orcamento").modal("toggle");
-    }
-  );
-});
+//       $(valores_unidade_construtiva_atualiza_orcamento).each(function (
+//         indice,
+//         valor
+//       ) {
+//         if (indice === 0) {
+//           $("#codigo-unidade-construtiva-atualiza-orcamento").val(valor.trim());
+//         } else {
+//           $("#nome-unidade-construtiva-atualiza-orcamento").val(valor.trim());
+//         }
+//       });
+//       $("#modal-exibi-unidade-construtiva-atualiza-orcamento").modal("toggle");
+//     }
+//   );
+// });
 
 $(document).on("click", "#modal-unidade-construtiva-importar-revit", function (e) {
   e.preventDefault();
@@ -4024,23 +4295,23 @@ async function montaNivelReferenciasOrcamento(
                         recebe_ultimo_numero_etapa_orcamento_reserva =
                           recebe_etapa_servico_orcamento[0].referencia.substring(5, 6);
 
-                          recebe_referencia_orcamento_int = parseInt(
-                        recebe_ultimo_numero_etapa_orcamento_reserva
-                      );
+                        recebe_referencia_orcamento_int = parseInt(
+                          recebe_ultimo_numero_etapa_orcamento_reserva
+                        );
 
-                      recebe_referencia_orcamento_incrementado =
-                        recebe_referencia_orcamento_int + 1;
+                        recebe_referencia_orcamento_incrementado =
+                          recebe_referencia_orcamento_int + 1;
 
-                      recebe_referencia_orcamento_novo_valor =
-                        recebe_referencia_nivel_celula_construtiva_orcamento_reserva +
-                        ".00" + recebe_referencia_orcamento_incrementado;
+                        recebe_referencia_orcamento_novo_valor =
+                          recebe_referencia_nivel_celula_construtiva_orcamento_reserva +
+                          ".00" + recebe_referencia_orcamento_incrementado;
 
-                      informacoes_orcamento_niveis.push(
-                        2,
-                        recebe_referencia_orcamento_novo_valor
-                      );
+                        informacoes_orcamento_niveis.push(
+                          2,
+                          recebe_referencia_orcamento_novo_valor
+                        );
 
-                      console.log(informacoes_orcamento_niveis);
+                        console.log(informacoes_orcamento_niveis);
                       }
                       // let recebe_ultimo_numero_etapa_orcamento_reserva =
                       //   recebe_etapa_servico_orcamento.substring(5, 6);
@@ -18305,7 +18576,7 @@ $(document).on("click", "#gravar-composicoes-servico-orcamento", function (e) {
     url: "../../API/ComposicaoReservaAPI.php",
     type: "post",
     dataType: "json",
-    data:JSON.stringify({
+    data: JSON.stringify({
       valor_descricao_composicao_orcamento_servico:
         recebe_nome_servico_cadastro_composicao_no_orcamento,
       valor_sigla_unidade_medida_composicao_orcamento_servico:

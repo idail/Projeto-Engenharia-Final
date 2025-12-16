@@ -9,6 +9,8 @@ class ControleRegistroReserva
     private $codigo_unidade_construtiva_registro_reserva;
     private $nivel_registro_reserva;
     private $nome_unidade_construtiva_registro_reserva;
+    private $codigo_unidade_construtiva_atualiza_orcamento = [];
+    private $nome_unidade_construtiva_atualiza_orcamento = [];
 
     public function setCodigo_Registro_Reserva($codigo_registro_reserva)
     {
@@ -68,6 +70,26 @@ class ControleRegistroReserva
     public function getNome_Unidade_Construtiva_Registro_Reserva()
     {
         return $this->nome_unidade_construtiva_registro_reserva;
+    }
+
+    public function setCodigo_Unidade_Construtiva_Atualiza_Orcamento(array $codigo_unidade_construtiva_atualiza_orcamento)
+    {
+        $this->codigo_unidade_construtiva_atualiza_orcamento = $codigo_unidade_construtiva_atualiza_orcamento;
+    }
+
+    public function getCodigo_Unidade_Construtiva_Atualiza_Orcamento()
+    {
+        return $this->codigo_unidade_construtiva_atualiza_orcamento;
+    }
+
+    public function setNome_Unidade_Construtiva_Atualiza_Orcamento(array $nome_unidade_construtiva_atualiza_orcamento)
+    {
+        $this->nome_unidade_construtiva_atualiza_orcamento = $nome_unidade_construtiva_atualiza_orcamento;
+    }
+
+    public function getNome_Unidade_Construtiva_Atualiza_Orcamento()
+    {
+        return $this->nome_unidade_construtiva_atualiza_orcamento;
     }
 
     public function cadastrarRegistroReserva()
@@ -136,6 +158,62 @@ class ControleRegistroReserva
             //caso ocorre algum erro na execução do try de exceção será retornado a mensagem de erro
         } catch (Exception $excecao) {
             return $excecao->getMessage();
+        }
+    }
+
+    public function controleRegistroReservaLote()
+    {
+        try {
+
+            $codigos = $this->getCodigo_Unidade_Construtiva_Atualiza_Orcamento();
+            $nomes   = $this->getNome_Unidade_Construtiva_Atualiza_Orcamento();
+
+            if (empty($codigos) || empty($nomes)) {
+                return [];
+            }
+
+            // Monta os placeholders (codigo + nome)
+            $placeholders = [];
+            foreach ($codigos as $i => $codigo) {
+                $placeholders[] = "(:codigo_$i, :nome_$i)";
+            }
+
+            $sql = "
+            SELECT
+                codigo_unidade_construtiva_registro_reserva,
+                nome_unidade_construtiva_registro_reserva,
+                codigo_obra_registro_reserva,
+                controle_registro_reserva
+            FROM controle_registro_reserva
+            WHERE codigo_obra_registro_reserva = :codigo_obra
+              AND (codigo_unidade_construtiva_registro_reserva,
+                   nome_unidade_construtiva_registro_reserva)
+                  IN (" . implode(',', $placeholders) . ")
+              AND controle_registro_reserva = 1
+        ";
+
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // Código da obra
+            $stmt->bindValue(
+                ":codigo_obra",
+                $this->getCodigo_Obra_Registro_Reserva(),
+                PDO::PARAM_INT
+            );
+
+            // Bind dinâmico dos pares
+            foreach ($codigos as $i => $codigo) {
+                $stmt->bindValue(":codigo_$i", $codigo, PDO::PARAM_INT);
+                $stmt->bindValue(":nome_$i", $nomes[$i], PDO::PARAM_STR);
+            }
+
+            $stmt->execute();
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return $e->getMessage();
+        } catch (Exception $e) {
+            return $e->getMessage();
         }
     }
 }

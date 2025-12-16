@@ -1,6 +1,7 @@
 <?php
 require("../modelo/Orcamento.php");
-class OrcamentoControladora{
+class OrcamentoControladora
+{
     private $orcamento;
 
     public function __construct()
@@ -8,7 +9,7 @@ class OrcamentoControladora{
         $this->orcamento = new Orcamento();
     }
 
-    public function buscaOrcamentos($recebe_nome_unidade_construtiva,$recebe_codigo_obra,$recebe_booleano_controle_registro_reserva,$recebe_descricao_orcamento)
+    public function buscaOrcamentos($recebe_nome_unidade_construtiva, $recebe_codigo_obra, $recebe_booleano_controle_registro_reserva, $recebe_descricao_orcamento)
     {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -17,7 +18,7 @@ class OrcamentoControladora{
         return $this->orcamento->buscaOrcamentos();
     }
 
-    public function buscarOrcamentoReservaAtualizacaoOrcamento($recebe_nome_unidade_construtiva,$recebe_codigo_obra,$recebe_booleano_controle_registro_reserva)
+    public function buscarOrcamentoReservaAtualizacaoOrcamento($recebe_nome_unidade_construtiva, $recebe_codigo_obra, $recebe_booleano_controle_registro_reserva)
     {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -25,7 +26,18 @@ class OrcamentoControladora{
         return $this->orcamento->buscarOrcamentoReservaAtualizacaoOrcamento();
     }
 
-    public function excluirOrcamentosAntesDaAtualizacao($recebe_nome_unidade_construtiva,$recebe_codigo_obra)
+    public function buscarOrcamentosReservaPorUnidades(
+        $recebe_nome_unidade_construtiva,
+        $recebe_codigo_obra
+    ) {
+        $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+        $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
+
+        return $this->orcamento->getOrcamentosReservaPorUnidades();
+    }
+
+
+    public function excluirOrcamentosAntesDaAtualizacao($recebe_nome_unidade_construtiva, $recebe_codigo_obra)
     {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -38,21 +50,21 @@ class OrcamentoControladora{
         return $this->orcamento->cadastrarOrcamentoReservaNoOrcamentoPrincipal();
     }
 
-    public function excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado($recebe_nome_unidade_construtiva,$recebe_codigo_obra)
+    public function excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado($recebe_nome_unidade_construtiva, $recebe_codigo_obra)
     {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         return $this->orcamento->excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado();
     }
 
-    public function buscarTotalOrcamentosObraInformativoTotalObra($recebe_codigo_obra,$recebe_booleano_controle_registro_reserva)
+    public function buscarTotalOrcamentosObraInformativoTotalObra($recebe_codigo_obra, $recebe_booleano_controle_registro_reserva)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         return $this->orcamento->buscarTotalOrcamentosObraInformativoTotalObra();
     }
 
-    public function buscarTodosDescendentesCelulaSelecionadaReserva($recebe_codigo_obra,$recebe_nome_unidade_construtiva,$recebe_referencia_orcamento)
+    public function buscarTodosDescendentesCelulaSelecionadaReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
@@ -60,7 +72,7 @@ class OrcamentoControladora{
         return $this->orcamento->buscarTodosDescendentesCelulaSelecionada();
     }
 
-    public function buscarTodosDescendentesEtapaSelecionadaReserva($recebe_codigo_obra,$recebe_nome_unidade_construtiva,$recebe_referencia_orcamento)
+    public function buscarTodosDescendentesEtapaSelecionadaReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
@@ -68,7 +80,7 @@ class OrcamentoControladora{
         return $this->orcamento->buscarTodosDescendentesEtapaSelecionada();
     }
 
-    public function buscarTodosDescendentesSubetapaSelecionadaReserva($recebe_codigo_obra,$recebe_nome_unidade_construtiva,$recebe_referencia_orcamento)
+    public function buscarTodosDescendentesSubetapaSelecionadaReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
@@ -82,7 +94,7 @@ class OrcamentoControladora{
         return $this->orcamento->excluirRegistroOrcamentoReserva();
     }
 
-    public function buscarTodosRegistrosAbaixoCelulaConstrutivaSelecionada($recebe_nome_unidade_construtiva_orcamento,$recebe_codigo_obra,$recebe_referencia_orcamento)
+    public function buscarTodosRegistrosAbaixoCelulaConstrutivaSelecionada($recebe_nome_unidade_construtiva_orcamento, $recebe_codigo_obra, $recebe_referencia_orcamento)
     {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -90,7 +102,7 @@ class OrcamentoControladora{
         return $this->orcamento->buscarTodosRegistrosAbaixoCelulaConstrutivaSelecionada();
     }
 
-    public function buscarTodosRegistrosAbaixoCelulaConstrutivaOrcamentoReservaSelecionada($recebe_nome_unidade_construtiva_orcamento,$recebe_codigo_obra,$recebe_referencia_orcamento)
+    public function buscarTodosRegistrosAbaixoCelulaConstrutivaOrcamentoReservaSelecionada($recebe_nome_unidade_construtiva_orcamento, $recebe_codigo_obra, $recebe_referencia_orcamento)
     {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -98,28 +110,28 @@ class OrcamentoControladora{
         return $this->orcamento->buscarTodosRegistrosAbaixoCelulaConstrutivaOrcamentoReservaSelecionada();
     }
 
-    public function buscarOrcamentosGravarOrcamentoReserva($recebe_codigo_obra,$recebe_nome_unidade_construtiva)
+    public function buscarOrcamentosGravarOrcamentoReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         return $this->orcamento->buscarOrcamentosGravarOrcamentoReserva();
     }
 
-    public function verificaContagemReferenciaOrcamento($recebe_codigo_obra,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaOrcamento($recebe_codigo_obra, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->verificaContagemReferenciaOrcamento();
     }
 
-    public function verificaContagemNivelOrcamento($recebe_codigo_obra,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemNivelOrcamento($recebe_codigo_obra, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->verificaContagemNivelOrcamento();
     }
 
-    public function verificaContagemReferenciaSubEtapaServicoOrcamento($recebe_nivel_orcamento,$recebe_codigo_obra,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaSubEtapaServicoOrcamento($recebe_nivel_orcamento, $recebe_codigo_obra, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -127,7 +139,7 @@ class OrcamentoControladora{
         return $this->orcamento->verificaContagemReferenciaSubEtapaServicoOrcamento();
     }
 
-    public function verificaContagemReferenciaEtapaServicoOrcamento($recebe_nivel_orcamento,$recebe_codigo_obra,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaEtapaServicoOrcamento($recebe_nivel_orcamento, $recebe_codigo_obra, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -135,7 +147,7 @@ class OrcamentoControladora{
         return $this->orcamento->verificaContagemReferenciaEtapaServicoOrcamento();
     }
 
-    public function verificaContagemReferenciaNivelServicoOrcamento($recebe_nivel_orcamento,$recebe_codigo_obra,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaNivelServicoOrcamento($recebe_nivel_orcamento, $recebe_codigo_obra, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
@@ -143,7 +155,7 @@ class OrcamentoControladora{
         return $this->orcamento->verificaContagemReferenciaNivelServicoOrcamento();
     }
 
-    public function verificaContagemReferenciaNivelCelulaConstrutivaOrcamentoReserva($recebe_nivel_orcamento_reserva,$recebe_codigo_obra_orcamento_reserva,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaNivelCelulaConstrutivaOrcamentoReserva($recebe_nivel_orcamento_reserva, $recebe_codigo_obra_orcamento_reserva, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento_reserva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento_reserva);
@@ -151,29 +163,30 @@ class OrcamentoControladora{
         return $this->orcamento->verificaContagemReferenciaNivelCelulaConstrutivaOrcamentoReserva();
     }
 
-    public function verificaContagemReferenciaNivelEtapaOrcamentoReserva($recebe_codigo_obra_orcamento_reserva,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaNivelEtapaOrcamentoReserva($recebe_codigo_obra_orcamento_reserva, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento_reserva);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->verificaContagemReferenciaNivelEtapaOrcamentoReserva();
     }
 
-    public function verificaContagemReferenciaInicialEtapaOrcamentoPrincipal($recebe_codigo_obra_orcamento_principal,
-    $recebe_nome_unidade_construtiva_orcamento)
-    {
+    public function verificaContagemReferenciaInicialEtapaOrcamentoPrincipal(
+        $recebe_codigo_obra_orcamento_principal,
+        $recebe_nome_unidade_construtiva_orcamento
+    ) {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento_principal);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->verificaContagemReferenciaInicialEtapaOrcamentoPrincipal();
     }
 
-    public function verificaContagemReferenciaInicialEtapaOrcamentoReserva($recebe_codigo_obra_orcamento_reserva,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaInicialEtapaOrcamentoReserva($recebe_codigo_obra_orcamento_reserva, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento_reserva);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->verificaContagemReferenciaInicialEtapaOrcamentoReserva();
     }
 
-    public function verificaContagemReferenciaSubEtapaOrcamentoReserva($recebe_codigo_obra_orcamento_reserva,$recebe_nivel_orcamento_reserva,$recebe_nome_unidade_construtiva_orcamento)
+    public function verificaContagemReferenciaSubEtapaOrcamentoReserva($recebe_codigo_obra_orcamento_reserva, $recebe_nivel_orcamento_reserva, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento_reserva);
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento_reserva);
@@ -181,27 +194,38 @@ class OrcamentoControladora{
         return $this->orcamento->verificaContagemReferenciaSubEtapaOrcamentoReserva();
     }
 
-    public function cadastrarOrcamento($recebe_nivel_orcamento,$recebe_referencia_orcamento,$recebe_descricao_orcamento,$recebe_quantidade_orcada_orcamento,
-    $recebe_sigla_unidade_orcamento,$recebe_preco_unitario_orcamento,$recebe_preco_total_orcamento,$recebe_tipo_nivel_orcamento,$recebe_codigo_obra_orcamento,$recebe_codigo_servico_orcamento,
-    $recebe_gravacao_registro_reserva,$recebe_nome_unidade_construtiva_orcamento,$recebe_registro_colado_orcamento)
-    {
+    public function cadastrarOrcamento(
+        $recebe_nivel_orcamento,
+        $recebe_referencia_orcamento,
+        $recebe_descricao_orcamento,
+        $recebe_quantidade_orcada_orcamento,
+        $recebe_sigla_unidade_orcamento,
+        $recebe_preco_unitario_orcamento,
+        $recebe_preco_total_orcamento,
+        $recebe_tipo_nivel_orcamento,
+        $recebe_codigo_obra_orcamento,
+        $recebe_codigo_servico_orcamento,
+        $recebe_gravacao_registro_reserva,
+        $recebe_nome_unidade_construtiva_orcamento,
+        $recebe_registro_colado_orcamento
+    ) {
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento);
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setDescricao_Orcamento($recebe_descricao_orcamento);
 
-        if(!empty($recebe_quantidade_orcada_orcamento))
+        if (!empty($recebe_quantidade_orcada_orcamento))
             $this->orcamento->setQuantidade_Orcada_Orcamento($recebe_quantidade_orcada_orcamento);
 
-        if(!empty($recebe_sigla_unidade_orcamento))
+        if (!empty($recebe_sigla_unidade_orcamento))
             $this->orcamento->setUnidade_Orcamento($recebe_sigla_unidade_orcamento);
 
-        if(!empty($recebe_preco_unitario_orcamento))
+        if (!empty($recebe_preco_unitario_orcamento))
             $this->orcamento->setPreco_Unitario_Orcamento($recebe_preco_unitario_orcamento);
 
-        if(!empty($recebe_preco_total_orcamento))
+        if (!empty($recebe_preco_total_orcamento))
             $this->orcamento->setPreco_Total_Orcamento($recebe_preco_total_orcamento);
 
-        if(!empty($recebe_codigo_servico_orcamento))
+        if (!empty($recebe_codigo_servico_orcamento))
             $this->orcamento->setCodigo_Servicos_Composicao_Orcamento($recebe_codigo_servico_orcamento);
 
         $this->orcamento->setNivel_Grupo($recebe_tipo_nivel_orcamento);
@@ -209,7 +233,7 @@ class OrcamentoControladora{
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         $this->orcamento->setGravacao_Registros_Reserva($recebe_gravacao_registro_reserva);
 
-        if(!empty($recebe_registro_colado_orcamento))
+        if (!empty($recebe_registro_colado_orcamento))
             $this->orcamento->setRegistro_Colado_Orcamento($recebe_registro_colado_orcamento);
 
         return $this->orcamento->cadastrarOrcamento();
@@ -245,16 +269,19 @@ class OrcamentoControladora{
         return $this->orcamento->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado();
     }
 
-    public function buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_referencia_orcamento,$recebe_nome_unidade_construtiva_orcamento)
+    public function buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->buscarNivelServicoAnteriorEtapaSelecionadoOrcamento();
     }
 
-    public function buscarOrcamentoSelecionadoNaTabelaPaiParaReorganizacaoAposColarOrcamento($recebe_codigo_obra_orcamento,
-    $recebe_nome_unidade_construtiva_orcamento,$recebe_codigo_orcamento_copiado,$recebe_nivel_orcamento)
-    {
+    public function buscarOrcamentoSelecionadoNaTabelaPaiParaReorganizacaoAposColarOrcamento(
+        $recebe_codigo_obra_orcamento,
+        $recebe_nome_unidade_construtiva_orcamento,
+        $recebe_codigo_orcamento_copiado,
+        $recebe_nivel_orcamento
+    ) {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         $this->orcamento->setCodigo_Orcamento($recebe_codigo_orcamento_copiado);
@@ -280,9 +307,11 @@ class OrcamentoControladora{
         return $this->orcamento->atualizarOrcamentosReorganizadosFilhos();
     }
 
-    public function buscarOrcamentosAposCopiarReajustar($recebe_nome_unidade_construtiva_orcamento,
-    $recebe_codigo_obra_orcamento,$recebe_codigo_orcamento)
-    {
+    public function buscarOrcamentosAposCopiarReajustar(
+        $recebe_nome_unidade_construtiva_orcamento,
+        $recebe_codigo_obra_orcamento,
+        $recebe_codigo_orcamento
+    ) {
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra_orcamento);
         $this->orcamento->setCodigo_Orcamento($recebe_codigo_orcamento);
@@ -306,42 +335,42 @@ class OrcamentoControladora{
         return $this->orcamento->buscarRegistrosFilhosCelulaOrcamentoSelecionado();
     }
 
-    public function buscarRegistrosFilhosCelulaOrcamentoReservaSelecionado($recebe_referencia_orcamento,$recebe_nome_unidade_construtiva_orcamento)
+    public function buscarRegistrosFilhosCelulaOrcamentoReservaSelecionado($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento)
     {
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->buscarRegistrosFilhosCelulaOrcamentoReservaSelecionado();
     }
 
-    public function buscarRegistrosFilhosEtapaOrcamentoSelecionado($recebe_referencia_orcamento,$recebe_nome_unidade_construtiva)
+    public function buscarRegistrosFilhosEtapaOrcamentoSelecionado($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva)
     {
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         return $this->orcamento->buscarRegistrosFilhosEtapaOrcamentoSelecionado();
     }
 
-    public function buscarRegistrosFilhosEtapaOrcamentoPrincipalSelecionado($recebe_referencia_orcamento,$recebe_nome_unidade_construtiva)
+    public function buscarRegistrosFilhosEtapaOrcamentoPrincipalSelecionado($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva)
     {
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         return $this->orcamento->buscarRegistrosFilhosEtapaOrcamentoPrincipalSelecionado();
     }
 
-    public function buscarRegistrosFilhosSubEtapaOrcamentoSelecionado($recebe_referencia_orcamento,$recebe_nome_unidade_construtiva)
+    public function buscarRegistrosFilhosSubEtapaOrcamentoSelecionado($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva)
     {
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         return $this->orcamento->buscarRegistrosFilhosSubEtapaOrcamentoSelecionado();
     }
 
-    public function buscarRegistrosFilhosSubEtapaOrcamentoReservaSelecionado($recebe_referencia_orcamento,$recebe_nome_unidade_construtiva)
+    public function buscarRegistrosFilhosSubEtapaOrcamentoReservaSelecionado($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva)
     {
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         return $this->orcamento->buscarRegistrosFilhosSubEtapaOrcamentoReservaSelecionado();
     }
 
-    public function cadastrarOrcamentoGeradoAposSelecionado($recebe_nivel_orcamento,$recebe_gravacao_registro_reserva,$recebe_valor_gerado_apos_selecionado)
+    public function cadastrarOrcamentoGeradoAposSelecionado($recebe_nivel_orcamento, $recebe_gravacao_registro_reserva, $recebe_valor_gerado_apos_selecionado)
     {
         $this->orcamento->setNivel_Grupo($recebe_nivel_orcamento);
         $this->orcamento->setGravacao_Registros_Reserva($recebe_gravacao_registro_reserva);
@@ -349,7 +378,7 @@ class OrcamentoControladora{
         return $this->orcamento->cadastrarOrcamentoGeradoAposSelecionado();
     }
 
-    public function atualizarRegistroFilhoAposGravacaoSelecionado($recebe_nivel_orcamento,$recebe_valor_reorganizar_filho,$verifica_gravacao_registro_reserva)
+    public function atualizarRegistroFilhoAposGravacaoSelecionado($recebe_nivel_orcamento, $recebe_valor_reorganizar_filho, $verifica_gravacao_registro_reserva)
     {
         $this->orcamento->setNivel_Grupo($recebe_nivel_orcamento);
         $this->orcamento->setRegistros_Reorganizar_Orcamento_Selecionado($recebe_valor_reorganizar_filho);
@@ -358,7 +387,7 @@ class OrcamentoControladora{
         return $this->orcamento->atualizarRegistroFilhoAposGravacaoSelecionado();
     }
 
-    public function buscarReferenciaServicoOrcamentoReserva($recebe_nivel_orcamento_reserva,$recebe_nome_unidade_construtiva_orcamento_reserva)
+    public function buscarReferenciaServicoOrcamentoReserva($recebe_nivel_orcamento_reserva, $recebe_nome_unidade_construtiva_orcamento_reserva)
     {
         $this->orcamento->setNivel_Orcamento($recebe_nivel_orcamento_reserva);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento_reserva);
@@ -400,4 +429,3 @@ class OrcamentoControladora{
         return $this->orcamento->buscarOrcamentosServicosAbaixoDoSelecionadoOrcamentoReserva();
     }
 }
-?>

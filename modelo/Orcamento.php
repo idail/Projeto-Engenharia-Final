@@ -615,6 +615,46 @@ class Orcamento implements OrcamentoInterface
         }
     }
 
+    public function getOrcamentosReservaPorUnidades()
+    {
+        $unidadesConstrutivas = $this->getNome_Unidade_Construtiva_Orcamento();
+
+        if (empty($unidadesConstrutivas)) {
+            return [];
+        }
+
+        $placeholders = implode(',', array_fill(0, count($unidadesConstrutivas), '?'));
+
+        $sql = "
+        SELECT
+            MIN(r.codigo_orcamento_reserva) AS codigo_orcamento_reserva,
+            r.nome_unidade_construtiva_orcamento_reserva,
+            r.codigo_obra_orcamento_reserva
+        FROM orcamento_reserva r
+        WHERE
+            r.codigo_obra_orcamento_reserva = ?
+            AND r.nome_unidade_construtiva_orcamento_reserva IN ($placeholders)
+        GROUP BY
+            r.nome_unidade_construtiva_orcamento_reserva
+        ORDER BY
+            r.nome_unidade_construtiva_orcamento_reserva
+    ";
+
+        $stmt = Conexao::Obtem()->prepare($sql);
+
+        $params = array_merge(
+            [$this->getCodigo_Obra()],
+            $unidadesConstrutivas
+        );
+
+        $stmt->execute($params);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+
+
     public function excluirOrcamentosAntesDaAtualizacao()
     {
         try {
@@ -3661,4 +3701,3 @@ ORDER BY o.codigo_orcamento_reserva ASC
         }
     }
 }
-?>

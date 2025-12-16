@@ -31,38 +31,49 @@
 
                             <?php require("modal/Modal_Unidade_Construtiva_Atualiza_Orcamento.php"); ?>
 
-                            <h6 class="card-subtitle">Unidade Construtiva</h6>
+                            <h6 class="card-subtitle">Unidades Construtivas</h6>
+
                             <div class="row">
-                                <div class="col-md-2 col-6 col-sm-6">
+                                <div class="col-md-12">
                                     <div class="form-group">
-                                        <div class="search-lupa">
-                                            <input type="text" name="codigo_unidade_construtiva" class="form-control" placeholder="Número Tabela" id="codigo-unidade-construtiva-atualiza-orcamento" require />
-                                            <!-- <i class="lupa" id="exibe-modal-unidade-construtiva" data-feather="search" name="exibe_modal_unidade_construtiva"></i> -->
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-10 col-6 col-sm-6">
-                                    <div class="form-group">
-                                        <div class="icon-adicionar">
-                                            <input type="text" name="nome_unidade_construtiva" class="form-control" placeholder="Nome da tabela" id="nome-unidade-construtiva-atualiza-orcamento" require>
-                                            <i class="lupa" id="modal-unidade-construtiva-atualiza-orcamento" data-feather="search" name="modal_unidade_construtiva_atualiza_orcamento"></i>
-                                        </div>
+                                        <select
+                                            class="form-control"
+                                            name="unidades_construtivas[]"
+                                            id="unidades-construtivas-atualiza-orcamento"
+                                            multiple
+                                            size="8"
+                                            required>
+                                            <option value="">Selecione a obra primeiro</option>
+                                        </select>
+                                        <small class="form-text text-muted">
+                                            Segure <strong>Ctrl</strong> (ou <strong>Cmd</strong> no Mac) para selecionar múltiplas unidades.
+                                        </small>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- <h6 class="card-subtitle">Atualizar Orçamento</h6>
-                            <div class="row mb-4">
-                                <div class="col-md-2 col-6 col-sm-6">
+                            <h6 class="card-subtitle">Orçamentos</h6>
+
+                            <div class="row">
+                                <div class="col-md-12">
                                     <div class="form-group">
-                                        <select class="form-control" name="atualiza_orcamento" id="atualiza-orcamento">
-                                            <option value="selecione">Selecione</option>
-                                            <option value="sim">Sim</option>
-                                            <option value="nao">Não</option>
+                                        <select
+                                            class="form-control"
+                                            name="orcamentos[]"
+                                            id="orcamentos-atualiza-orcamento"
+                                            multiple
+                                            size="8"
+                                            required
+                                            disabled>
+                                            <option value="">Selecione a(s) unidade(s) construtiva(s)</option>
                                         </select>
+                                        <small class="form-text text-muted">
+                                            É possível selecionar um ou vários orçamentos para atualização.
+                                        </small>
                                     </div>
                                 </div>
-                            </div> -->
+                            </div>
+
 
                             <input type="hidden" name="codigo-insumo-alteracao" id="codigo-insumo-alteracao">
 
@@ -74,6 +85,7 @@
                                     <button type="reset" class="btn btn-dark" id="limpar-formulario-atualiza-orcamento" name="limpar_formulario_atualiza_orcamento">Limpar</button>
                                 </div>
                             </div>
+
                             <!-- mensagem ao efetuar o registro do insumo -->
                             <div class="alert alert-success" role="alert" id="exibi-mensagem-orcamento-atualizado">
                                 <span id="mensagem-orcamento-atualizado"></span>
