@@ -1943,6 +1943,8 @@ function obterUnidadesSelecionadas() {
 // Variáveis globais
 let mapaCodigosOrcamento = [];       // Armazena { codigoOrcamento, codigoObra }
 let mapaOrcamentosPorUnidade = {};   // Armazena todos os registros completos por unidade
+// 🔄 Nova variável global para enviar registros depois
+let registrosParaInsercao = [];
 $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
   debugger;
 
@@ -1967,6 +1969,15 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
     nomesUnidades.push(item.nome);
   });
 
+  // 🔑 AQUI ESTÁ O QUE VOCÊ QUER
+  let ultimaUnidade = unidadesSelecionadas[unidadesSelecionadas.length - 1];
+
+  let nomeUnidade = ultimaUnidade.nome;
+  let codigoUnidade = ultimaUnidade.codigo;
+
+  // 🔍 debug
+  console.log("Última unidade selecionada:", codigoUnidade, nomeUnidade);
+
   $.ajax({
     url: "../../API/ControleRegistroReservaAPI.php",
     type: "get",
@@ -1990,6 +2001,8 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
       retorno_registro_reserva.forEach(function (item) {
         unidadesNomes.push(item.nome_unidade_construtiva_registro_reserva);
       });
+
+      // let recebe_unidade_construtiva = retorno_registro_reserva[0].nome_unidade_construtiva_registro_reserva;
 
       $.ajax({
         url: "../../API/OrcamentoAPI.php",
@@ -2024,7 +2037,7 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
             data: {
               processo_orcamento: "buscar_orcamentos_reserva_atualizar_orcamento",
               valor_codigo_obra_orcamento_registro_reserva: $("#codigo-obra-atualiza-orcamento").val(),
-              "valor_nome_unidade_construtiva_registro_reserva[]": unidadesNomes
+              "valor_nome_unidade_construtiva_registro_reserva": nomeUnidade
             },
             success: function (retorno_orcamentos_reserva) {
               debugger;
@@ -2085,7 +2098,112 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
 
               // console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
 
-              console.log("Dados completos do orcamento_reserva:", retorno_orcamentos_reserva);
+              // const select = document.getElementById("orcamentos-atualiza-orcamento");
+
+              // // 1️⃣ Habilita select
+              // select.disabled = false;
+
+              // // 2️⃣ Limpa select
+              // select.innerHTML = "";
+
+              // // 3️⃣ Option padrão
+              // const optionPadrao = document.createElement("option");
+              // optionPadrao.text = "Selecione a(s) unidade(s) construtiva(s)";
+              // optionPadrao.disabled = true;
+              // optionPadrao.selected = true;
+              // select.add(optionPadrao);
+
+              // // 🔄 Zera o mapa global
+              // mapaOrcamentosPorUnidade = {};
+
+              // // 🔄 Nova variável global para enviar registros depois
+              // // let registrosParaInsercao = [];
+
+              // retorno_orcamentos_reserva.forEach(item => {
+              //   const nomeUnidade = item.nome_unidade_construtiva;
+
+              //   // Se ainda não existe, cria
+              //   if (!mapaOrcamentosPorUnidade[nomeUnidade]) {
+              //     mapaOrcamentosPorUnidade[nomeUnidade] = {
+              //       registros: []
+              //     };
+
+              //     // ➕ cria a option UMA ÚNICA VEZ
+              //     const option = document.createElement("option");
+              //     option.value = nomeUnidade;
+              //     option.text = nomeUnidade;
+              //     select.add(option);
+              //   }
+
+              //   // adiciona registro
+              //   mapaOrcamentosPorUnidade[nomeUnidade].registros.push(item);
+              //   registrosParaInsercao.push(item);
+              // });
+
+
+              // // 5️⃣ Popula select com apenas 1 option por unidade
+              // // Object.keys(mapaOrcamentosPorUnidade).forEach(nomeUnidade => {
+              // //   const option = document.createElement("option");
+              // //   option.text = nomeUnidade;
+              // //   select.add(option);
+
+              // //   // Adiciona todos os registros da unidade na variável global de inserção
+              // //   registrosParaInsercao.push(...mapaOrcamentosPorUnidade[nomeUnidade].registros);
+              // // });
+
+              // console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
+              // console.log("Registros prontos para inserção:", registrosParaInsercao);
+
+              // const select = document.getElementById("orcamentos-atualiza-orcamento");
+
+              // // 1️⃣ Habilita select
+              // select.disabled = false;
+
+              // // 2️⃣ Limpa select
+              // select.innerHTML = "";
+
+              // // 3️⃣ Option padrão
+              // const optionPadrao = document.createElement("option");
+              // optionPadrao.text = "Selecione a(s) unidade(s) construtiva(s)";
+              // optionPadrao.disabled = true;
+              // optionPadrao.selected = true;
+              // select.add(optionPadrao);
+
+              // // 🔄 Zera estruturas
+              // // mapaOrcamentosPorUnidade = {};
+              // // const nomesUnidades = []; // 👈 AQUI está a correção
+
+              // // 🔄 NÃO mexe no registrosParaInsercao (já está correto)
+
+              // // 4️⃣ Processa dados
+              // retorno_orcamentos_reserva.forEach(item => {
+              //   const nomeUnidade = item.nome_unidade_construtiva;
+
+              //   // Cria estrutura se não existir
+              //   if (!mapaOrcamentosPorUnidade[nomeUnidade]) {
+              //     mapaOrcamentosPorUnidade[nomeUnidade] = { registros: [] };
+
+              //     // guarda o nome apenas uma vez
+              //     nomesUnidades.push(nomeUnidade);
+              //   }
+
+              //   // adiciona registros
+              //   mapaOrcamentosPorUnidade[nomeUnidade].registros.push(item);
+              //   registrosParaInsercao.push(item);
+              // });
+
+              // // 5️⃣ Exibe TODAS as unidades no select
+              // nomesUnidades.forEach(nomeUnidade => {
+              //   const option = document.createElement("option");
+              //   option.value = nomeUnidade;
+              //   option.text = nomeUnidade;
+              //   select.add(option);
+              // });
+
+              // console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
+              // console.log("Unidades exibidas:", nomesUnidades);
+              // console.log("Registros prontos para inserção:", registrosParaInsercao);
+
 
               const select = document.getElementById("orcamentos-atualiza-orcamento");
 
@@ -2102,32 +2220,42 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
               optionPadrao.selected = true;
               select.add(optionPadrao);
 
-              // 🔄 Zera o mapa global
-              mapaOrcamentosPorUnidade = {};
+              // 🔄 NÃO zera estruturas (mantém histórico)
+              // mapaOrcamentosPorUnidade = {};
+              // nomesUnidades = [];
 
-              // 4️⃣ Processa registros
+              // 🔄 NÃO mexe no registrosParaInsercao (já está correto)
+
+              // 4️⃣ Processa dados
               retorno_orcamentos_reserva.forEach(item => {
                 const nomeUnidade = item.nome_unidade_construtiva;
 
+                // Cria estrutura se não existir
                 if (!mapaOrcamentosPorUnidade[nomeUnidade]) {
-                  mapaOrcamentosPorUnidade[nomeUnidade] = {
-                    registros: [] // todos os dados do orcamento_reserva
-                  };
+                  mapaOrcamentosPorUnidade[nomeUnidade] = { registros: [] };
+
+                  // ✅ adiciona o nome apenas se ainda não existir
+                  if (!nomesUnidades.includes(nomeUnidade)) {
+                    nomesUnidades.push(nomeUnidade);
+                  }
                 }
 
-                // Adiciona registro completo
+                // adiciona registros
                 mapaOrcamentosPorUnidade[nomeUnidade].registros.push(item);
+                registrosParaInsercao.push(item);
               });
 
-              // 5️⃣ Popula select com apenas 1 option por unidade
-              Object.keys(mapaOrcamentosPorUnidade).forEach(nomeUnidade => {
+              // 5️⃣ Exibe TODAS as unidades no select
+              nomesUnidades.forEach(nomeUnidade => {
                 const option = document.createElement("option");
+                option.value = nomeUnidade;
                 option.text = nomeUnidade;
-
                 select.add(option);
               });
 
               console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
+              console.log("Unidades exibidas:", nomesUnidades);
+              console.log("Registros prontos para inserção:", registrosParaInsercao);
 
 
             },
@@ -2914,164 +3042,7 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
 
   $("#modal-confirma-atualiza-orcamento").modal("hide"); // Fecha o modal
 
-  // let recebe_atualiza_orcamento = $("#atualiza-orcamento").val();
-
-  // let recebe_codigo_obra_atualiza_orcamento = $("#codigo-obra-atualiza-orcamento").val();
-
-  // let recebe_codigo_unidade_construtiva_atualiza_orcamento = $("#codigo-unidade-construtiva-atualiza-orcamento").val();
-
-  // let recebe_nome_unidade_construtiva_atualiza_orcamento = $("#nome-unidade-construtiva-atualiza-orcamento").val();
-
-  // if (recebe_codigo_obra_atualiza_orcamento === "" &&
-  //   recebe_codigo_unidade_construtiva_atualiza_orcamento === "" &&
-  //   recebe_nome_unidade_construtiva_atualiza_orcamento === "") {
-  //   $("#corpo-mensagem-campo-vazio-busca-unidade-construtiva-atualiza-orcamento").html("Favor selecionar a obra e unidade construtiva para atualizar o orçamento");
-
-  //   const mensagem = $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento");
-
-  //   mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-  //   mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
-  // } else {
-
-  // }
-
-  // const codigoObra = $("#codigo-obra-atualiza-orcamento").val();
-  // const select = document.getElementById("orcamentos-atualiza-orcamento");
-
-  // let codigosOrcamento = [];
-  // let nomesUnidades = [];
-  // let codigosObra = [];
-
-  // // 🔎 Percorre apenas os selecionados
-  // for (const option of select.selectedOptions) {
-
-  //   codigosOrcamento.push(option.value);
-  //   nomesUnidades.push(option.dataset.nomeUnidade);
-  //   codigosObra.push(option.dataset.codigoObra);
-  // }
-
-  // // ❌ Validação
-  // if (!codigoObra || codigosOrcamento.length === 0) {
-
-  //   $("#corpo-mensagem-campo-vazio-busca-unidade-construtiva-atualiza-orcamento")
-  //     .html("Favor selecionar a obra e pelo menos um orçamento para atualização");
-
-  //   const mensagem = $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento");
-  //   mensagem.stop(true, true).show().css("opacity", 1);
-  //   mensagem.delay(50).fadeOut(4000);
-
-  //   return;
-  // }
-
-  // // ✅ DEBUG
-  // console.log("Código da obra:", codigoObra);
-  // console.log("Códigos dos orçamentos:", codigosOrcamento);
-  // console.log("Nomes das unidades:", nomesUnidades);
-
-  // // 👉 Aqui você já pode chamar a API de atualização
-  // // atualizarOrcamentoReserva(codigoObra, codigosOrcamento, nomesUnidades);
-
-  // const codigoObra = $("#codigo-obra-atualiza-orcamento").val();
-  // const select = document.getElementById("orcamentos-atualiza-orcamento");
-
-  // let codigosOrcamento = [];
-
-  // // 🔎 Percorre apenas os orçamentos selecionados
-  // for (const option of select.selectedOptions) {
-  //   codigosOrcamento.push(option.value);
-  // }
-
-  // // ❌ Validação
-  // if (!codigoObra || codigosOrcamento.length === 0) {
-
-  //   $("#corpo-mensagem-campo-vazio-busca-unidade-construtiva-atualiza-orcamento")
-  //     .html("Favor selecionar a obra e pelo menos um orçamento para atualização");
-
-  //   const mensagem = $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento");
-  //   mensagem.stop(true, true).show().css("opacity", 1);
-  //   mensagem.delay(50).fadeOut(4000);
-
-  //   return;
-  // }
-
-  // // ✅ DEBUG
-  // console.log("Código da obra:", codigoObra);
-  // console.log("Códigos dos orçamentos:", codigosOrcamento);
-
-  // // 🚀 CHAMADA AJAX CORRETA (DELETE)
-  // $.ajax({
-  //   url: "../../API/OrcamentoAPI.php",
-  //   type: "DELETE",
-  //   dataType: "json",
-  //   data: {
-  //     codigo_obra_atualiza_orcamento: codigoObra,
-  //     codigos_orcamento_reserva: codigosOrcamento
-  //   },
-  //   success: function (retorno) {
-  //     debugger;
-  //     console.log("Orçamentos excluídos com sucesso:", retorno);
-
-  //     // Aqui você pode:
-  //     // - liberar botão de atualização
-  //     // - mostrar mensagem de sucesso
-  //     // - iniciar processo de atualização do orçamento
-  //   },
-  //   error: function (xhr, status, error) {
-  //     console.error("Erro ao excluir orçamentos:", error);
-  //   }
-  // });
-
-  // const codigoObra = $("#codigo-obra-atualiza-orcamento").val();
-  // const select = document.getElementById("orcamentos-atualiza-orcamento");
-
-  // let codigosOrcamento = [];
-
-  // // 🔎 Percorre os selecionados
-  // for (const option of select.selectedOptions) {
-
-  //   const codigos = option.dataset.codigosOrcamento.split(",");
-
-  //   codigos.forEach(codigo => {
-  //     if (!codigosOrcamento.includes(codigo)) {
-  //       codigosOrcamento.push(codigo);
-  //     }
-  //   });
-  // }
-
-  // // ❌ Validação
-  // if (!codigoObra || codigosOrcamento.length === 0) {
-
-  //   $("#corpo-mensagem-campo-vazio-busca-unidade-construtiva-atualiza-orcamento")
-  //     .html("Favor selecionar a obra e pelo menos um orçamento para atualização");
-
-  //   const mensagem = $("#mensagem-falha-campo-vazio-busca-unidade-construtiva-atualiza-orcamento");
-  //   mensagem.stop(true, true).show().css("opacity", 1);
-  //   mensagem.delay(50).fadeOut(4000);
-
-  //   return;
-  // }
-
-  // // ✅ DEBUG
-  // console.log("Código da obra:", codigoObra);
-  // console.log("Códigos dos orçamentos:", codigosOrcamento);
-
-  // // 🚀 AJAX
-  // $.ajax({
-  //   url: "../../API/OrcamentoAPI.php",
-  //   type: "DELETE",
-  //   dataType: "json",
-  //   data: {
-  //     codigo_obra_atualiza_orcamento: codigoObra,
-  //     codigos_orcamento_reserva: codigosOrcamento
-  //   },
-  //   success: function (retorno) {
-  //     debugger;
-  //     console.log("Orçamentos excluídos com sucesso:", retorno);
-  //   },
-  //   error: function (xhr, status, error) {
-  //     console.error("Erro ao excluir orçamentos:", error);
-  //   }
-  // });
+  console.log(registrosParaInsercao);
 
   const codigoObra = $("#codigo-obra-atualiza-orcamento").val();
   const select = document.getElementById("orcamentos-atualiza-orcamento");
@@ -3118,7 +3089,27 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
       codigos_orcamento_reserva: codigosOrcamento
     },
     success: function (retorno) {
+      debugger;
       console.log("Orçamentos excluídos com sucesso:", retorno);
+
+      let recebe_controle_registro_reserva_atualiza_orcamento = true;
+      $.ajax({
+        url: "../../API/OrcamentoAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          processo_orcamento: "inserir_registros_orcamento_principal_apos_exclusao_registros_antigos",
+          valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+          valor_registros_orcamento_principal: registrosParaInsercao
+        },
+        success: function (retorno_orcamento) {
+          debugger;
+          console.log(retorno_orcamento);
+        },
+        error: function (xhr, status, error) {
+
+        },
+      });
     },
     error: function (xhr, status, error) {
       console.error("Erro ao excluir orçamentos:", error);

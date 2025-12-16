@@ -736,7 +736,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $nomesUnidades = isset($_GET['valor_nome_unidade_construtiva_registro_reserva'])
             ? $_GET['valor_nome_unidade_construtiva_registro_reserva']
-            : [];
+            : null;
 
         // Chama a function da controladora
         $retorno = $orcamento_controladora->buscarOrcamentosReservaPorUnidades(

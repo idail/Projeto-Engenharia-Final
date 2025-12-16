@@ -43,7 +43,7 @@ class OrcamentoControladora
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
 
-        return $this->orcamento->getOrcamentosReservaPorUnidades();
+        return $this->orcamento->getOrcamentosReservaPorUnidade();
     }
 
 
