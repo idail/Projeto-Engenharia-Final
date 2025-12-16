@@ -26,6 +26,16 @@ class OrcamentoControladora
         return $this->orcamento->buscarOrcamentoReservaAtualizacaoOrcamento();
     }
 
+    public function buscarOrcamentosPorUnidades(
+        $recebe_nome_unidade_construtiva,
+        $recebe_codigo_obra
+    ) {
+        $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+        $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
+
+        return $this->orcamento->getCodigosOrcamentoPorUnidades();
+    }
+
     public function buscarOrcamentosReservaPorUnidades(
         $recebe_nome_unidade_construtiva,
         $recebe_codigo_obra
@@ -37,12 +47,26 @@ class OrcamentoControladora
     }
 
 
-    public function excluirOrcamentosAntesDaAtualizacao($recebe_nome_unidade_construtiva, $recebe_codigo_obra)
+    // public function excluirOrcamentosAntesDaAtualizacao($recebe_nome_unidade_construtiva, $recebe_codigo_obra)
+    // {
+    //     $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+    //     $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
+    //     return $this->orcamento->excluirOrcamentosAntesDaAtualizacao();
+    // }
+
+    public function excluirOrcamentosAntesDaAtualizacao($recebe_codigo_obra, array $recebe_codigos_orcamento_reserva)
     {
-        $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+        // Código da obra
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
+
+        // Lista de códigos dos orçamentos reserva selecionados
+        $this->orcamento->setCodigo_Orcamento_Excluir_Registros_Orcamento_Principal($recebe_codigos_orcamento_reserva);
+
+        // Executa exclusão controlada
         return $this->orcamento->excluirOrcamentosAntesDaAtualizacao();
     }
+
+
 
     public function cadastrarOrcamentoReservaNoOrcamentoPrincipal($recebe_registros_orcamento_atualiza_orcamento_principal)
     {

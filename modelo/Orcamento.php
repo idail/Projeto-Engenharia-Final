@@ -28,6 +28,7 @@ class Orcamento implements OrcamentoInterface
     private $verifica_nome_tabela_orcamento;
     private $registros_orcamento_gravar_orcamento_reserva;
     private $registros_orcamento_reserva_gravar_orcamento_principal;
+    private $codigo_orcamento_excluir_registros_orcamento_principal = [];
 
     public function setCodigo_Orcamento($codigo_orcamento)
     {
@@ -237,6 +238,16 @@ class Orcamento implements OrcamentoInterface
     public function getRegistros_Orcamento_Reserva_Gravar_Orcamento_Principal()
     {
         return $this->registros_orcamento_reserva_gravar_orcamento_principal;
+    }
+
+    public function setCodigo_Orcamento_Excluir_Registros_Orcamento_Principal(array $codigo_orcamento_excluir_registros_orcamento_principal)
+    {
+        $this->codigo_orcamento_excluir_registros_orcamento_principal = $codigo_orcamento_excluir_registros_orcamento_principal;
+    }
+
+    public function getCodigo_Orcamento_Excluir_Registros_Orcamento_Principal()
+    {
+        return $this->codigo_orcamento_excluir_registros_orcamento_principal;
     }
 
     public function buscaOrcamentos()
@@ -615,6 +626,84 @@ class Orcamento implements OrcamentoInterface
         }
     }
 
+    //     public function getOrcamentosReservaPorUnidades()
+    //     {
+    //         $unidadesConstrutivas = $this->getNome_Unidade_Construtiva_Orcamento();
+
+    //         if (empty($unidadesConstrutivas)) {
+    //             return [];
+    //         }
+
+    //         $placeholders = implode(',', array_fill(0, count($unidadesConstrutivas), '?'));
+
+    //         $sql = "
+    //         SELECT
+    //     r.codigo_orcamento_reserva,
+    //     r.nome_unidade_construtiva_orcamento_reserva,
+    //     r.codigo_obra_orcamento_reserva
+    // FROM orcamento_reserva r
+    // WHERE
+    //     r.codigo_obra_orcamento_reserva = ?
+    //     AND r.nome_unidade_construtiva_orcamento_reserva IN ($placeholders)
+    // ORDER BY
+    //     r.nome_unidade_construtiva_orcamento_reserva,
+    //     r.codigo_orcamento_reserva;
+    // ";
+
+    //         $stmt = Conexao::Obtem()->prepare($sql);
+
+    //         $params = array_merge(
+    //             [$this->getCodigo_Obra()],
+    //             $unidadesConstrutivas
+    //         );
+
+    //         $stmt->execute($params);
+
+    //         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    //     }
+
+    public function getCodigosOrcamentoPorUnidades()
+    {
+        try {
+            $unidadesConstrutivas = $this->getNome_Unidade_Construtiva_Orcamento(); // array de nomes
+            $codigoObra = $this->getCodigo_Obra();
+
+            if (empty($unidadesConstrutivas) || !$codigoObra) {
+                return [];
+            }
+
+            // Cria placeholders ?, ?, ? para IN
+            $placeholders = implode(',', array_fill(0, count($unidadesConstrutivas), '?'));
+
+            $sql = "
+            SELECT
+                codigo_orcamento AS codigo_orcamento,
+                codigo_obra AS codigo_obra
+            FROM orcamento
+            WHERE
+                codigo_obra = ?
+                AND nome_unidade_construtiva_orcamento IN ($placeholders)
+            ORDER BY codigo_orcamento
+        ";
+
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // Primeiro parâmetro = código da obra, depois nomes das unidades
+            $params = array_merge([$codigoObra], $unidadesConstrutivas);
+
+            $stmt->execute($params);
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return ['erro' => $e->getMessage()];
+        } catch (Exception $e) {
+            return ['erro' => $e->getMessage()];
+        } finally {
+            Conexao::$conexao = null;
+        }
+    }
+
+
     public function getOrcamentosReservaPorUnidades()
     {
         $unidadesConstrutivas = $this->getNome_Unidade_Construtiva_Orcamento();
@@ -623,48 +712,74 @@ class Orcamento implements OrcamentoInterface
             return [];
         }
 
+        // Cria placeholders (?, ?, ...) para as unidades
         $placeholders = implode(',', array_fill(0, count($unidadesConstrutivas), '?'));
 
         $sql = "
-        SELECT
-            MIN(r.codigo_orcamento_reserva) AS codigo_orcamento_reserva,
-            r.nome_unidade_construtiva_orcamento_reserva,
-            r.codigo_obra_orcamento_reserva
+    SELECT 
+        dados.codigo,
+        dados.nivel,
+        dados.referencia,
+        dados.descricao,
+        dados.quantidade,
+        dados.unidade,
+        dados.preco_unitario,
+        dados.preco_total,
+        dados.codigo_servico,
+        dados.codigo_obra,
+        dados.nome_unidade_construtiva,
+        dados.registro_colado,
+        dados.codigo_pai_colado,
+        dados.registro_selecionado,
+        dados.codigo_pai_registro_selecionado,
+        dados.codigo_usuario,
+        dados.ordenacao_base,
+        dados.referencia_pai,
+        dados.caminho
+    FROM (
+        SELECT 
+            r.codigo_orcamento_reserva AS codigo,
+            r.nivel_orcamento_reserva AS nivel,
+            r.referencia_orcamento_reserva AS referencia,
+            r.descricao_orcamento_reserva AS descricao,
+            r.quantidade_orcada_orcamento_reserva AS quantidade,
+            r.unidade_orcamento_reserva AS unidade,
+            r.preco_unitario_orcamento_reserva AS preco_unitario,
+            r.preco_total_orcamento_reserva AS preco_total,
+            r.codigo_servicos_composicao_orcamento_reserva AS codigo_servico,
+            r.codigo_obra_orcamento_reserva AS codigo_obra,
+            r.nome_unidade_construtiva_orcamento_reserva AS nome_unidade_construtiva,
+            r.registro_colado_orcamento_reserva AS registro_colado,
+            r.codigo_pai_colado_orcamento_reserva AS codigo_pai_colado,
+            r.registro_selecionado_orcamento_reserva AS registro_selecionado,
+            r.codigo_pai_registro_selecionado_orcamento_reserva AS codigo_pai_registro_selecionado,
+            r.codigo_usuario_orcamento_reserva AS codigo_usuario,
+            1 AS ordenacao_base,
+            SUBSTRING_INDEX(r.referencia_orcamento_reserva, '.', 1) AS referencia_pai,
+            r.referencia_orcamento_reserva AS caminho
         FROM orcamento_reserva r
-        WHERE
+        WHERE 
             r.codigo_obra_orcamento_reserva = ?
             AND r.nome_unidade_construtiva_orcamento_reserva IN ($placeholders)
-        GROUP BY
-            r.nome_unidade_construtiva_orcamento_reserva
-        ORDER BY
-            r.nome_unidade_construtiva_orcamento_reserva
+    ) AS dados
+    ORDER BY 
+        ordenacao_base,
+        CASE 
+            WHEN CAST(SUBSTRING_INDEX(caminho, '.', 1) AS UNSIGNED) > 9 THEN 1 
+            ELSE 0 
+        END,
+        caminho;
     ";
 
-        $stmt = Conexao::Obtem()->prepare($sql);
-
-        $params = array_merge(
-            [$this->getCodigo_Obra()],
-            $unidadesConstrutivas
-        );
-
-        $stmt->execute($params);
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-
-
-
-    public function excluirOrcamentosAntesDaAtualizacao()
-    {
         try {
-            $instrucao_exclui_orcamentos_antes_da_atualizacao = "delete from orcamento where nome_unidade_construtiva_orcamento = :recebe_nome_unidade_construtiva_orcamento
-            and codigo_obra = :recebe_codigo_obra";
-            $comando_exclui_orcamentos_antes_da_atualizacao = Conexao::Obtem()->prepare($instrucao_exclui_orcamentos_antes_da_atualizacao);
-            $comando_exclui_orcamentos_antes_da_atualizacao->bindValue(":recebe_nome_unidade_construtiva_orcamento", $this->getNome_Unidade_Construtiva_Orcamento());
-            $comando_exclui_orcamentos_antes_da_atualizacao->bindValue(":recebe_codigo_obra", $this->getCodigo_Obra());
-            $resultado_exclui_orcamentos_antes_da_atualizacao = $comando_exclui_orcamentos_antes_da_atualizacao->execute();
-            return $resultado_exclui_orcamentos_antes_da_atualizacao;
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // Monta os parâmetros: primeiro o código da obra, depois as unidades
+            $params = array_merge([$this->getCodigo_Obra()], $unidadesConstrutivas);
+
+            $stmt->execute($params);
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {
@@ -673,6 +788,65 @@ class Orcamento implements OrcamentoInterface
             Conexao::$conexao = null;
         }
     }
+
+
+
+
+
+    // public function excluirOrcamentosAntesDaAtualizacao()
+    // {
+    //     try {
+    //         $instrucao_exclui_orcamentos_antes_da_atualizacao = "delete from orcamento where nome_unidade_construtiva_orcamento = :recebe_nome_unidade_construtiva_orcamento
+    //         and codigo_obra = :recebe_codigo_obra";
+    //         $comando_exclui_orcamentos_antes_da_atualizacao = Conexao::Obtem()->prepare($instrucao_exclui_orcamentos_antes_da_atualizacao);
+    //         $comando_exclui_orcamentos_antes_da_atualizacao->bindValue(":recebe_nome_unidade_construtiva_orcamento", $this->getNome_Unidade_Construtiva_Orcamento());
+    //         $comando_exclui_orcamentos_antes_da_atualizacao->bindValue(":recebe_codigo_obra", $this->getCodigo_Obra());
+    //         $resultado_exclui_orcamentos_antes_da_atualizacao = $comando_exclui_orcamentos_antes_da_atualizacao->execute();
+    //         return $resultado_exclui_orcamentos_antes_da_atualizacao;
+    //     } catch (PDOException $exception) {
+    //         return $exception->getMessage();
+    //     } catch (Exception $excecao) {
+    //         return $excecao->getMessage();
+    //     } finally {
+    //         Conexao::$conexao = null;
+    //     }
+    // }
+
+    public function excluirOrcamentosAntesDaAtualizacao()
+    {
+        try {
+
+            $codigosOrcamento = $this->getCodigo_Orcamento_Excluir_Registros_Orcamento_Principal(); // array
+            $codigoObra = $this->getCodigo_Obra();
+
+            if (empty($codigosOrcamento)) {
+                return false;
+            }
+
+            // Cria os placeholders (?, ?, ?)
+            $placeholders = implode(',', array_fill(0, count($codigosOrcamento), '?'));
+
+            $sql = "
+            DELETE FROM orcamento
+            WHERE codigo_obra = ?
+            AND codigo_orcamento IN ($placeholders)
+        ";
+
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // Primeiro parâmetro = obra, depois os códigos de orçamento
+            $params = array_merge([$codigoObra], $codigosOrcamento);
+
+            return $stmt->execute($params);
+        } catch (PDOException $exception) {
+            return $exception->getMessage();
+        } catch (Exception $excecao) {
+            return $excecao->getMessage();
+        } finally {
+            Conexao::$conexao = null;
+        }
+    }
+
 
     public function cadastrarOrcamentoReservaNoOrcamentoPrincipal()
     {
