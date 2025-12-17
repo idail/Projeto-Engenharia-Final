@@ -57,76 +57,181 @@ class Relatorio_Emissao_Orcamento
         try {
             $con = Conexao::Obtem();
 
+            //caso seja necessario buscar dados de orcamento_reserva
+
+            //         $sqlDados = "
+            //     SELECT
+            // ore.referencia_orcamento_reserva AS referencia,
+            // ore.descricao_orcamento_reserva AS descricao,
+            // ore.unidade_orcamento_reserva AS unidade,
+            // ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
+            // ore.nome_unidade_construtiva_orcamento_reserva AS unidade_construtiva,
+
+            // SUM(CASE WHEN ins.tipo_do_insumo = 'mao_de_obra'
+            //     THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //     ELSE 0 END) AS total_mao_de_obra,
+
+            // SUM(CASE WHEN ins.tipo_do_insumo = 'material'
+            //     THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //     ELSE 0 END) AS total_materiais,
+
+            // SUM(CASE WHEN ins.tipo_do_insumo = 'equipamento_de_obra'
+            //     THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //     ELSE 0 END) AS total_equipamentos,
+
+            // SUM(CASE WHEN ins.tipo_do_insumo = 'verba'
+            //     THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //     ELSE 0 END) AS total_verbas
+
+
+            //     FROM orcamento_reserva ore
+            //     LEFT JOIN composicao cmp 
+            //         ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
+            //     LEFT JOIN insumos ins 
+            //         ON ins.codigo_insumos_formulario = cmp.codigo_composicao_insumos
+            //     INNER JOIN controle_registro_reserva cr 
+            //         ON cr.codigo_obra_registro_reserva = ore.codigo_obra_orcamento_reserva
+            //     WHERE ore.codigo_obra_orcamento_reserva = :obra
+            // ";
+
+            //         if ($unidadeConstrutiva) {
+            //             // Ajuste do filtro: agora usando o campo correto de orcamento_reserva
+            //             $sqlDados .= " AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)";
+            //         }
+
+            //         $sqlDados .= "
+            //     GROUP BY
+            //         ore.codigo_orcamento_reserva,
+            //         ore.referencia_orcamento_reserva,
+            //         ore.descricao_orcamento_reserva,
+            //         ore.unidade_orcamento_reserva,
+            //         ore.quantidade_orcada_orcamento_reserva
+            //     ORDER BY ore.referencia_orcamento_reserva
+            // ";
+
+            //         $stmt = $con->prepare($sqlDados);
+            //         $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+            //         if ($unidadeConstrutiva) {
+            //             $stmt->bindValue(':unidade', $unidadeConstrutiva, PDO::PARAM_STR);
+            //         }
+            //         $stmt->execute();
+            //         $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            //         // Agrupar por unidade construtiva
+            //         $listaUnidades = [];
+            //         foreach ($dados as $linha) {
+            //             $u = $linha["unidade_construtiva"] ?: "SEM_UNIDADE";
+            //             if (!isset($listaUnidades[$u])) {
+            //                 $listaUnidades[$u] = [];
+            //             }
+            //             $listaUnidades[$u][] = $linha;
+            //         }
+
+            //         // Ordenar as unidades pela ordem em que aparecem no banco
+            //         $ordemUnidades = array_unique(array_column($dados, "unidade_construtiva"));
+            //         $listaUnidadesOrdenada = [];
+
+            //         foreach ($ordemUnidades as $u) {
+            //             if (isset($listaUnidades[$u])) {
+            //                 $listaUnidadesOrdenada[$u] = $listaUnidades[$u];
+            //             }
+            //         }
+
             $sqlDados = "
-        SELECT
-    ore.referencia_orcamento_reserva AS referencia,
-    ore.descricao_orcamento_reserva AS descricao,
-    ore.unidade_orcamento_reserva AS unidade,
-    ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
-    ore.nome_unidade_construtiva_orcamento_reserva AS unidade_construtiva,
+    SELECT
+        o.referencia_orcamento AS referencia,
+        o.descricao_orcamento AS descricao,
+        o.unidade_orcamento AS unidade,
+        o.quantidade_orcada_orcamento AS quantidade_orcada,
+        o.nome_unidade_construtiva_orcamento AS unidade_construtiva,
 
-    SUM(CASE WHEN ins.tipo_do_insumo = 'mao_de_obra'
-        THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-        ELSE 0 END) AS total_mao_de_obra,
+        SUM(
+            CASE 
+                WHEN ins.tipo_do_insumo = 'mao_de_obra'
+                THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                ELSE 0 
+            END
+        ) AS total_mao_de_obra,
 
-    SUM(CASE WHEN ins.tipo_do_insumo = 'material'
-        THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-        ELSE 0 END) AS total_materiais,
+        SUM(
+            CASE 
+                WHEN ins.tipo_do_insumo = 'material'
+                THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                ELSE 0 
+            END
+        ) AS total_materiais,
 
-    SUM(CASE WHEN ins.tipo_do_insumo = 'equipamento_de_obra'
-        THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-        ELSE 0 END) AS total_equipamentos,
+        SUM(
+            CASE 
+                WHEN ins.tipo_do_insumo = 'equipamento_de_obra'
+                THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                ELSE 0 
+            END
+        ) AS total_equipamentos,
 
-    SUM(CASE WHEN ins.tipo_do_insumo = 'verba'
-        THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-        ELSE 0 END) AS total_verbas
+        SUM(
+            CASE 
+                WHEN ins.tipo_do_insumo = 'verba'
+                THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                ELSE 0 
+            END
+        ) AS total_verbas
 
+    FROM orcamento o
 
-        FROM orcamento_reserva ore
-        LEFT JOIN composicao cmp 
-            ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
-        LEFT JOIN insumos ins 
-            ON ins.codigo_insumos_formulario = cmp.codigo_composicao_insumos
-        INNER JOIN controle_registro_reserva cr 
-            ON cr.codigo_obra_registro_reserva = ore.codigo_obra_orcamento_reserva
-        WHERE ore.codigo_obra_orcamento_reserva = :obra
-    ";
+    LEFT JOIN composicao cmp 
+        ON cmp.codigo_servicos = o.codigo_servicos_composicao_orcamento
+
+    LEFT JOIN insumos ins 
+        ON ins.codigo_insumos_formulario = cmp.codigo_composicao_insumos
+
+    INNER JOIN controle_registro_reserva cr 
+        ON cr.codigo_obra_registro_reserva = o.codigo_obra
+
+    WHERE o.codigo_obra = :obra
+";
 
             if ($unidadeConstrutiva) {
-                // Ajuste do filtro: agora usando o campo correto de orcamento_reserva
-                $sqlDados .= " AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)";
+                $sqlDados .= "
+        AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:unidade)
+    ";
             }
 
             $sqlDados .= "
-        GROUP BY
-            ore.codigo_orcamento_reserva,
-            ore.referencia_orcamento_reserva,
-            ore.descricao_orcamento_reserva,
-            ore.unidade_orcamento_reserva,
-            ore.quantidade_orcada_orcamento_reserva
-        ORDER BY ore.referencia_orcamento_reserva
-    ";
+    GROUP BY
+        o.codigo_orcamento,
+        o.referencia_orcamento,
+        o.descricao_orcamento,
+        o.unidade_orcamento,
+        o.quantidade_orcada_orcamento,
+        o.nome_unidade_construtiva_orcamento
+    ORDER BY o.referencia_orcamento
+";
 
             $stmt = $con->prepare($sqlDados);
             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+
             if ($unidadeConstrutiva) {
                 $stmt->bindValue(':unidade', $unidadeConstrutiva, PDO::PARAM_STR);
             }
+
             $stmt->execute();
             $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             // Agrupar por unidade construtiva
             $listaUnidades = [];
             foreach ($dados as $linha) {
-                $u = $linha["unidade_construtiva"] ?: "SEM_UNIDADE";
+                $u = $linha['unidade_construtiva'] ?: 'SEM_UNIDADE';
+
                 if (!isset($listaUnidades[$u])) {
                     $listaUnidades[$u] = [];
                 }
+
                 $listaUnidades[$u][] = $linha;
             }
 
             // Ordenar as unidades pela ordem em que aparecem no banco
-            $ordemUnidades = array_unique(array_column($dados, "unidade_construtiva"));
+            $ordemUnidades = array_unique(array_column($dados, 'unidade_construtiva'));
             $listaUnidadesOrdenada = [];
 
             foreach ($ordemUnidades as $u) {
@@ -353,52 +458,124 @@ class Relatorio_Emissao_Orcamento
         try {
             $con = Conexao::Obtem();
 
+            //     // === BUSCA DOS DADOS =====================================================
+            //     $sqlDados = "
+            //     SELECT
+            //         ore.referencia_orcamento_reserva AS referencia,
+            //         ore.descricao_orcamento_reserva AS descricao,
+            //         ore.unidade_orcamento_reserva AS unidade,
+            //         ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
+            //         ore.nome_unidade_construtiva_orcamento_reserva AS unidade_construtiva,
+
+            //         SUM(CASE WHEN ins.tipo_do_insumo = 'mao_de_obra'
+            //             THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //             ELSE 0 END) AS total_mao_de_obra,
+
+            //         SUM(CASE WHEN ins.tipo_do_insumo = 'material'
+            //             THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //             ELSE 0 END) AS total_materiais,
+
+            //         SUM(CASE WHEN ins.tipo_do_insumo = 'equipamento_de_obra'
+            //             THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //             ELSE 0 END) AS total_equipamentos,
+
+            //         SUM(CASE WHEN ins.tipo_do_insumo = 'verba'
+            //             THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
+            //             ELSE 0 END) AS total_verbas
+
+            //     FROM orcamento_reserva ore
+            //     LEFT JOIN composicao cmp 
+            //         ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
+            //     LEFT JOIN insumos ins 
+            //         ON ins.codigo_insumos_formulario = cmp.codigo_composicao_insumos
+            //     WHERE ore.codigo_obra_orcamento_reserva = :obra
+            // ";
+
+            //     if ($unidadeConstrutivaFiltro) {
+            //         $sqlDados .= " AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)";
+            //     }
+
+            //     $sqlDados .= "
+            //     GROUP BY
+            //         ore.codigo_orcamento_reserva,
+            //         ore.referencia_orcamento_reserva,
+            //         ore.descricao_orcamento_reserva,
+            //         ore.unidade_orcamento_reserva,
+            //         ore.quantidade_orcada_orcamento_reserva
+            //     ORDER BY ore.referencia_orcamento_reserva
+            // ";
+
+            //     $stmt = $con->prepare($sqlDados);
+            //     $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+
+            //     if ($unidadeConstrutivaFiltro) {
+            //         $stmt->bindValue(':unidade', $unidadeConstrutivaFiltro, PDO::PARAM_STR);
+            //     }
+
+            //     $stmt->execute();
+            //     $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            //     // AGRUPAR POR UNIDADE CONSTRUTIVA
+            //     $listaUnidades = [];
+            //     foreach ($dados as $linha) {
+            //         $u = $linha["unidade_construtiva"] ?: "SEM_UNIDADE";
+            //         $listaUnidades[$u][] = $linha;
+            //     }
+
+            //     ksort($listaUnidades, SORT_NATURAL | SORT_FLAG_CASE);
+
             // === BUSCA DOS DADOS =====================================================
             $sqlDados = "
-            SELECT
-                ore.referencia_orcamento_reserva AS referencia,
-                ore.descricao_orcamento_reserva AS descricao,
-                ore.unidade_orcamento_reserva AS unidade,
-                ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
-                ore.nome_unidade_construtiva_orcamento_reserva AS unidade_construtiva,
+                SELECT
+                    o.referencia_orcamento AS referencia,
+                    o.descricao_orcamento AS descricao,
+                    o.unidade_orcamento AS unidade,
+                    o.quantidade_orcada_orcamento AS quantidade_orcada,
+                    o.nome_unidade_construtiva_orcamento AS unidade_construtiva,
 
-                SUM(CASE WHEN ins.tipo_do_insumo = 'mao_de_obra'
-                    THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-                    ELSE 0 END) AS total_mao_de_obra,
+                    SUM(CASE WHEN ins.tipo_do_insumo = 'mao_de_obra'
+                        THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                        ELSE 0 END) AS total_mao_de_obra,
 
-                SUM(CASE WHEN ins.tipo_do_insumo = 'material'
-                    THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-                    ELSE 0 END) AS total_materiais,
+                    SUM(CASE WHEN ins.tipo_do_insumo = 'material'
+                        THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                        ELSE 0 END) AS total_materiais,
 
-                SUM(CASE WHEN ins.tipo_do_insumo = 'equipamento_de_obra'
-                    THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-                    ELSE 0 END) AS total_equipamentos,
+                    SUM(CASE WHEN ins.tipo_do_insumo = 'equipamento_de_obra'
+                        THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                        ELSE 0 END) AS total_equipamentos,
 
-                SUM(CASE WHEN ins.tipo_do_insumo = 'verba'
-                    THEN (cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva)
-                    ELSE 0 END) AS total_verbas
+                    SUM(CASE WHEN ins.tipo_do_insumo = 'verba'
+                        THEN (cmp.total_composicao * o.quantidade_orcada_orcamento)
+                        ELSE 0 END) AS total_verbas
 
-            FROM orcamento_reserva ore
-            LEFT JOIN composicao cmp 
-                ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
-            LEFT JOIN insumos ins 
-                ON ins.codigo_insumos_formulario = cmp.codigo_composicao_insumos
-            WHERE ore.codigo_obra_orcamento_reserva = :obra
-        ";
+                FROM orcamento o
+
+                LEFT JOIN composicao cmp 
+                    ON cmp.codigo_servicos = o.codigo_servicos_composicao_orcamento
+
+                LEFT JOIN insumos ins 
+                    ON ins.codigo_insumos_formulario = cmp.codigo_composicao_insumos
+
+                WHERE o.codigo_obra = :obra
+            ";
 
             if ($unidadeConstrutivaFiltro) {
-                $sqlDados .= " AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)";
+                $sqlDados .= "
+                    AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:unidade)
+                ";
             }
 
             $sqlDados .= "
-            GROUP BY
-                ore.codigo_orcamento_reserva,
-                ore.referencia_orcamento_reserva,
-                ore.descricao_orcamento_reserva,
-                ore.unidade_orcamento_reserva,
-                ore.quantidade_orcada_orcamento_reserva
-            ORDER BY ore.referencia_orcamento_reserva
-        ";
+                GROUP BY
+                    o.codigo_orcamento,
+                    o.referencia_orcamento,
+                    o.descricao_orcamento,
+                    o.unidade_orcamento,
+                    o.quantidade_orcada_orcamento,
+                    o.nome_unidade_construtiva_orcamento
+                ORDER BY o.referencia_orcamento
+            ";
 
             $stmt = $con->prepare($sqlDados);
             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
@@ -418,6 +595,7 @@ class Relatorio_Emissao_Orcamento
             }
 
             ksort($listaUnidades, SORT_NATURAL | SORT_FLAG_CASE);
+
 
             // DADOS DA OBRA --------------------------------------------
             $sqlObra = "
@@ -604,6 +782,75 @@ class Relatorio_Emissao_Orcamento
         // ----------------------------------------------------------
         // Função para descobrir tipo pela quantidade de pontos
         // ----------------------------------------------------------
+        // function tipoReferencia($ref)
+        // {
+        //     $pontos = substr_count($ref, '.');
+        //     if ($pontos == 0) return 'celula';
+        //     if ($pontos == 1) return 'etapa';
+        //     if ($pontos == 2) return 'subetapa';
+        //     return 'servico';
+        // }
+
+        // $codigoObra = $this->getCodigo_Obra();
+        // $unidadeConstrutiva = $this->getNome_Unidade_Construtiva();
+        // $dataHora = $this->getData_Hora();
+
+        // if (!$codigoObra) {
+        //     die("Código da obra não informado.");
+        // }
+
+        // try {
+        //     $con = Conexao::Obtem();
+
+        //     // ---------------------------------------------------------------------
+        //     // SE O USUÁRIO NÃO SELECIONOU NENHUMA UNIDADE
+        //     // → DEVEMOS BUSCAR TODOS OS ORÇAMENTOS DA OBRA SEPARADOS POR UNIDADE
+        //     // ---------------------------------------------------------------------
+        //     if ($unidadeConstrutiva === "") {
+
+        //         // 1) Buscar TODAS as unidades construtivas distintas da obra
+        //         $sqlUCs = "
+        //         SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento_reserva) AS uc
+        //         FROM orcamento_reserva
+        //         WHERE codigo_obra_orcamento_reserva = :obra
+        //         ORDER BY uc
+        //     ";
+        //         $stmtUC = $con->prepare($sqlUCs);
+        //         $stmtUC->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+        //         $stmtUC->execute();
+        //         $listaUCs = $stmtUC->fetchAll(PDO::FETCH_COLUMN);
+        //     } else {
+        //         // Se selecionou uma unidade exata, criar lista com 1 unidade
+        //         $listaUCs = [$unidadeConstrutiva];
+        //     }
+
+        //     // ---------------------------------------------------------------------
+        //     // Buscar dados gerais da obra
+        //     // ---------------------------------------------------------------------
+        //     $sqlObra = "SELECT nome_obra, tipo_registro_obra, endereco_obra, municipio_obra 
+        //             FROM obra 
+        //             WHERE codigo_obra = :obra";
+        //     $stmtObra = $con->prepare($sqlObra);
+        //     $stmtObra->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+        //     $stmtObra->execute();
+        //     $obra = $stmtObra->fetch(PDO::FETCH_ASSOC);
+
+        //     // Logo → converter para base64
+        //     $logoPath = realpath('../visao/template/imagens/logo_rd_construcoes_engenharia.jpg');
+        //     $logoBase64 = base64_encode(file_get_contents($logoPath));
+        //     $logoDataUri = 'data:image/jpeg;base64,' . $logoBase64;
+        // } catch (Exception $e) {
+        //     die("Erro ao consultar: " . $e->getMessage());
+        // }
+
+        // // -------------------------------------------------------------------------
+        // // INÍCIO DO HTML
+        // // -------------------------------------------------------------------------
+        // ob_start();
+
+        // ----------------------------------------------------------
+        // Função para descobrir tipo pela quantidade de pontos
+        // ----------------------------------------------------------
         function tipoReferencia($ref)
         {
             $pontos = substr_count($ref, '.');
@@ -626,38 +873,37 @@ class Relatorio_Emissao_Orcamento
 
             // ---------------------------------------------------------------------
             // SE O USUÁRIO NÃO SELECIONOU NENHUMA UNIDADE
-            // → DEVEMOS BUSCAR TODOS OS ORÇAMENTOS DA OBRA SEPARADOS POR UNIDADE
             // ---------------------------------------------------------------------
             if ($unidadeConstrutiva === "") {
 
-                // 1) Buscar TODAS as unidades construtivas distintas da obra
                 $sqlUCs = "
-                SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento_reserva) AS uc
-                FROM orcamento_reserva
-                WHERE codigo_obra_orcamento_reserva = :obra
-                ORDER BY uc
-            ";
+            SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento) AS uc
+            FROM orcamento
+            WHERE codigo_obra = :obra
+            ORDER BY uc
+        ";
                 $stmtUC = $con->prepare($sqlUCs);
                 $stmtUC->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
                 $stmtUC->execute();
                 $listaUCs = $stmtUC->fetchAll(PDO::FETCH_COLUMN);
             } else {
-                // Se selecionou uma unidade exata, criar lista com 1 unidade
                 $listaUCs = [$unidadeConstrutiva];
             }
 
             // ---------------------------------------------------------------------
             // Buscar dados gerais da obra
             // ---------------------------------------------------------------------
-            $sqlObra = "SELECT nome_obra, tipo_registro_obra, endereco_obra, municipio_obra 
-                    FROM obra 
-                    WHERE codigo_obra = :obra";
+            $sqlObra = "
+        SELECT nome_obra, tipo_registro_obra, endereco_obra, municipio_obra
+        FROM obra
+        WHERE codigo_obra = :obra
+    ";
             $stmtObra = $con->prepare($sqlObra);
             $stmtObra->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
             $stmtObra->execute();
             $obra = $stmtObra->fetch(PDO::FETCH_ASSOC);
 
-            // Logo → converter para base64
+            // Logo → base64
             $logoPath = realpath('../visao/template/imagens/logo_rd_construcoes_engenharia.jpg');
             $logoBase64 = base64_encode(file_get_contents($logoPath));
             $logoDataUri = 'data:image/jpeg;base64,' . $logoBase64;
@@ -711,17 +957,63 @@ class Relatorio_Emissao_Orcamento
         </style>
         <?php
 
-        // função declarada somente uma vez (fora do loop)
-        if (!function_exists('tipoReferencia')) {
-            function tipoReferencia($ref)
-            {
-                $pontos = substr_count($ref, '.');
-                if ($pontos == 0) return 'celula';
-                if ($pontos == 1) return 'etapa';
-                if ($pontos == 2) return 'subetapa';
-                return 'servico';
-            }
-        }
+        // // função declarada somente uma vez (fora do loop)
+        // if (!function_exists('tipoReferencia')) {
+        //     function tipoReferencia($ref)
+        //     {
+        //         $pontos = substr_count($ref, '.');
+        //         if ($pontos == 0) return 'celula';
+        //         if ($pontos == 1) return 'etapa';
+        //         if ($pontos == 2) return 'subetapa';
+        //         return 'servico';
+        //     }
+        // }
+
+        // // =========================================================================
+        // // LOOP POR TODAS AS UNIDADES CONSTRUTIVAS
+        // // =========================================================================
+        // foreach ($listaUCs as $idxUC => $ucAtual):
+
+        //     // -------------------------------------------------------------
+        //     // Buscar orçamento somente da unidade atual
+        //     // -------------------------------------------------------------
+        //     $sqlDados = "
+        //     SELECT
+        //         ore.referencia_orcamento_reserva AS referencia,
+        //         ore.descricao_orcamento_reserva AS descricao,
+        //         ore.unidade_orcamento_reserva AS unidade,
+        //         ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
+        //         SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) AS preco_total,
+        //         CASE 
+        //             WHEN ore.quantidade_orcada_orcamento_reserva > 0 THEN
+        //                 SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) 
+        //                 / ore.quantidade_orcada_orcamento_reserva
+        //             ELSE 0
+        //         END AS preco_unitario,
+        //         SUBSTRING_INDEX(ore.referencia_orcamento_reserva, '.', 1) AS codigo_pai
+        //     FROM orcamento_reserva ore
+        //     LEFT JOIN composicao cmp 
+        //         ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
+        //     WHERE ore.codigo_obra_orcamento_reserva = :obra
+        //       AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:uc)
+        //     GROUP BY
+        //         ore.codigo_orcamento_reserva,
+        //         ore.referencia_orcamento_reserva,
+        //         ore.descricao_orcamento_reserva,
+        //         ore.unidade_orcamento_reserva,
+        //         ore.quantidade_orcada_orcamento_reserva
+        //     ORDER BY codigo_pai, referencia
+        // ";
+
+        //     $stmt = $con->prepare($sqlDados);
+        //     $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+        //     $stmt->bindValue(':uc', $ucAtual, PDO::PARAM_STR);
+        //     $stmt->execute();
+        //     $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        //     if ($idxUC > 0) {
+        //         echo "<div class='page-break'></div>";
+        //     }
 
         // =========================================================================
         // LOOP POR TODAS AS UNIDADES CONSTRUTIVAS
@@ -732,32 +1024,32 @@ class Relatorio_Emissao_Orcamento
             // Buscar orçamento somente da unidade atual
             // -------------------------------------------------------------
             $sqlDados = "
-            SELECT
-                ore.referencia_orcamento_reserva AS referencia,
-                ore.descricao_orcamento_reserva AS descricao,
-                ore.unidade_orcamento_reserva AS unidade,
-                ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
-                SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) AS preco_total,
-                CASE 
-                    WHEN ore.quantidade_orcada_orcamento_reserva > 0 THEN
-                        SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) 
-                        / ore.quantidade_orcada_orcamento_reserva
-                    ELSE 0
-                END AS preco_unitario,
-                SUBSTRING_INDEX(ore.referencia_orcamento_reserva, '.', 1) AS codigo_pai
-            FROM orcamento_reserva ore
-            LEFT JOIN composicao cmp 
-                ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
-            WHERE ore.codigo_obra_orcamento_reserva = :obra
-              AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:uc)
-            GROUP BY
-                ore.codigo_orcamento_reserva,
-                ore.referencia_orcamento_reserva,
-                ore.descricao_orcamento_reserva,
-                ore.unidade_orcamento_reserva,
-                ore.quantidade_orcada_orcamento_reserva
-            ORDER BY codigo_pai, referencia
-        ";
+        SELECT
+            o.referencia_orcamento AS referencia,
+            o.descricao_orcamento AS descricao,
+            o.unidade_orcamento AS unidade,
+            o.quantidade_orcada_orcamento AS quantidade_orcada,
+            SUM(cmp.total_composicao * o.quantidade_orcada_orcamento) AS preco_total,
+            CASE 
+                WHEN o.quantidade_orcada_orcamento > 0 THEN
+                    SUM(cmp.total_composicao * o.quantidade_orcada_orcamento)
+                    / o.quantidade_orcada_orcamento
+                ELSE 0
+            END AS preco_unitario,
+            SUBSTRING_INDEX(o.referencia_orcamento, '.', 1) AS codigo_pai
+        FROM orcamento o
+        LEFT JOIN composicao cmp 
+            ON cmp.codigo_servicos = o.codigo_servicos_composicao_orcamento
+        WHERE o.codigo_obra = :obra
+          AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:uc)
+        GROUP BY
+            o.codigo_orcamento,
+            o.referencia_orcamento,
+            o.descricao_orcamento,
+            o.unidade_orcamento,
+            o.quantidade_orcada_orcamento
+        ORDER BY codigo_pai, referencia
+    ";
 
             $stmt = $con->prepare($sqlDados);
             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
@@ -1015,6 +1307,134 @@ class Relatorio_Emissao_Orcamento
     public function gerar_relatorio_emissao_orcamento_sintetico_xls()
     {
         // função utilitária (declara apenas se não existir)
+        //         if (!function_exists('tipoReferencia')) {
+        //             function tipoReferencia($ref)
+        //             {
+        //                 $pontos = substr_count($ref, '.');
+        //                 if ($pontos == 0) return 'celula';
+        //                 if ($pontos == 1) return 'etapa';
+        //                 if ($pontos == 2) return 'subetapa';
+        //                 return 'servico';
+        //             }
+        //         }
+
+        //         $codigoObra = $this->getCodigo_Obra();
+        //         $unidadeConstrutiva = trim($this->getNome_Unidade_Construtiva());
+        //         $dataHora = $this->getData_Hora();
+
+        //         if (!$codigoObra) {
+        //             die("Código da obra não informado.");
+        //         }
+
+        //         try {
+        //             $con = Conexao::Obtem();
+
+        //             // lista de UCs (se vazio: todas; se informado: só a informada)
+        //             if ($unidadeConstrutiva === "") {
+        //                 //     $sqlUCs = "
+        //                 //     SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento) AS uc
+        //                 //     FROM orcamento
+        //                 //     WHERE codigo_obra = :obra
+        //                 //     ORDER BY uc
+        //                 // ";
+        //                 $sqlUCs = "
+        //     SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento_reserva) AS uc
+        //     FROM orcamento_reserva
+        //     WHERE codigo_obra_orcamento_reserva = :obra
+        //     ORDER BY uc
+        // ";
+        //                 $stmtUC = $con->prepare($sqlUCs);
+        //                 $stmtUC->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+        //                 $stmtUC->execute();
+        //                 $listaUCs = $stmtUC->fetchAll(PDO::FETCH_COLUMN);
+        //             } else {
+        //                 $listaUCs = [$unidadeConstrutiva];
+        //             }
+
+        //             // dados da obra
+        //             $sqlObra = "SELECT nome_obra, tipo_registro_obra, endereco_obra, municipio_obra 
+        //                     FROM obra WHERE codigo_obra = :obra";
+        //             $stmtObra = $con->prepare($sqlObra);
+        //             $stmtObra->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+        //             $stmtObra->execute();
+        //             $obra = $stmtObra->fetch(PDO::FETCH_ASSOC);
+        //         } catch (Exception $e) {
+        //             die("Erro ao consultar: " . $e->getMessage());
+        //         }
+
+        //         // ---------- inicia PhpSpreadsheet ----------
+        //         $spreadsheet = new Spreadsheet();
+        //         $sheet = $spreadsheet->getActiveSheet();
+        //         $sheet->setTitle('Orçamento');
+
+        //         // formata número (usar padrão com 2 decimais)
+        //         $numFormat = '#,##0.00';
+
+        //         // caminho da logo (respeita o caminho que você já usa)
+        //         $logoPath = realpath(__DIR__ . '/../visao/template/imagens/logo_rd_construcoes_engenharia.jpg');
+        //         $row = 1;
+
+        //         foreach ($listaUCs as $idxUC => $ucAtual) {
+
+        //             // buscar dados da unidade atual (usando a tabela orcamento, como na sua versão XLS)
+        //             //     $sqlDados = "
+        //             //     SELECT
+        //             //         o.referencia_orcamento AS referencia,
+        //             //         o.descricao_orcamento AS descricao,
+        //             //         o.unidade_orcamento AS unidade,
+        //             //         o.quantidade_orcada_orcamento AS quantidade_orcada,
+        //             //         SUM(c.total_composicao * o.quantidade_orcada_orcamento) AS preco_total,
+        //             //         CASE 
+        //             //             WHEN o.quantidade_orcada_orcamento > 0 THEN
+        //             //                 SUM(c.total_composicao * o.quantidade_orcada_orcamento) / o.quantidade_orcada_orcamento
+        //             //             ELSE 0
+        //             //         END AS preco_unitario
+        //             //     FROM orcamento o
+        //             //     LEFT JOIN composicao c 
+        //             //         ON c.codigo_servicos = o.codigo_servicos_composicao_orcamento
+        //             //     WHERE o.codigo_obra = :obra
+        //             //       AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:uc)
+        //             //     GROUP BY
+        //             //         o.codigo_orcamento, o.referencia_orcamento, o.descricao_orcamento,
+        //             //         o.unidade_orcamento, o.quantidade_orcada_orcamento
+        //             //     ORDER BY referencia
+        //             // ";
+
+        //             $sqlDados = "
+        //     SELECT
+        //         ore.referencia_orcamento_reserva AS referencia,
+        //         ore.descricao_orcamento_reserva AS descricao,
+        //         ore.unidade_orcamento_reserva AS unidade,
+        //         ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
+        //         SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) AS preco_total,
+        //         CASE 
+        //             WHEN ore.quantidade_orcada_orcamento_reserva > 0 THEN
+        //                 SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) 
+        //                 / ore.quantidade_orcada_orcamento_reserva
+        //             ELSE 0
+        //         END AS preco_unitario
+        //     FROM orcamento_reserva ore
+        //     LEFT JOIN composicao cmp 
+        //         ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
+        //     WHERE ore.codigo_obra_orcamento_reserva = :obra
+        //       AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:uc)
+        //     GROUP BY
+        //         ore.codigo_orcamento_reserva,
+        //         ore.referencia_orcamento_reserva,
+        //         ore.descricao_orcamento_reserva,
+        //         ore.unidade_orcamento_reserva,
+        //         ore.quantidade_orcada_orcamento_reserva
+        //     ORDER BY referencia
+        // ";
+
+
+        //             $stmt = $con->prepare($sqlDados);
+        //             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
+        //             $stmt->bindValue(':uc', $ucAtual, PDO::PARAM_STR);
+        //             $stmt->execute();
+        //             $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        // função utilitária (declara apenas se não existir)
         if (!function_exists('tipoReferencia')) {
             function tipoReferencia($ref)
             {
@@ -1037,20 +1457,16 @@ class Relatorio_Emissao_Orcamento
         try {
             $con = Conexao::Obtem();
 
-            // lista de UCs (se vazio: todas; se informado: só a informada)
+            // ---------------------------------------------------------------------
+            // Lista de unidades construtivas
+            // ---------------------------------------------------------------------
             if ($unidadeConstrutiva === "") {
-                //     $sqlUCs = "
-                //     SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento) AS uc
-                //     FROM orcamento
-                //     WHERE codigo_obra = :obra
-                //     ORDER BY uc
-                // ";
                 $sqlUCs = "
-    SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento_reserva) AS uc
-    FROM orcamento_reserva
-    WHERE codigo_obra_orcamento_reserva = :obra
-    ORDER BY uc
-";
+            SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento) AS uc
+            FROM orcamento
+            WHERE codigo_obra = :obra
+            ORDER BY uc
+        ";
                 $stmtUC = $con->prepare($sqlUCs);
                 $stmtUC->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
                 $stmtUC->execute();
@@ -1059,9 +1475,14 @@ class Relatorio_Emissao_Orcamento
                 $listaUCs = [$unidadeConstrutiva];
             }
 
-            // dados da obra
-            $sqlObra = "SELECT nome_obra, tipo_registro_obra, endereco_obra, municipio_obra 
-                    FROM obra WHERE codigo_obra = :obra";
+            // ---------------------------------------------------------------------
+            // Dados da obra
+            // ---------------------------------------------------------------------
+            $sqlObra = "
+        SELECT nome_obra, tipo_registro_obra, endereco_obra, municipio_obra
+        FROM obra
+        WHERE codigo_obra = :obra
+    ";
             $stmtObra = $con->prepare($sqlObra);
             $stmtObra->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
             $stmtObra->execute();
@@ -1070,77 +1491,64 @@ class Relatorio_Emissao_Orcamento
             die("Erro ao consultar: " . $e->getMessage());
         }
 
-        // ---------- inicia PhpSpreadsheet ----------
+        // -------------------------------------------------------------------------
+        // PhpSpreadsheet
+        // -------------------------------------------------------------------------
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Orçamento');
 
-        // formata número (usar padrão com 2 decimais)
+        // formato numérico padrão
         $numFormat = '#,##0.00';
 
-        // caminho da logo (respeita o caminho que você já usa)
+        // caminho da logo
         $logoPath = realpath(__DIR__ . '/../visao/template/imagens/logo_rd_construcoes_engenharia.jpg');
+
         $row = 1;
 
+        // =========================================================================
+        // LOOP POR UNIDADE CONSTRUTIVA
+        // =========================================================================
         foreach ($listaUCs as $idxUC => $ucAtual) {
 
-            // buscar dados da unidade atual (usando a tabela orcamento, como na sua versão XLS)
-            //     $sqlDados = "
-            //     SELECT
-            //         o.referencia_orcamento AS referencia,
-            //         o.descricao_orcamento AS descricao,
-            //         o.unidade_orcamento AS unidade,
-            //         o.quantidade_orcada_orcamento AS quantidade_orcada,
-            //         SUM(c.total_composicao * o.quantidade_orcada_orcamento) AS preco_total,
-            //         CASE 
-            //             WHEN o.quantidade_orcada_orcamento > 0 THEN
-            //                 SUM(c.total_composicao * o.quantidade_orcada_orcamento) / o.quantidade_orcada_orcamento
-            //             ELSE 0
-            //         END AS preco_unitario
-            //     FROM orcamento o
-            //     LEFT JOIN composicao c 
-            //         ON c.codigo_servicos = o.codigo_servicos_composicao_orcamento
-            //     WHERE o.codigo_obra = :obra
-            //       AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:uc)
-            //     GROUP BY
-            //         o.codigo_orcamento, o.referencia_orcamento, o.descricao_orcamento,
-            //         o.unidade_orcamento, o.quantidade_orcada_orcamento
-            //     ORDER BY referencia
-            // ";
-
+            // -------------------------------------------------------------
+            // Buscar dados do orçamento da unidade atual
+            // -------------------------------------------------------------
             $sqlDados = "
-    SELECT
-        ore.referencia_orcamento_reserva AS referencia,
-        ore.descricao_orcamento_reserva AS descricao,
-        ore.unidade_orcamento_reserva AS unidade,
-        ore.quantidade_orcada_orcamento_reserva AS quantidade_orcada,
-        SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) AS preco_total,
-        CASE 
-            WHEN ore.quantidade_orcada_orcamento_reserva > 0 THEN
-                SUM(cmp.total_composicao * ore.quantidade_orcada_orcamento_reserva) 
-                / ore.quantidade_orcada_orcamento_reserva
-            ELSE 0
-        END AS preco_unitario
-    FROM orcamento_reserva ore
-    LEFT JOIN composicao cmp 
-        ON cmp.codigo_servicos = ore.codigo_servicos_composicao_orcamento_reserva
-    WHERE ore.codigo_obra_orcamento_reserva = :obra
-      AND TRIM(ore.nome_unidade_construtiva_orcamento_reserva) = TRIM(:uc)
-    GROUP BY
-        ore.codigo_orcamento_reserva,
-        ore.referencia_orcamento_reserva,
-        ore.descricao_orcamento_reserva,
-        ore.unidade_orcamento_reserva,
-        ore.quantidade_orcada_orcamento_reserva
-    ORDER BY referencia
-";
-
+        SELECT
+            o.referencia_orcamento AS referencia,
+            o.descricao_orcamento AS descricao,
+            o.unidade_orcamento AS unidade,
+            o.quantidade_orcada_orcamento AS quantidade_orcada,
+            SUM(c.total_composicao * o.quantidade_orcada_orcamento) AS preco_total,
+            CASE 
+                WHEN o.quantidade_orcada_orcamento > 0 THEN
+                    SUM(c.total_composicao * o.quantidade_orcada_orcamento)
+                    / o.quantidade_orcada_orcamento
+                ELSE 0
+            END AS preco_unitario
+        FROM orcamento o
+        LEFT JOIN composicao c
+            ON c.codigo_servicos = o.codigo_servicos_composicao_orcamento
+        WHERE o.codigo_obra = :obra
+          AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:uc)
+        GROUP BY
+            o.codigo_orcamento,
+            o.referencia_orcamento,
+            o.descricao_orcamento,
+            o.unidade_orcamento,
+            o.quantidade_orcada_orcamento
+        ORDER BY referencia
+    ";
 
             $stmt = $con->prepare($sqlDados);
             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
             $stmt->bindValue(':uc', $ucAtual, PDO::PARAM_STR);
             $stmt->execute();
             $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            // aqui segue sua lógica de escrita no XLS (linhas, estilos, totais etc.)
+
 
             // se não for a primeira unidade, deixa duas linhas em branco antes e incrementa row
             if ($idxUC > 0) $row += 2;
