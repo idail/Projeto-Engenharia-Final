@@ -2964,6 +2964,41 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
             success: function (retorno_excluir_orcamento_reserva) {
               debugger;
               console.log(retorno_excluir_orcamento_reserva);
+
+
+              $.ajax({
+                url: "../../API/ControleRegistroReservaAPI.php",
+                type: "post",
+                dataType: "json",
+                data: {
+                  processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
+                  valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+                  valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
+                  valor_codigo_unidade_construtiva_atualizar_registro_reserva: recebe_codigo_unidade_construtiva_atualiza_orcamento.trim(),
+                },
+                success: function (retorno_registro_reserva) {
+                  debugger;
+
+                  console.log(retorno_registro_reserva);
+
+                  if (retorno_registro_reserva) {
+                    $("#mensagem-orcamento-atualizado").html("Orçamento atualizado com sucesso");
+
+                    const mensagem = $("#exibi-mensagem-orcamento-atualizado");
+
+                    mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                    mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                  }
+                },
+                error: function (xhr, status, error) {
+                  $("#mensagem-erro-orcamento-atualizado").html("Orçamento não foi atualizado com sucesso");
+
+                  const mensagem = $("#exibi-mensagem-erro-orcamento-atualizado");
+
+                  mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                  mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                },
+              });
             },
             error: function (xhr, status, error) {
 
