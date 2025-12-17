@@ -69,3 +69,4 @@ class ControleRegistroReservaControladora
         return $this->controle_registro_reserva->controleRegistroReservaLote();
     }
 }
+?>
