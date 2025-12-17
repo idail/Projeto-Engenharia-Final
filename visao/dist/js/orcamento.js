@@ -1884,6 +1884,22 @@ function carregarUnidadesConstrutivas(codigoObra) {
   });
 }
 
+function obterCodigosUnidadesConstrutivasSelecionadas() {
+  debugger;
+  let codigos = [];
+
+  $("#unidades-construtivas-atualiza-orcamento option:selected").each(function () {
+    let codigo = $(this).val();
+
+    if (codigo) {
+      codigos.push(parseInt(codigo, 10));
+    }
+  });
+
+  return codigos;
+}
+
+
 function obterUnidadesSelecionadas() {
   debugger;
   let unidades = [];
@@ -1947,10 +1963,14 @@ let mapaOrcamentosPorUnidade = {};   // Armazena todos os registros completos po
 let registrosParaInsercao = [];
 // 🔹 variável global
 let codigosOrcamentoReserva = [];
+
+let codigo_unidade_construtivas_selecionadas;
 $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
   debugger;
 
   let unidadesSelecionadas = obterUnidadesSelecionadas();
+
+  codigo_unidade_construtivas_selecionadas = obterCodigosUnidadesConstrutivasSelecionadas();
 
   let selectOrcamentos = $("#orcamentos-atualiza-orcamento");
 
@@ -1978,7 +1998,7 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
   let codigoUnidade = ultimaUnidade.codigo;
 
   // 🔍 debug
-  console.log("Última unidade selecionada:", codigoUnidade, nomeUnidade);
+  console.log("Última unidade selecionada:", codigoUnidade, nomeUnidade,codigo_unidade_construtivas_selecionadas);
 
   $.ajax({
     url: "../../API/ControleRegistroReservaAPI.php",
@@ -2974,7 +2994,7 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
                   processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
                   valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
                   valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
-                  valor_codigo_unidade_construtiva_atualizar_registro_reserva: recebe_codigo_unidade_construtiva_atualiza_orcamento.trim(),
+                  valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
                 },
                 success: function (retorno_registro_reserva) {
                   debugger;

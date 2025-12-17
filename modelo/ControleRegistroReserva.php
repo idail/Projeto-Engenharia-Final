@@ -118,17 +118,58 @@ class ControleRegistroReserva
         }
     }
 
+    // public function atualizaRegistroReserva()
+    // {
+    //     try {
+    //         $instrucao_atualiza_registro_reserva = "update controle_registro_reserva set controle_registro_reserva = :recebe_controle_registro_reserva where
+    //     codigo_obra_registro_reserva = :recebe_obra_registro_reserva and codigo_unidade_construtiva_registro_reserva = :recebe_codigo_unidade_construtiva_registro_reserva";
+    //         $comando_atualiza_registro_reserva = Conexao::Obtem()->prepare($instrucao_atualiza_registro_reserva);
+    //         $comando_atualiza_registro_reserva->bindValue(":recebe_controle_registro_reserva", $this->getControle_Registro_Reserva());
+    //         $comando_atualiza_registro_reserva->bindValue(":recebe_obra_registro_reserva", $this->getCodigo_Obra_Registro_Reserva());
+    //         $comando_atualiza_registro_reserva->bindValue(":recebe_codigo_unidade_construtiva_registro_reserva", $this->getCodigo_Unidade_Construtiva_Registro_Reserva());
+    //         $resultado_atualiza_registro_reserva = $comando_atualiza_registro_reserva->execute();
+    //         return $resultado_atualiza_registro_reserva;
+    //     } catch (PDOException $exception) {
+    //         return $exception->getMessage();
+    //     } catch (Exception $excecao) {
+    //         return $excecao->getMessage();
+    //     } finally {
+    //         Conexao::$conexao = null;
+    //     }
+    // }
+
     public function atualizaRegistroReserva()
     {
         try {
-            $instrucao_atualiza_registro_reserva = "update controle_registro_reserva set controle_registro_reserva = :recebe_controle_registro_reserva where
-        codigo_obra_registro_reserva = :recebe_obra_registro_reserva and codigo_unidade_construtiva_registro_reserva = :recebe_codigo_unidade_construtiva_registro_reserva";
-            $comando_atualiza_registro_reserva = Conexao::Obtem()->prepare($instrucao_atualiza_registro_reserva);
-            $comando_atualiza_registro_reserva->bindValue(":recebe_controle_registro_reserva", $this->getControle_Registro_Reserva());
-            $comando_atualiza_registro_reserva->bindValue(":recebe_obra_registro_reserva", $this->getCodigo_Obra_Registro_Reserva());
-            $comando_atualiza_registro_reserva->bindValue(":recebe_codigo_unidade_construtiva_registro_reserva", $this->getCodigo_Unidade_Construtiva_Registro_Reserva());
-            $resultado_atualiza_registro_reserva = $comando_atualiza_registro_reserva->execute();
-            return $resultado_atualiza_registro_reserva;
+
+            // Array de códigos das unidades construtivas
+            $codigosUnidades = $this->getCodigo_Unidade_Construtiva_Registro_Reserva(); // array
+            $codigoObra      = $this->getCodigo_Obra_Registro_Reserva();
+            $controle        = $this->getControle_Registro_Reserva();
+
+            if (empty($codigosUnidades) || !is_array($codigosUnidades)) {
+                return false;
+            }
+
+            // Cria ?, ?, ?
+            $placeholders = implode(',', array_fill(0, count($codigosUnidades), '?'));
+
+            $sql = "
+            UPDATE controle_registro_reserva
+            SET controle_registro_reserva = ?
+            WHERE codigo_obra_registro_reserva = ?
+            AND codigo_unidade_construtiva_registro_reserva IN ($placeholders)
+        ";
+
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // ordem: controle, obra, unidades[]
+            $params = array_merge(
+                [$controle, $codigoObra],
+                array_map('intval', $codigosUnidades)
+            );
+
+            return $stmt->execute($params);
         } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {
@@ -137,6 +178,7 @@ class ControleRegistroReserva
             Conexao::$conexao = null;
         }
     }
+
 
     public function controleRegistroReserva()
     {
@@ -217,4 +259,3 @@ class ControleRegistroReserva
         }
     }
 }
-?>

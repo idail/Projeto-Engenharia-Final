@@ -40,13 +40,55 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     } else {
         if ($processo_controle_registro_reserva === "atualizar_controle_registro_reserva_apos_atualizar_orcamento") {
-            $recebe_codigo_obra_atualizar_registro_reserva = $_POST["valor_codigo_obra_atualizar_registro_reserva"];
+            // $recebe_codigo_obra_atualizar_registro_reserva = $_POST["valor_codigo_obra_atualizar_registro_reserva"];
 
-            $recebe_codigo_unidade_construtiva_atualizar_registro_reserva = $_POST["valor_codigo_unidade_construtiva_atualizar_registro_reserva"];
+            // $recebe_codigo_unidade_construtiva_atualizar_registro_reserva = $_POST["valor_codigo_unidade_construtiva_atualizar_registro_reserva"];
 
-            $resultado_atualizar_registro_reserva_apos_atualizar_orcamento =
-                $controle_registro_reserva_controladora->atualizaRegistroReserva(0, $recebe_codigo_obra_atualizar_registro_reserva, $recebe_codigo_unidade_construtiva_atualizar_registro_reserva);
-            echo json_encode($resultado_atualizar_registro_reserva_apos_atualizar_orcamento);
+            // $resultado_atualizar_registro_reserva_apos_atualizar_orcamento =
+            //     $controle_registro_reserva_controladora->atualizaRegistroReserva(0, $recebe_codigo_obra_atualizar_registro_reserva, $recebe_codigo_unidade_construtiva_atualizar_registro_reserva);
+            // echo json_encode($resultado_atualizar_registro_reserva_apos_atualizar_orcamento);
+
+            // 🔹 Código da obra (escala)
+            if (!isset($_POST["valor_codigo_obra_atualizar_registro_reserva"])) {
+                echo json_encode(false);
+                exit;
+            }
+
+            $recebe_codigo_obra_atualizar_registro_reserva =
+                (int) $_POST["valor_codigo_obra_atualizar_registro_reserva"];
+
+            // 🔹 Códigos das unidades construtivas (array)
+            if (!isset($_POST["valor_codigo_unidade_construtiva_atualizar_registro_reserva"])) {
+                echo json_encode(false);
+                exit;
+            }
+
+            $recebe_codigo_unidade_construtiva_atualizar_registro_reserva =
+                $_POST["valor_codigo_unidade_construtiva_atualizar_registro_reserva"];
+
+            // Garante array
+            if (!is_array($recebe_codigo_unidade_construtiva_atualizar_registro_reserva)) {
+                $recebe_codigo_unidade_construtiva_atualizar_registro_reserva = [
+                    $recebe_codigo_unidade_construtiva_atualizar_registro_reserva
+                ];
+            }
+
+            // Força inteiro nos códigos
+            $recebe_codigo_unidade_construtiva_atualizar_registro_reserva =
+                array_map('intval', $recebe_codigo_unidade_construtiva_atualizar_registro_reserva);
+
+            // 🔹 Controle (0 ou 1)
+            $recebe_controle_registro_reserva = 0;
+
+            $resultado =
+                $controle_registro_reserva_controladora
+                ->atualizaRegistroReserva(
+                    $recebe_controle_registro_reserva,
+                    $recebe_codigo_obra_atualizar_registro_reserva,
+                    $recebe_codigo_unidade_construtiva_atualizar_registro_reserva
+                );
+
+            echo json_encode($resultado);
         }
     }
 } else if ($_SERVER["REQUEST_METHOD"] === "GET") {
@@ -90,4 +132,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo json_encode($resultado);
     }
 }
-?>
