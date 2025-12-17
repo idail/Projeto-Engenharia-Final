@@ -750,11 +750,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 } else if ($_SERVER["REQUEST_METHOD"] === "DELETE") {
     parse_str(file_get_contents("php://input"), $_DELETE);
 
-    if (isset($_DELETE["codigo_orcamento_reserva"])) {
-        $resultado_exclui_registro_orcamento_reserva = $orcamento_controladora->excluirRegistroOrcamentoReserva($_DELETE["codigo_orcamento_reserva"]);
+    // if (isset($_DELETE["codigo_orcamento_reserva"])) {
+    //     $resultado_exclui_registro_orcamento_reserva = $orcamento_controladora->excluirRegistroOrcamentoReserva($_DELETE["codigo_orcamento_reserva"]);
 
-        echo json_encode($resultado_exclui_registro_orcamento_reserva);
-    }
+    //     echo json_encode($resultado_exclui_registro_orcamento_reserva);
+    // }
     if (
         isset($_DELETE['codigo_obra_atualiza_orcamento']) &&
         isset($_DELETE['codigos_orcamento_reserva'])
@@ -771,9 +771,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         echo json_encode($resultado);
         exit;
-    } else if (isset($_DELETE["nome_unidade_construtiva_apos_atualiza_orcamento"]) && isset($_DELETE["codigo_obra_apos_atualiza_orcamento"])) {
-        $resultado_exclui_orcamentos_reserva =
-            $orcamento_controladora->excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado($_DELETE["nome_unidade_construtiva_apos_atualiza_orcamento"], $_DELETE["codigo_obra_apos_atualiza_orcamento"]);
-        echo json_encode($resultado_exclui_orcamentos_reserva);
+    } else if (
+        isset($_DELETE["codigo_orcamento_reserva"]) &&
+        isset($_DELETE["codigo_obra"])
+    ) {
+        // $resultado_exclui_orcamentos_reserva =
+        //     $orcamento_controladora->excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado($_DELETE["nome_unidade_construtiva_apos_atualiza_orcamento"], $_DELETE["codigo_obra_apos_atualiza_orcamento"]);
+        // echo json_encode($resultado_exclui_orcamentos_reserva);
+        // Garante array
+        $codigos = $_DELETE["codigo_orcamento_reserva"];
+        if (!is_array($codigos)) {
+            $codigos = [$codigos];
+        }
+
+        // Força inteiro
+        $codigos = array_map('intval', $codigos);
+
+        // 🔥 CORREÇÃO AQUI
+        $codigo_obra = (int)$_DELETE["codigo_obra"];
+
+        $resultado = $orcamento_controladora
+            ->excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado(
+                $codigos,
+                $codigo_obra
+            );
+        $retorno = "entrou para excluir registros orcamento reserva";
+
+        echo json_encode($retorno);
     }
 }
+?>

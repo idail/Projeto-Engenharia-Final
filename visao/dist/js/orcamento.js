@@ -1945,6 +1945,8 @@ let mapaCodigosOrcamento = [];       // Armazena { codigoOrcamento, codigoObra }
 let mapaOrcamentosPorUnidade = {};   // Armazena todos os registros completos por unidade
 // 🔄 Nova variável global para enviar registros depois
 let registrosParaInsercao = [];
+// 🔹 variável global
+let codigosOrcamentoReserva = [];
 $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
   debugger;
 
@@ -2043,167 +2045,10 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
               debugger;
               console.log(retorno_orcamentos_reserva);
 
-              // const select = document.getElementById("orcamentos-atualiza-orcamento");
+              let codigos_recebidos_orcamento_reserva = retorno_orcamentos_reserva.map(item => item.codigo);
 
-              // // 1️⃣ Habilita
-              // select.disabled = false;
-
-              // // 2️⃣ Limpa
-              // select.innerHTML = "";
-
-              // // 3️⃣ Option padrão
-              // const optionPadrao = document.createElement("option");
-              // optionPadrao.text = "Selecione a(s) unidade(s) construtiva(s)";
-              // optionPadrao.disabled = true;
-              // optionPadrao.selected = true;
-              // select.add(optionPadrao);
-
-              // // 🔄 Zera o mapa global
-              // mapaOrcamentosPorUnidade = {};
-
-              // // 4️⃣ Processa registros
-              // retorno_orcamentos_reserva.forEach(item => {
-              //   const nomeUnidade = item.nome_unidade_construtiva;
-
-              //   if (!mapaOrcamentosPorUnidade[nomeUnidade]) {
-              //     mapaOrcamentosPorUnidade[nomeUnidade] = {
-              //       codigoObra: item.codigo_obra,
-              //       codigosOrcamento: [],
-              //       registros: [] // todos os dados do orcamento_reserva
-              //     };
-              //   }
-
-              //   // Adiciona código se não estiver
-              //   if (!mapaOrcamentosPorUnidade[nomeUnidade].codigosOrcamento.includes(item.codigo)) {
-              //     mapaOrcamentosPorUnidade[nomeUnidade].codigosOrcamento.push(item.codigo);
-              //   }
-
-              //   // Adiciona o registro completo
-              //   mapaOrcamentosPorUnidade[nomeUnidade].registros.push(item);
-              // });
-
-              // // 5️⃣ Popula select com apenas 1 option por unidade
-              // Object.keys(mapaOrcamentosPorUnidade).forEach(nomeUnidade => {
-              //   const dados = mapaOrcamentosPorUnidade[nomeUnidade];
-
-              //   const option = document.createElement("option");
-              //   option.text = nomeUnidade;
-
-              //   // Guarda TODOS os códigos no dataset
-              //   option.dataset.codigosOrcamento = dados.codigosOrcamento.join(",");
-              //   option.dataset.codigoObra = dados.codigoObra;
-
-              //   select.add(option);
-              // });
-
-              // console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
-
-              // const select = document.getElementById("orcamentos-atualiza-orcamento");
-
-              // // 1️⃣ Habilita select
-              // select.disabled = false;
-
-              // // 2️⃣ Limpa select
-              // select.innerHTML = "";
-
-              // // 3️⃣ Option padrão
-              // const optionPadrao = document.createElement("option");
-              // optionPadrao.text = "Selecione a(s) unidade(s) construtiva(s)";
-              // optionPadrao.disabled = true;
-              // optionPadrao.selected = true;
-              // select.add(optionPadrao);
-
-              // // 🔄 Zera o mapa global
-              // mapaOrcamentosPorUnidade = {};
-
-              // // 🔄 Nova variável global para enviar registros depois
-              // // let registrosParaInsercao = [];
-
-              // retorno_orcamentos_reserva.forEach(item => {
-              //   const nomeUnidade = item.nome_unidade_construtiva;
-
-              //   // Se ainda não existe, cria
-              //   if (!mapaOrcamentosPorUnidade[nomeUnidade]) {
-              //     mapaOrcamentosPorUnidade[nomeUnidade] = {
-              //       registros: []
-              //     };
-
-              //     // ➕ cria a option UMA ÚNICA VEZ
-              //     const option = document.createElement("option");
-              //     option.value = nomeUnidade;
-              //     option.text = nomeUnidade;
-              //     select.add(option);
-              //   }
-
-              //   // adiciona registro
-              //   mapaOrcamentosPorUnidade[nomeUnidade].registros.push(item);
-              //   registrosParaInsercao.push(item);
-              // });
-
-
-              // // 5️⃣ Popula select com apenas 1 option por unidade
-              // // Object.keys(mapaOrcamentosPorUnidade).forEach(nomeUnidade => {
-              // //   const option = document.createElement("option");
-              // //   option.text = nomeUnidade;
-              // //   select.add(option);
-
-              // //   // Adiciona todos os registros da unidade na variável global de inserção
-              // //   registrosParaInsercao.push(...mapaOrcamentosPorUnidade[nomeUnidade].registros);
-              // // });
-
-              // console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
-              // console.log("Registros prontos para inserção:", registrosParaInsercao);
-
-              // const select = document.getElementById("orcamentos-atualiza-orcamento");
-
-              // // 1️⃣ Habilita select
-              // select.disabled = false;
-
-              // // 2️⃣ Limpa select
-              // select.innerHTML = "";
-
-              // // 3️⃣ Option padrão
-              // const optionPadrao = document.createElement("option");
-              // optionPadrao.text = "Selecione a(s) unidade(s) construtiva(s)";
-              // optionPadrao.disabled = true;
-              // optionPadrao.selected = true;
-              // select.add(optionPadrao);
-
-              // // 🔄 Zera estruturas
-              // // mapaOrcamentosPorUnidade = {};
-              // // const nomesUnidades = []; // 👈 AQUI está a correção
-
-              // // 🔄 NÃO mexe no registrosParaInsercao (já está correto)
-
-              // // 4️⃣ Processa dados
-              // retorno_orcamentos_reserva.forEach(item => {
-              //   const nomeUnidade = item.nome_unidade_construtiva;
-
-              //   // Cria estrutura se não existir
-              //   if (!mapaOrcamentosPorUnidade[nomeUnidade]) {
-              //     mapaOrcamentosPorUnidade[nomeUnidade] = { registros: [] };
-
-              //     // guarda o nome apenas uma vez
-              //     nomesUnidades.push(nomeUnidade);
-              //   }
-
-              //   // adiciona registros
-              //   mapaOrcamentosPorUnidade[nomeUnidade].registros.push(item);
-              //   registrosParaInsercao.push(item);
-              // });
-
-              // // 5️⃣ Exibe TODAS as unidades no select
-              // nomesUnidades.forEach(nomeUnidade => {
-              //   const option = document.createElement("option");
-              //   option.value = nomeUnidade;
-              //   option.text = nomeUnidade;
-              //   select.add(option);
-              // });
-
-              // console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
-              // console.log("Unidades exibidas:", nomesUnidades);
-              // console.log("Registros prontos para inserção:", registrosParaInsercao);
-
+              // 🔥 espalha os valores, não o array
+              codigosOrcamentoReserva.push(...codigos_recebidos_orcamento_reserva);
 
               const select = document.getElementById("orcamentos-atualiza-orcamento");
 
@@ -2256,6 +2101,7 @@ $("#unidades-construtivas-atualiza-orcamento").on("change", function () {
               console.log("Mapa de orçamentos por unidade:", mapaOrcamentosPorUnidade);
               console.log("Unidades exibidas:", nomesUnidades);
               console.log("Registros prontos para inserção:", registrosParaInsercao);
+              console.log("Codigos orcamento reserva", codigosOrcamentoReserva);
 
 
             },
@@ -3105,6 +2951,26 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
         success: function (retorno_orcamento) {
           debugger;
           console.log(retorno_orcamento);
+
+
+          $.ajax({
+            url: "../../API/OrcamentoAPI.php",
+            type: "DELETE",
+            dataType: "json",
+            data: {
+              codigo_obra: codigoObra.trim(),
+              codigo_orcamento_reserva: codigosOrcamentoReserva,
+            },
+            success: function (retorno_excluir_orcamento_reserva) {
+              debugger;
+              console.log(retorno_excluir_orcamento_reserva);
+            },
+            error: function (xhr, status, error) {
+
+            },
+          });
+
+
         },
         error: function (xhr, status, error) {
 

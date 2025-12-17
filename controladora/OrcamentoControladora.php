@@ -74,9 +74,9 @@ class OrcamentoControladora
         return $this->orcamento->cadastrarOrcamentoReservaNoOrcamentoPrincipal();
     }
 
-    public function excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado($recebe_nome_unidade_construtiva, $recebe_codigo_obra)
+    public function excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado(array $recebe_codigos_orcamento_reserva, $recebe_codigo_obra)
     {
-        $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+        $this->orcamento->setCodigo_Orcamento_Excluir_Registros_Orcamento_Reserva($recebe_codigos_orcamento_reserva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         return $this->orcamento->excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado();
     }
@@ -112,11 +112,11 @@ class OrcamentoControladora
         return $this->orcamento->buscarTodosDescendentesSubetapaSelecionada();
     }
 
-    public function excluirRegistroOrcamentoReserva($recebe_codigo_orcamento)
-    {
-        $this->orcamento->setCodigo_Orcamento($recebe_codigo_orcamento);
-        return $this->orcamento->excluirRegistroOrcamentoReserva();
-    }
+    // public function excluirRegistroOrcamentoReserva($recebe_codigo_orcamento)
+    // {
+    //     $this->orcamento->setCodigo_Orcamento($recebe_codigo_orcamento);
+    //     return $this->orcamento->excluirRegistroOrcamentoReserva();
+    // }
 
     public function buscarTodosRegistrosAbaixoCelulaConstrutivaSelecionada($recebe_nome_unidade_construtiva_orcamento, $recebe_codigo_obra, $recebe_referencia_orcamento)
     {

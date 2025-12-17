@@ -29,6 +29,7 @@ class Orcamento implements OrcamentoInterface
     private $registros_orcamento_gravar_orcamento_reserva;
     private $registros_orcamento_reserva_gravar_orcamento_principal;
     private $codigo_orcamento_excluir_registros_orcamento_principal = [];
+    private $codigo_orcamento_excluir_registros_orcamento_reserva = [];
 
     public function setCodigo_Orcamento($codigo_orcamento)
     {
@@ -248,6 +249,16 @@ class Orcamento implements OrcamentoInterface
     public function getCodigo_Orcamento_Excluir_Registros_Orcamento_Principal()
     {
         return $this->codigo_orcamento_excluir_registros_orcamento_principal;
+    }
+
+    public function setCodigo_Orcamento_Excluir_Registros_Orcamento_Reserva(array $codigo_orcamento_excluir_registros_orcamento_reserva)
+    {
+        $this->codigo_orcamento_excluir_registros_orcamento_reserva = $codigo_orcamento_excluir_registros_orcamento_reserva;
+    }
+
+    public function getCodigo_Orcamento_Excluir_Registros_Orcamento_Reserva()
+    {
+        return $this->codigo_orcamento_excluir_registros_orcamento_reserva;
     }
 
     public function buscaOrcamentos()
@@ -979,16 +990,80 @@ class Orcamento implements OrcamentoInterface
         }
     }
 
+    // public function excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado()
+    // {
+    //     try {
+    //         $instrucao_exclui_orcamentos_reserva_apos_atualizacao = "delete from orcamento_reserva where codigo_obra_orcamento_reserva = :recebe_codigo_obra_orcamento_reserva
+    //         and nome_unidade_construtiva_orcamento_reserva = :recebe_nome_unidade_construtiva_orcamento_reserva";
+    //         $comando_exclui_orcamentos_reserva_apos_atualizacao = Conexao::Obtem()->prepare($instrucao_exclui_orcamentos_reserva_apos_atualizacao);
+    //         $comando_exclui_orcamentos_reserva_apos_atualizacao->bindValue(":recebe_codigo_obra_orcamento_reserva", $this->getCodigo_Obra());
+    //         $comando_exclui_orcamentos_reserva_apos_atualizacao->bindValue(":recebe_nome_unidade_construtiva_orcamento_reserva", $this->getNome_Unidade_Construtiva_Orcamento());
+    //         $resultado_exclui_orcamentos_reserva_apos_atualizacao = $comando_exclui_orcamentos_reserva_apos_atualizacao->execute();
+    //         return $resultado_exclui_orcamentos_reserva_apos_atualizacao;
+    //     } catch (PDOException $exception) {
+    //         return $exception->getMessage();
+    //     } catch (Exception $excecao) {
+    //         return $excecao->getMessage();
+    //     } finally {
+    //         Conexao::$conexao = null;
+    //     }
+    // }
+
     public function excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado()
     {
         try {
-            $instrucao_exclui_orcamentos_reserva_apos_atualizacao = "delete from orcamento_reserva where codigo_obra_orcamento_reserva = :recebe_codigo_obra_orcamento_reserva
-            and nome_unidade_construtiva_orcamento_reserva = :recebe_nome_unidade_construtiva_orcamento_reserva";
-            $comando_exclui_orcamentos_reserva_apos_atualizacao = Conexao::Obtem()->prepare($instrucao_exclui_orcamentos_reserva_apos_atualizacao);
-            $comando_exclui_orcamentos_reserva_apos_atualizacao->bindValue(":recebe_codigo_obra_orcamento_reserva", $this->getCodigo_Obra());
-            $comando_exclui_orcamentos_reserva_apos_atualizacao->bindValue(":recebe_nome_unidade_construtiva_orcamento_reserva", $this->getNome_Unidade_Construtiva_Orcamento());
-            $resultado_exclui_orcamentos_reserva_apos_atualizacao = $comando_exclui_orcamentos_reserva_apos_atualizacao->execute();
-            return $resultado_exclui_orcamentos_reserva_apos_atualizacao;
+
+            // Recebe os códigos (pode vir bagunçado)
+            $codigosOrcamentoReserva =
+                $this->getCodigo_Orcamento_Excluir_Registros_Orcamento_Reserva();
+
+            $codigoObra = (int)$this->getCodigo_Obra();
+
+            if (empty($codigosOrcamentoReserva)) {
+                return false;
+            }
+
+            /*
+         * 🔥 TRATAMENTO DEFINITIVO DO ARRAY
+         */
+
+            // 1️⃣ Se vier array de array → achata
+            if (isset($codigosOrcamentoReserva[0]) && is_array($codigosOrcamentoReserva[0])) {
+                $codigosOrcamentoReserva = array_merge(...$codigosOrcamentoReserva);
+            }
+
+            // 2️⃣ Remove valores vazios
+            $codigosOrcamentoReserva = array_filter($codigosOrcamentoReserva);
+
+            // 3️⃣ Converte tudo para inteiro
+            $codigosOrcamentoReserva = array_map('intval', $codigosOrcamentoReserva);
+
+            // 4️⃣ Remove duplicados
+            $codigosOrcamentoReserva = array_values(array_unique($codigosOrcamentoReserva));
+
+            if (empty($codigosOrcamentoReserva)) {
+                return false;
+            }
+
+            /*
+         * 🔥 SQL
+         */
+
+            // Cria os placeholders (?, ?, ?)
+            $placeholders = implode(',', array_fill(0, count($codigosOrcamentoReserva), '?'));
+
+            $sql = "
+            DELETE FROM orcamento_reserva
+            WHERE codigo_obra_orcamento_reserva = ?
+            AND codigo_orcamento_reserva IN ($placeholders)
+        ";
+
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // Primeiro parâmetro = obra, depois os códigos
+            $params = array_merge([$codigoObra], $codigosOrcamentoReserva);
+
+            return $stmt->execute($params);
         } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {
@@ -997,6 +1072,8 @@ class Orcamento implements OrcamentoInterface
             Conexao::$conexao = null;
         }
     }
+
+
 
     public function buscarTotalOrcamentosObraInformativoTotalObra()
     {
@@ -1125,23 +1202,23 @@ class Orcamento implements OrcamentoInterface
         }
     }
 
-    public function excluirRegistroOrcamentoReserva()
-    {
-        try {
-            $instrucao_excluir_registro_orcamento_reserva =
-                "delete from orcamento_reserva where codigo_orcamento_reserva = :recebe_codigo_orcamento_reserva";
-            $comando_excluir_registro_orcamento_reserva = Conexao::Obtem()->prepare($instrucao_excluir_registro_orcamento_reserva);
-            $comando_excluir_registro_orcamento_reserva->bindValue(":recebe_codigo_orcamento_reserva", $this->getCodigo_Orcamento());
-            $resultado_excluir_registro_orcamento_reserva = $comando_excluir_registro_orcamento_reserva->execute();
-            return $resultado_excluir_registro_orcamento_reserva;
-        } catch (PDOException $exception) {
-            return $exception->getMessage();
-        } catch (Exception $excecao) {
-            return $excecao->getMessage();
-        } finally {
-            Conexao::$conexao = null;
-        }
-    }
+    // public function excluirRegistroOrcamentoReserva()
+    // {
+    //     try {
+    //         $instrucao_excluir_registro_orcamento_reserva =
+    //             "delete from orcamento_reserva where codigo_orcamento_reserva = :recebe_codigo_orcamento_reserva";
+    //         $comando_excluir_registro_orcamento_reserva = Conexao::Obtem()->prepare($instrucao_excluir_registro_orcamento_reserva);
+    //         $comando_excluir_registro_orcamento_reserva->bindValue(":recebe_codigo_orcamento_reserva", $this->getCodigo_Orcamento());
+    //         $resultado_excluir_registro_orcamento_reserva = $comando_excluir_registro_orcamento_reserva->execute();
+    //         return $resultado_excluir_registro_orcamento_reserva;
+    //     } catch (PDOException $exception) {
+    //         return $exception->getMessage();
+    //     } catch (Exception $excecao) {
+    //         return $excecao->getMessage();
+    //     } finally {
+    //         Conexao::$conexao = null;
+    //     }
+    // }
 
     public function buscarTodosRegistrosAbaixoCelulaConstrutivaSelecionada()
     {
