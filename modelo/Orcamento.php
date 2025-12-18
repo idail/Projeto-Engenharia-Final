@@ -673,6 +673,38 @@ class Orcamento implements OrcamentoInterface
     //         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     //     }
 
+    public function buscar_servicos_orcamento_reserva()
+    {
+        try {
+            if ($this->getGravacao_Registros_Reserva()) {
+                $instrucao_buscar_servicos_orcamento_reserva = "SELECT
+    codigo_servicos_composicao_orcamento_reserva,
+    MAX(descricao_orcamento_reserva) AS descricao_orcamento_reserva
+FROM orcamento_reserva
+WHERE
+    codigo_obra_orcamento_reserva = :recebe_codigo_obra_orcamento_reserva
+    AND nome_unidade_construtiva_orcamento_reserva = :recebe_nome_unidade_construtiva_orcamento_reserva
+    AND codigo_servicos_composicao_orcamento_reserva IS NOT NULL
+GROUP BY
+    codigo_servicos_composicao_orcamento_reserva;
+;
+";
+                $comando_buscar_servico_orcamento_reserva = Conexao::Obtem()->prepare($instrucao_buscar_servicos_orcamento_reserva);
+                $comando_buscar_servico_orcamento_reserva->bindValue(":recebe_codigo_obra_orcamento_reserva", $this->getCodigo_Obra());
+                $comando_buscar_servico_orcamento_reserva->bindValue(":recebe_nome_unidade_construtiva_orcamento_reserva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_buscar_servico_orcamento_reserva->execute();
+                $resultado_buscar_servico_orcamento_reserva = $comando_buscar_servico_orcamento_reserva->fetchAll(PDO::FETCH_ASSOC);
+                return $resultado_buscar_servico_orcamento_reserva;
+            }
+        } catch (PDOException $exception) {
+            return $exception->getMessage();
+        } catch (Exception $excecao) {
+            return $excecao->getMessage();
+        } finally {
+            Conexao::$conexao = null;
+        }
+    }
+
     public function getCodigosOrcamentoPorUnidades()
     {
         try {
@@ -4015,4 +4047,3 @@ ORDER BY o.codigo_orcamento_reserva ASC
         }
     }
 }
-?>

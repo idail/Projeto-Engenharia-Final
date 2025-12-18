@@ -746,6 +746,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Retorna para o front
         echo json_encode($retorno);
+    }else if($processo_orcamento === "buscar_servicos_orcamento_reserva")
+    {
+        $recebe_controle_registro_reserva = $_GET["valor_booleano_controle_registro_reserva"];
+
+        $recebe_codigo_obra = $_GET["valor_codigo_obra_busca_servicos_orcamento"];
+
+        $recebe_nome_unidade_construtiva = $_GET["valor_nome_unidade_construtiva_busca_servicos_orcamento"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
+        $retorno_busca_servicos_orcamento = $orcamento_controladora->buscar_servicos_orcamento_reserva($recebe_booleano_controle_registro_reserva,$recebe_codigo_obra,$recebe_nome_unidade_construtiva);
+
+        echo json_encode($retorno_busca_servicos_orcamento);
     }
 } else if ($_SERVER["REQUEST_METHOD"] === "DELETE") {
     parse_str(file_get_contents("php://input"), $_DELETE);

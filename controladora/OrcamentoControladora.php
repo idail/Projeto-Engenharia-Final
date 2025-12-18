@@ -26,6 +26,14 @@ class OrcamentoControladora
         return $this->orcamento->buscarOrcamentoReservaAtualizacaoOrcamento();
     }
 
+    public function buscar_servicos_orcamento_reserva(bool $recebe_booleano_controle_registro_reserva,$recebe_codigo_obra,$recebe_nome_unidade_construtiva)
+    {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
+        $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
+        $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+        return $this->orcamento->buscar_servicos_orcamento_reserva();
+    }
+
     public function buscarOrcamentosPorUnidades(
         $recebe_nome_unidade_construtiva,
         $recebe_codigo_obra
