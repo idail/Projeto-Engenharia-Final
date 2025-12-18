@@ -30,51 +30,61 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         echo json_encode((int)$resultado);
         exit;
-    }else if($processo_servico_reserva === "inserir_servico_reserva_do_orcamento")
-    {
+    } else if ($processo_servico_reserva === "inserir_servico_reserva_do_orcamento") {
         $recebeCodigoTabelaServicos = $dados["valor_NumeroTS"];
 
-            $recebeNomeTabelaServicos = $dados["valor_NomeTS"];
+        $recebeNomeTabelaServicos = $dados["valor_NomeTS"];
 
-            $recebeDescricaoServicos = $dados["valor_DS"];
+        $recebeDescricaoServicos = $dados["valor_DS"];
 
-            $recebeComplementoServicos = $dados["valor_CS"];
+        $recebeComplementoServicos = $dados["valor_CS"];
 
-            $recebeSinonimoServicos = $dados["valor_SS"];
-            
-            $recebeSiglaUnidadeMedidaServicos = $dados["valor_SUMS"];
+        $recebeSinonimoServicos = $dados["valor_SS"];
 
-            $recebeDescricaoUnidadeMedidaServicos = $dados["valor_DUMS"];
+        $recebeSiglaUnidadeMedidaServicos = $dados["valor_SUMS"];
 
-            $recebeNumeroGrupoServicos = $dados["valor_NumeroGS"];
+        $recebeDescricaoUnidadeMedidaServicos = $dados["valor_DUMS"];
 
-            $recebeTipoGrupoServicos = $dados["valor_NomeGS"];
+        $recebeNumeroGrupoServicos = $dados["valor_NumeroGS"];
 
-            $recebeDescritivoServicos = $dados["valor_DescritivoS"];
+        $recebeTipoGrupoServicos = $dados["valor_NomeGS"];
 
-            $recebeMemorialExecutivoServicos = $dados["valor_MemorialES"];
+        $recebeDescritivoServicos = $dados["valor_DescritivoS"];
 
-            $recebeCodigoServicosFormulario = $dados["valor_CAS"];
+        $recebeMemorialExecutivoServicos = $dados["valor_MemorialES"];
 
-            if(!empty($recebeCodigoTabelaServicos) && !empty($recebeNomeTabelaServicos) && !empty($recebeDescricaoServicos) && !empty($recebeComplementoServicos)
+        $recebeCodigoServicosFormulario = $dados["valor_CAS"];
+
+        if (
+            !empty($recebeCodigoTabelaServicos) && !empty($recebeNomeTabelaServicos) && !empty($recebeDescricaoServicos) && !empty($recebeComplementoServicos)
             && !empty($recebeSinonimoServicos) && !empty($recebeSiglaUnidadeMedidaServicos) && !empty($recebeDescricaoUnidadeMedidaServicos) && !empty($recebeNumeroGrupoServicos)
-            && !empty($recebeTipoGrupoServicos) && !empty($recebeDescricaoServicos) && !empty($recebeMemorialExecutivoServicos) && !empty($recebeCodigoServicosFormulario))
-            {
-                $resultadoVerificaDuplicidadeRegistroServicos = $servico_reserva_controladora->VerificaDuplicidadeRegistroServicoReserva($recebeCodigoServicosFormulario);
+            && !empty($recebeTipoGrupoServicos) && !empty($recebeDescricaoServicos) && !empty($recebeMemorialExecutivoServicos) && !empty($recebeCodigoServicosFormulario)
+        ) {
+            $resultadoVerificaDuplicidadeRegistroServicos = $servico_reserva_controladora->VerificaDuplicidadeRegistroServicoReserva($recebeCodigoServicosFormulario);
 
-                if($resultadoVerificaDuplicidadeRegistroServicos)
-                {
-                    echo json_encode("Código auxiliar de serviços já cadastrado");
-                }else{
-                    $resultadoCadastrarS = $servico_reserva_controladora->CadastrarServicosReserva($recebeCodigoTabelaServicos,$recebeNomeTabelaServicos,
-                    $recebeDescricaoServicos,$recebeComplementoServicos,$recebeSinonimoServicos,$recebeSiglaUnidadeMedidaServicos,$recebeDescricaoUnidadeMedidaServicos,
-                    $recebeNumeroGrupoServicos,$recebeTipoGrupoServicos,$recebeDescritivoServicos,$recebeMemorialExecutivoServicos,$recebeCodigoServicosFormulario);
+            if ($resultadoVerificaDuplicidadeRegistroServicos) {
+                echo json_encode("Código auxiliar de serviços já cadastrado");
+            } else {
+                $resultadoCadastrarS = $servico_reserva_controladora->CadastrarServicosReserva(
+                    $recebeCodigoTabelaServicos,
+                    $recebeNomeTabelaServicos,
+                    $recebeDescricaoServicos,
+                    $recebeComplementoServicos,
+                    $recebeSinonimoServicos,
+                    $recebeSiglaUnidadeMedidaServicos,
+                    $recebeDescricaoUnidadeMedidaServicos,
+                    $recebeNumeroGrupoServicos,
+                    $recebeTipoGrupoServicos,
+                    $recebeDescritivoServicos,
+                    $recebeMemorialExecutivoServicos,
+                    $recebeCodigoServicosFormulario
+                );
 
-                    echo json_encode($resultadoCadastrarS);
-                }
-            }else{
-                echo json_encode("Favor verificar o preenchimento dos campos");
+                echo json_encode($resultadoCadastrarS);
             }
+        } else {
+            echo json_encode("Favor verificar o preenchimento dos campos");
+        }
     }
 
 
@@ -137,25 +147,42 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $resultadoBuscaServicoAlteracaoReserva = $servico_reserva_controladora->BuscaServicoEspecificoReserva($recebe_codigo_servicos_alteracao);
 
         echo json_encode($resultadoBuscaServicoAlteracaoReserva);
-    } else if($processo_servico_reserva === "busca_servico_reserva")
-    {
+    } else if ($processo_servico_reserva === "busca_servico_reserva") {
         $recebeFiltroServico = $_GET["valorFiltroServico"];
 
         $recebeBuscaServico = $_GET["valorBuscaServico"];
 
         $recebeOrdenacaoServico = $_GET["valorOrdenacaoServico"];
 
-        $resultadoBuscaServico = $servico_reserva_controladora->BuscarServicoReserva($recebeFiltroServico,$recebeBuscaServico,$recebeOrdenacaoServico);
+        $resultadoBuscaServico = $servico_reserva_controladora->BuscarServicoReserva($recebeFiltroServico, $recebeBuscaServico, $recebeOrdenacaoServico);
 
         echo json_encode($resultadoBuscaServico);
-    }else if($processo_servico_reserva === "busca_dados_servico_formulario_alteracao")
-    {
+    } else if ($processo_servico_reserva === "busca_dados_servico_formulario_alteracao") {
         $recebeCodigoServicosDadosFormulario = $_GET["valor_codigo_busca_servicos_alteracao"];
 
-        $resultadoBuscaServicoDadosFormularioAlteracao = 
-        $servico_reserva_controladora->BuscaServicoDadosFormularioAlteracaoReserva($recebeCodigoServicosDadosFormulario);
+        $resultadoBuscaServicoDadosFormularioAlteracao =
+            $servico_reserva_controladora->BuscaServicoDadosFormularioAlteracaoReserva($recebeCodigoServicosDadosFormulario);
 
         echo json_encode($resultadoBuscaServicoDadosFormularioAlteracao);
+    } else if ($processo_servico_reserva === "busca_servicos_reserva_checagem_atualizacao_revit") {
+        // Recebe o array de códigos
+        $codigos_servicos_reserva = $_GET['valor_codigos_servicos_reserva'] ?? [];
+
+        // Garante que é um array
+        if (!is_array($codigos_servicos_reserva)) {
+            $codigos_servicos_reserva = [$codigos_servicos_reserva];
+        }
+
+        // Sanitiza: garante que são inteiros
+        $codigos_servicos_reserva = array_map('intval', $codigos_servicos_reserva);
+
+        // (Opcional) remove valores inválidos
+        $codigos_servicos_reserva = array_filter($codigos_servicos_reserva);
+
+        $retorno = $servico_reserva_controladora
+        ->BuscarServicosReservaChecagemAtualizacaoRevit($codigos_servicos_reserva);
+
+        echo json_encode($retorno);
     }
 } elseif ($_SERVER["REQUEST_METHOD"] === "DELETE") {
     // Manipule a solicitação DELETE (para excluir insumos)
@@ -180,4 +207,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo json_encode(array("mensagem" => "ID do insumo não fornecido"));
     }
 }
-?>

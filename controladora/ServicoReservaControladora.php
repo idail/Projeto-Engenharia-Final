@@ -109,5 +109,12 @@ class ServicoReservaControladora{
         $resultadoBuscaServicoDadosFormularioAlteracao = $this->servico_reserva->BuscarServicoAlteracaoDadosFormularioReserva();
         return $resultadoBuscaServicoDadosFormularioAlteracao;
     }
+
+    public function BuscarServicosReservaChecagemAtualizacaoRevit(array $recebe_codigos_servicos_reserva)
+    {
+        $this->servico_reserva->setCodigo_Servicos_Reserva_Atualizacao_Revit($recebe_codigos_servicos_reserva);
+        $resultado_busca_servicos_reserva = $this->servico_reserva->BuscarServicosReservaChecagemAtualizacaoRevit();
+        return $resultado_busca_servicos_reserva;
+    }
 }
 ?>

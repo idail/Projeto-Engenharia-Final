@@ -45,9 +45,36 @@ $('#botao-importar-revit').on('click', function () {
 
         let recebe_registros_servicos_orcamento_reserva = await buscar_servicos_orcamento_reserva();
 
-        console.log("registros servicos",recebe_registros_servicos_orcamento_reserva);
+        console.log("registros servicos", recebe_registros_servicos_orcamento_reserva);
 
-        console.log("dados do revit",dados);
+        console.log("dados do revit", dados);
+
+        let servicos = recebe_registros_servicos_orcamento_reserva
+            .map(item => item.codigo_servicos_composicao_orcamento_reserva)
+            .filter(codigo => codigo !== null)
+            .filter((codigo, index, array) => array.indexOf(codigo) === index);
+
+        console.log(servicos);
+
+        $.ajax({
+            url: "../../API/ServicosReservaAPI.php",
+            type: "get",
+            dataType: "json",
+            data: {
+                processo_servico_reserva: "busca_servicos_reserva_checagem_atualizacao_revit",
+                valor_codigos_servicos_reserva:servicos
+            },
+            success: function (retorno_registro_reserva) {
+                debugger;
+
+                // resolve a promise retornando o resultado
+                console.log(retorno_registro_reserva);
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            }
+        });
+
 
         //console.log('Dados importados do Revit:', dados);
 

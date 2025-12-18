@@ -1,7 +1,8 @@
 <?php
 require("Conexao.php");
 require("ServicoReservaInterface.php");
-class ServicoReserva implements ServicoReservaInterface{
+class ServicoReserva implements ServicoReservaInterface
+{
     private $codigo_servicos_reserva;
     private $codigo_tabela_servicos_reserva;
     private $nome_tabela_servicos_reserva;
@@ -19,6 +20,7 @@ class ServicoReserva implements ServicoReservaInterface{
     private $filtro_servicos_reserva;
     private $valor_filtro_servicos_reserva;
     private $valor_ordenacao_servicos_reserva;
+    private $codigo_servicos_reserva_atualizacao_revit = [];
 
     public function setCodigo_Servicos_Reserva($codigo_servicos_reserva)
     {
@@ -190,56 +192,65 @@ class ServicoReserva implements ServicoReservaInterface{
         return $this->valor_ordenacao_servicos_reserva;
     }
 
+    public function setCodigo_Servicos_Reserva_Atualizacao_Revit(array $codigo_servicos_reserva_atualizacao_revit)
+    {
+        $this->codigo_servicos_reserva_atualizacao_revit = $codigo_servicos_reserva_atualizacao_revit;
+    }
+
+    public function getCodigo_Servicos_Reserva_Atualizacao_Revit()
+    {
+        return $this->codigo_servicos_reserva_atualizacao_revit;
+    }
+
     public function cadastrarServicoPrincipaisReserva()
     {
-        try{
-            for ($i=0; $i < count($this->getRegistros_Servicos_Reserva()); $i++)
-            { 
+        try {
+            for ($i = 0; $i < count($this->getRegistros_Servicos_Reserva()); $i++) {
                 $servicos_reserva = $this->getRegistros_Servicos_Reserva()[$i];
                 $instrucao_cadastrar_servicos_principais_reserva = "insert into servicos_reserva(codigo_tabela_servicos_reserva,nome_tabela_servicos_reserva,descricao_servicos_reserva,complemento_servicos_reserva,sinonimo_servicos_reserva,
                 sigla_unidade_medida_servicos_reserva,descricao_unidade_medida_servicos_reserva,grupo_servicos_reserva,grupo_tipo_servicos_reserva,descritivo_servicos_reserva,memorial_executivo_servicos_reserva,codigo_servicos_reserva_formulario)
                 values(:recebe_codigo_tabela_servicos_reserva,:recebe_nome_tabela_servicos_reserva,:recebe_descricao_servicos_reserva,:recebe_complemento_servicos_reserva,:recebe_sinonimo_servicos_reserva,:recebe_sigla_unidade_medida_servicos_reserva,
                 :recebe_descricao_unidade_medida_servicos_reserva,:recebe_grupo_servicos_reserva,:recebe_grupo_tipo_servicos_reserva,:recebe_descritivo_servicos_reserva,:recebe_memorial_executivo_servicos_reserva,:recebe_codigo_servicos_reserva_formulario)";
                 $comando_cadastrar_servicos_principais_reserva = Conexao::Obtem()->prepare($instrucao_cadastrar_servicos_principais_reserva);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_codigo_tabela_servicos_reserva",$servicos_reserva["codigo_tabela_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_nome_tabela_servicos_reserva",$servicos_reserva["nome_tabela_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_descricao_servicos_reserva",$servicos_reserva["descricao_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_complemento_servicos_reserva",$servicos_reserva["complemento_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_sinonimo_servicos_reserva",$servicos_reserva["sinonimo_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_sigla_unidade_medida_servicos_reserva",$servicos_reserva["sigla_unidade_medida_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_descricao_unidade_medida_servicos_reserva",$servicos_reserva["descricao_unidade_medida_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_grupo_servicos_reserva",$servicos_reserva["grupo_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_grupo_tipo_servicos_reserva",$servicos_reserva["grupo_tipo_servicos"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_descritivo_servicos_reserva",$servicos_reserva["descritivo_servico"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_memorial_executivo_servicos_reserva",$servicos_reserva["memorial_executivo_servico"]);
-                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_codigo_servicos_reserva_formulario",$servicos_reserva["codigo_servicos_formulario"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_codigo_tabela_servicos_reserva", $servicos_reserva["codigo_tabela_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_nome_tabela_servicos_reserva", $servicos_reserva["nome_tabela_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_descricao_servicos_reserva", $servicos_reserva["descricao_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_complemento_servicos_reserva", $servicos_reserva["complemento_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_sinonimo_servicos_reserva", $servicos_reserva["sinonimo_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_sigla_unidade_medida_servicos_reserva", $servicos_reserva["sigla_unidade_medida_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_descricao_unidade_medida_servicos_reserva", $servicos_reserva["descricao_unidade_medida_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_grupo_servicos_reserva", $servicos_reserva["grupo_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_grupo_tipo_servicos_reserva", $servicos_reserva["grupo_tipo_servicos"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_descritivo_servicos_reserva", $servicos_reserva["descritivo_servico"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_memorial_executivo_servicos_reserva", $servicos_reserva["memorial_executivo_servico"]);
+                $comando_cadastrar_servicos_principais_reserva->bindValue(":recebe_codigo_servicos_reserva_formulario", $servicos_reserva["codigo_servicos_formulario"]);
                 $comando_cadastrar_servicos_principais_reserva->execute();
 
                 $recebe_ultimo_codigo_registrado_servicos_principais_reserva = Conexao::Obtem()->lastInsertId();
             }
 
             return $recebe_ultimo_codigo_registrado_servicos_principais_reserva;
-        }catch (PDOException $exception) {
+        } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {
             return $excecao->getMessage();
         }
     }
 
-    public function buscarRegistrosIguaisServicoPrincipais():array
+    public function buscarRegistrosIguaisServicoPrincipais(): array
     {
         $registros_servico_principais_reserva = array();
-        try{
+        try {
             $instrucao_busca_servico_principais_reserva = "select * from servicos_reserva";
             $comando_busca_servico_principais_reserva = Conexao::Obtem()->prepare($instrucao_busca_servico_principais_reserva);
             $comando_busca_servico_principais_reserva->execute();
             $registros_servicos_principais_reserva = $comando_busca_servico_principais_reserva->fetchAll(PDO::FETCH_ASSOC);
             return $registros_servicos_principais_reserva;
-        }catch (PDOException $exception) {
-            array_push($registros_servico_principais_reserva,$exception->getMessage());
+        } catch (PDOException $exception) {
+            array_push($registros_servico_principais_reserva, $exception->getMessage());
             return $registros_servico_principais_reserva;
         } catch (Exception $excecao) {
-            array_push($registros_servico_principais_reserva,$excecao->getMessage());
+            array_push($registros_servico_principais_reserva, $excecao->getMessage());
             return $registros_servico_principais_reserva;
         }
     }
@@ -333,7 +344,7 @@ class ServicoReserva implements ServicoReservaInterface{
         return $registro_servicos;
     }
 
-    public function AlterarServicoReserva()    
+    public function AlterarServicoReserva()
     {
         try {
             $instrucaoAlterarServico = "update servicos_reserva set codigo_tabela_servicos_reserva = :recebe_codigo_tabela_servicos_reserva,nome_tabela_servicos_reserva = :recebe_nome_tabela_servicos_reserva
@@ -364,7 +375,7 @@ class ServicoReserva implements ServicoReservaInterface{
             return $exception->getMessage();
         } catch (Exception $excecao) {
             return $excecao->getMessage();
-        } finally{
+        } finally {
             Conexao::$conexao = null;
         }
     }
@@ -401,26 +412,24 @@ class ServicoReserva implements ServicoReservaInterface{
             // AND (c.codigo_composicao_insumos_reserva IS NOT NULL
             //     OR c.codigo_composicao_servicos_reserva IS NOT NULL)";
             $comando_busca_servico_composicao = Conexao::Obtem()->prepare($instrucao_busca_servico_composicao);
-            $comando_busca_servico_composicao->bindValue(":recebe_codigo_servico_reserva",$this->getCodigo_Servicos_Reserva());
+            $comando_busca_servico_composicao->bindValue(":recebe_codigo_servico_reserva", $this->getCodigo_Servicos_Reserva());
             $comando_busca_servico_composicao->execute();
             $resultado_busca_insumo_composicao = $comando_busca_servico_composicao->fetch(PDO::FETCH_ASSOC);
             $verifica_busca_insumo_composicao = (int)$resultado_busca_insumo_composicao["existe"];
 
-            if($verifica_busca_insumo_composicao === 1)
-            {
+            if ($verifica_busca_insumo_composicao === 1) {
                 return "servico possui outros servicos";
-            }else{
+            } else {
                 $instrucao_exclui_servico = "delete from servicos_reserva where codigo_servicos_reserva = :recebe_codigo_servico";
                 $comando_exclui_servico = Conexao::Obtem()->prepare($instrucao_exclui_servico);
-                $comando_exclui_servico->bindValue(":recebe_codigo_servico",$this->getCodigo_Servicos_Reserva());
+                $comando_exclui_servico->bindValue(":recebe_codigo_servico", $this->getCodigo_Servicos_Reserva());
                 $resultado_exclui_servico = $comando_exclui_servico->execute();
-                
-                if($resultado_exclui_servico)
-                {
+
+                if ($resultado_exclui_servico) {
                     return true;
-                }else{
+                } else {
                     return false;
-                } 
+                }
             }
         } catch (PDOException $exception) {
             return $exception->getMessage();
@@ -582,6 +591,43 @@ class ServicoReserva implements ServicoReservaInterface{
         }
 
         return $registro_servico;
+    }
+
+    public function BuscarServicosReservaChecagemAtualizacaoRevit()
+    {
+        $codigosServicos = $this->getCodigo_Servicos_Reserva_Atualizacao_Revit();
+
+        if (empty($codigosServicos)) {
+            return [];
+        }
+
+        try {
+
+            // 1) Cria os placeholders (?, ?, ?)
+            $quantidadeCodigos = count($codigosServicos);
+            $placeholdersArray = array_fill(0, $quantidadeCodigos, '?');
+            $placeholders = implode(', ', $placeholdersArray);
+
+            // 2) Monta o SQL
+            $sql = "
+            SELECT *
+            FROM servicos_reserva
+            WHERE codigo_servicos_reserva IN ($placeholders)
+        ";
+
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // 3) Faz o bind de cada código
+            foreach ($codigosServicos as $indice => $codigo) {
+                $stmt->bindValue($indice + 1, $codigo, PDO::PARAM_INT);
+            }
+
+            // 4) Executa e retorna
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $exception) {
+            return $exception->getMessage();
+        }
     }
 }
 ?>
