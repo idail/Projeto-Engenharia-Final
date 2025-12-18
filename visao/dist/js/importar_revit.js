@@ -56,19 +56,123 @@ $('#botao-importar-revit').on('click', function () {
 
         console.log(servicos);
 
+        function normalizarTexto(txt) {
+            return txt
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+
+        function ehConexao(descricao) {
+            const palavrasChave = [
+                'joelho',
+                'te ',
+                'tê',
+                'luva',
+                'bucha',
+                'adaptador',
+                'curva',
+                'anel',
+                'junção',
+                'registro',
+                'conector',
+                'terminal'
+            ];
+
+            const desc = normalizarTexto(descricao);
+
+            return palavrasChave.some(p => desc.includes(p));
+        }
+
+        function filtrarItensRevitCompativeis(dadosRevit, servicosReserva) {
+            debugger;
+
+            return dadosRevit.filter(itemRevit => {
+                debugger;
+
+                // só hidráulica
+                if (!normalizarTexto(itemRevit.categoria).includes('hidro')) {
+                    return false;
+                }
+
+                // só conexões
+                if (!ehConexao(itemRevit.descricao)) {
+                    return false;
+                }
+
+                // existe algum serviço hidráulico compatível
+                return servicosReserva.some(servico =>
+                    normalizarTexto(servico.grupo_tipo_servicos_reserva) === 'hidraulica'
+                );
+            });
+        }
+
+
+
         $.ajax({
             url: "../../API/ServicosReservaAPI.php",
             type: "get",
             dataType: "json",
             data: {
                 processo_servico_reserva: "busca_servicos_reserva_checagem_atualizacao_revit",
-                valor_codigos_servicos_reserva:servicos
+                valor_codigos_servicos_reserva: servicos
             },
             success: function (retorno_registro_reserva) {
                 debugger;
 
                 // resolve a promise retornando o resultado
-                console.log(retorno_registro_reserva);
+                // console.log(retorno_registro_reserva);
+
+                console.log('Serviços reserva:', retorno_registro_reserva);
+
+                const dadosCompativeisRevit = filtrarItensRevitCompativeis(dados, retorno_registro_reserva);
+
+                function calcularQuantidadeTotalConexoes(dadosCompativeisRevit) {
+                    return dadosCompativeisRevit.reduce((total, item) => {
+                        return total + (item.quantidade || 0);
+                    }, 0);
+                }
+
+                const quantidadeTotal = calcularQuantidadeTotalConexoes(dadosCompativeisRevit);
+
+                console.log('Quantidade total de conexões:', quantidadeTotal);
+
+
+                console.log('Dados compatíveis Revit:', dadosCompativeisRevit);
+
+                /*
+     * dados = array vindo do TXT do Revit
+     * retorno_registro_reserva = serviços do orçamento
+     */
+
+                // normaliza os dados do Revit (unidade + grupo)
+                // const dadosRevitNormalizados = dados.map(item => ({
+                //     unidade: item.categoria?.toLowerCase().trim(),     // ajuste se sua unidade estiver em outro campo
+                //     grupo: item.subcategoria?.toLowerCase().trim()     // ajuste se seu grupo estiver em outro campo
+                // }));
+
+                // // filtra serviços compatíveis
+                // const servicosCompativeis = retorno_registro_reserva.filter(servico => {
+
+                //     const unidadeServico = servico.sigla_unidade_medida_servicos_reserva
+                //         ?.toLowerCase()
+                //         .trim();
+
+                //     const grupoServico = servico.grupo_tipo_servicos_reserva
+                //         ?.toLowerCase()
+                //         .trim();
+
+                //     // verifica se existe pelo menos UM item do Revit compatível
+                //     return dadosRevitNormalizados.some(itemRevit => {
+                //         return (
+                //             itemRevit.unidade === unidadeServico &&
+                //             itemRevit.grupo === grupoServico
+                //         );
+                //     });
+                // });
+
+                // console.log("Serviços compatíveis com o Revit:", servicosCompativeis);
             },
             error: function (xhr, status, error) {
                 console.log(error);
