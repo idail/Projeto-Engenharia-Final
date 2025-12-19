@@ -387,16 +387,25 @@ class RelatorioComposicoesServico
         // 1) Obter lista de unidades (quando não informado)
         // ------------------------------------------------------
         if (empty($nomeUnidade)) {
+            //     $stmtU = $pdo->prepare("
+            //     SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento), '') AS unidade
+            //     FROM orcamento
+            //     WHERE codigo_obra = :obra
+            //     UNION
+            //     SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento_reserva), '') AS unidade
+            //     FROM orcamento_reserva
+            //     WHERE codigo_obra_orcamento_reserva = :obra
+            //     ORDER BY unidade
+            // ");
+
             $stmtU = $pdo->prepare("
             SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento), '') AS unidade
-            FROM orcamento
-            WHERE codigo_obra = :obra
-            UNION
-            SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento_reserva), '') AS unidade
-            FROM orcamento_reserva
-            WHERE codigo_obra_orcamento_reserva = :obra
-            ORDER BY unidade
+FROM orcamento
+WHERE codigo_obra = :obra
+ORDER BY unidade
+
         ");
+
             $stmtU->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
             $stmtU->execute();
             $listaUnidades = $stmtU->fetchAll(PDO::FETCH_COLUMN);
@@ -452,25 +461,47 @@ $sqlOrcamento = "
         // -------------------------------------------------------------------------
         // Query para ORÇAMENTO_RESERVA (ATIVA / FUNCIONANDO)
         // -------------------------------------------------------------------------
-        $sqlReserva = "
-    SELECT 
-        o.referencia_orcamento_reserva AS referencia,
-        o.descricao_orcamento_reserva AS descricao_orcamento,
-        o.quantidade_orcada_orcamento_reserva AS quantidade_composicao,
-        o.unidade_orcamento_reserva AS unidade_composicao,
-        o.preco_unitario_orcamento_reserva AS preco_unitario_composicao,
-        o.preco_total_orcamento_reserva AS preco_total_composicao,
-        i.tipo_insumo_reserva AS tipo,
-        i.codigo_insumo_reserva_formulario AS codigo,
-        i.descricao_insumo_reserva AS descricao_insumo,
-        i.sigla_unidade_medida_insumo_reserva AS unidade
-    FROM orcamento_reserva o
-    INNER JOIN composicao_reserva c 
-      ON c.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
-    INNER JOIN insumos_reserva i 
-      ON i.codigo_insumo_reserva_formulario = c.codigo_composicao_insumos_reserva
-    WHERE o.codigo_obra_orcamento_reserva = :obra
-      AND LENGTH(o.referencia_orcamento_reserva) = 14
+        //         $sqlReserva = "
+        //     SELECT 
+        //         o.referencia_orcamento_reserva AS referencia,
+        //         o.descricao_orcamento_reserva AS descricao_orcamento,
+        //         o.quantidade_orcada_orcamento_reserva AS quantidade_composicao,
+        //         o.unidade_orcamento_reserva AS unidade_composicao,
+        //         o.preco_unitario_orcamento_reserva AS preco_unitario_composicao,
+        //         o.preco_total_orcamento_reserva AS preco_total_composicao,
+        //         i.tipo_insumo_reserva AS tipo,
+        //         i.codigo_insumo_reserva_formulario AS codigo,
+        //         i.descricao_insumo_reserva AS descricao_insumo,
+        //         i.sigla_unidade_medida_insumo_reserva AS unidade
+        //     FROM orcamento_reserva o
+        //     INNER JOIN composicao_reserva c 
+        //       ON c.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
+        //     INNER JOIN insumos_reserva i 
+        //       ON i.codigo_insumo_reserva_formulario = c.codigo_composicao_insumos_reserva
+        //     WHERE o.codigo_obra_orcamento_reserva = :obra
+        //       AND LENGTH(o.referencia_orcamento_reserva) = 14
+        // ";
+
+        $sqlReserva =
+            "SELECT 
+    o.referencia_orcamento AS referencia,
+    o.descricao_orcamento AS descricao_orcamento,
+    o.quantidade_orcada_orcamento AS quantidade_composicao,
+    o.unidade_orcamento AS unidade_composicao,
+    o.preco_unitario_orcamento AS preco_unitario_composicao,
+    o.preco_total_orcamento AS preco_total_composicao,
+
+    i.tipo_insumo AS tipo,
+    i.codigo_insumos_formulario AS codigo,
+    i.descricao_insumo AS descricao_insumo,
+    i.sigla_unidade_medida_insumo AS unidade
+FROM orcamento o
+INNER JOIN composicao c
+    ON c.codigo_servicos = o.codigo_servicos_composicao_orcamento
+INNER JOIN insumos i
+    ON i.codigo_insumos_formulario = c.codigo_composicao_insumos
+WHERE o.codigo_obra = :obra
+  AND LENGTH(o.referencia_orcamento) = 14
 ";
 
         // -------------------------------------------------------------------------
@@ -514,18 +545,31 @@ $sqlOrcamento = "
             // ORÇAMENTO_RESERVA – ATIVO / FUNCIONANDO
             // -----------------------------------------------------------------
             $sql = $sqlReserva;
+            // if ($unidadeAtual === 'Sem unidade definida') {
+            //     $sql .= " AND (o.nome_unidade_construtiva_orcamento_reserva IS NULL 
+            //            OR TRIM(o.nome_unidade_construtiva_orcamento_reserva) = '') ";
+            // } else {
+            //     $sql .= " AND o.nome_unidade_construtiva_orcamento_reserva LIKE :unidade ";
+            // }
+
+            // if (!empty($codigoServico)) {
+            //     $sql .= " AND o.codigo_servicos_composicao_orcamento_reserva = :codigo_servico ";
+            // }
+
             if ($unidadeAtual === 'Sem unidade definida') {
-                $sql .= " AND (o.nome_unidade_construtiva_orcamento_reserva IS NULL 
-                       OR TRIM(o.nome_unidade_construtiva_orcamento_reserva) = '') ";
+                $sql .= " AND (o.nome_unidade_construtiva_orcamento IS NULL 
+                       OR TRIM(o.nome_unidade_construtiva_orcamento) = '') ";
             } else {
-                $sql .= " AND o.nome_unidade_construtiva_orcamento_reserva LIKE :unidade ";
+                $sql .= " AND o.nome_unidade_construtiva_orcamento LIKE :unidade ";
             }
 
             if (!empty($codigoServico)) {
-                $sql .= " AND o.codigo_servicos_composicao_orcamento_reserva = :codigo_servico ";
+                $sql .= " AND o.codigo_servicos_composicao_orcamento = :codigo_servico ";
             }
 
-            $sql .= " ORDER BY o.referencia_orcamento_reserva, i.tipo_insumo_reserva ";
+            // $sql .= " ORDER BY o.referencia_orcamento_reserva, i.tipo_insumo_reserva ";
+
+            $sql .= " ORDER BY o.referencia_orcamento, i.tipo_insumo ";
 
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
@@ -1079,12 +1123,21 @@ $sqlOrcamento = "
         // 1) Obter lista de unidades (quando não informado)
         // ------------------------------------------------
         if (empty($nomeUnidade)) {
+            //     $stmtU = $pdo->prepare("
+            //     SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento_reserva),'') AS unidade
+            //     FROM orcamento_reserva
+            //     WHERE codigo_obra_orcamento_reserva = :obra
+            //     ORDER BY unidade
+            // ");
+
             $stmtU = $pdo->prepare("
-            SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento_reserva),'') AS unidade
-            FROM orcamento_reserva
-            WHERE codigo_obra_orcamento_reserva = :obra
-            ORDER BY unidade
+            SELECT DISTINCT NULLIF(TRIM(nome_unidade_construtiva_orcamento), '') AS unidade
+FROM orcamento
+WHERE codigo_obra = :obra
+ORDER BY unidade
+
         ");
+
             $stmtU->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
             $stmtU->execute();
             $lista = $stmtU->fetchAll(PDO::FETCH_COLUMN);
@@ -1103,26 +1156,48 @@ $sqlOrcamento = "
         // ------------------------------------------------
         // 2) SQL base (apenas RESERVA)
         // ------------------------------------------------
-        $sqlReserva = "
-        SELECT 
-            o.referencia_orcamento_reserva AS referencia,
-            o.descricao_orcamento_reserva AS descricao_orcamento,
-            o.quantidade_orcada_orcamento_reserva AS quantidade_composicao,
-            o.unidade_orcamento_reserva AS unidade_composicao,
-            o.preco_unitario_orcamento_reserva AS preco_unitario_composicao,
-            o.preco_total_orcamento_reserva AS preco_total_composicao,
-            i.tipo_insumo_reserva AS tipo,
-            i.codigo_insumo_reserva_formulario AS codigo,
-            i.descricao_insumo_reserva AS descricao_insumo,
-            i.sigla_unidade_medida_insumo_reserva AS unidade
-        FROM orcamento_reserva o
-        INNER JOIN composicao_reserva c 
-            ON c.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
-        INNER JOIN insumos_reserva i 
-            ON i.codigo_insumo_reserva_formulario = c.codigo_composicao_insumos_reserva
-        WHERE o.codigo_obra_orcamento_reserva = :obra
-          AND LENGTH(o.referencia_orcamento_reserva) = 14
-    ";
+        //     $sqlReserva = "
+        //     SELECT 
+        //         o.referencia_orcamento_reserva AS referencia,
+        //         o.descricao_orcamento_reserva AS descricao_orcamento,
+        //         o.quantidade_orcada_orcamento_reserva AS quantidade_composicao,
+        //         o.unidade_orcamento_reserva AS unidade_composicao,
+        //         o.preco_unitario_orcamento_reserva AS preco_unitario_composicao,
+        //         o.preco_total_orcamento_reserva AS preco_total_composicao,
+        //         i.tipo_insumo_reserva AS tipo,
+        //         i.codigo_insumo_reserva_formulario AS codigo,
+        //         i.descricao_insumo_reserva AS descricao_insumo,
+        //         i.sigla_unidade_medida_insumo_reserva AS unidade
+        //     FROM orcamento_reserva o
+        //     INNER JOIN composicao_reserva c 
+        //         ON c.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
+        //     INNER JOIN insumos_reserva i 
+        //         ON i.codigo_insumo_reserva_formulario = c.codigo_composicao_insumos_reserva
+        //     WHERE o.codigo_obra_orcamento_reserva = :obra
+        //       AND LENGTH(o.referencia_orcamento_reserva) = 14
+        // ";
+
+        $sqlReserva =
+            "SELECT 
+    o.referencia_orcamento AS referencia,
+    o.descricao_orcamento AS descricao_orcamento,
+    o.quantidade_orcada_orcamento AS quantidade_composicao,
+    o.unidade_orcamento AS unidade_composicao,
+    o.preco_unitario_orcamento AS preco_unitario_composicao,
+    o.preco_total_orcamento AS preco_total_composicao,
+
+    i.tipo_insumo AS tipo,
+    i.codigo_insumos_formulario AS codigo,
+    i.descricao_insumo AS descricao_insumo,
+    i.sigla_unidade_medida_insumo AS unidade
+FROM orcamento o
+INNER JOIN composicao c
+    ON c.codigo_servicos = o.codigo_servicos_composicao_orcamento
+INNER JOIN insumos i
+    ON i.codigo_insumos_formulario = c.codigo_composicao_insumos
+WHERE o.codigo_obra = :obra
+  AND LENGTH(o.referencia_orcamento) = 14
+";
 
         // ------------------------------------------------
         // 3) Buscar dados e agrupar por unidade
