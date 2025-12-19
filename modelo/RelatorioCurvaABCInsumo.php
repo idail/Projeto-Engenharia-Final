@@ -676,6 +676,10 @@ class RelatorioCurvaABCInsumo
         //         $stmt->execute();
         //         $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+
+        //ajustei ali abaixo ON i.codigo_insumo_formulario = c.codigo_composicao_insumos
+
+
         $sql = "
             WITH RECURSIVE composicoes_servico AS (
     -- 🔹 Serviços diretos do orçamento
@@ -723,10 +727,10 @@ insumos_detalhados AS (
     INNER JOIN composicao c
         ON ce.codigo_servico = c.codigo_servicos
     INNER JOIN insumos i
-        ON i.codigo_insumo_formulario = c.codigo_composicao_insumos
+        ON i.codigo_insumos_formulario = c.codigo_composicao_insumos
 
     GROUP BY
-        i.codigo_insumo_formulario,
+        i.codigo_insumos_formulario,
         i.codigo_insumo,
         i.descricao_insumo,
         i.sigla_unidade_medida_insumo,
@@ -1334,6 +1338,70 @@ WHERE codigo_obra = :codigo_obra
             //     ORDER BY id.total DESC
             // ";
 
+            //             $sql = "
+            // WITH RECURSIVE composicoes_servico AS (
+            //     SELECT 
+            //         o.codigo_servicos_composicao_orcamento AS codigo_servico,
+            //         o.quantidade_orcada_orcamento AS qtd_orcada,
+            //         1 AS nivel
+            //     FROM orcamento o
+            //     WHERE o.codigo_obra = :codigo_obra
+            //       AND o.codigo_servicos_composicao_orcamento IS NOT NULL
+            //       AND TRIM(o.nome_unidade_construtiva_orcamento) LIKE TRIM(:nome_unidade)
+            // ),
+
+            // composicoes_expandida AS (
+            //     SELECT * FROM composicoes_servico
+
+            //     UNION ALL
+
+            //     SELECT 
+            //         c.codigo_composicao_servicos_reserva AS codigo_servico,
+            //         (cs.qtd_orcada * c.quantidade_composicao_reserva) AS qtd_orcada,
+            //         cs.nivel + 1
+            //     FROM composicoes_expandida cs
+            //     INNER JOIN composicao_reserva c
+            //         ON cs.codigo_servico = c.codigo_servicos_reserva
+            // ),
+
+            // insumos_detalhados AS (
+            //     SELECT
+            //         i.codigo_insumo_reserva AS codigo_insumo,
+            //         i.descricao_insumo_reserva AS descricao,
+            //         i.sigla_unidade_medida_insumo_reserva AS unidade,
+            //         i.preco_insumo_reserva AS preco_unitario,
+            //         SUM(ce.qtd_orcada * c.quantidade_composicao_reserva) AS quantidade,
+            //         SUM(ce.qtd_orcada * c.quantidade_composicao_reserva * i.preco_insumo_reserva) AS total
+            //     FROM composicoes_expandida ce
+            //     INNER JOIN composicao_reserva c
+            //         ON ce.codigo_servico = c.codigo_servicos_reserva
+            //     INNER JOIN insumos_reserva i
+            //         ON i.codigo_insumo_reserva_formulario = c.codigo_composicao_insumos_reserva
+            //     GROUP BY 
+            //         i.codigo_insumo_reserva,
+            //         i.descricao_insumo_reserva,
+            //         i.sigla_unidade_medida_insumo_reserva,
+            //         i.preco_insumo_reserva
+            //     HAVING SUM(ce.qtd_orcada * c.quantidade_composicao_reserva * i.preco_insumo_reserva) > 0
+            // ),
+
+            // total_geral AS (
+            //     SELECT SUM(total) AS valor_total FROM insumos_detalhados
+            // )
+
+            // SELECT 
+            //     id.codigo_insumo AS codigo,
+            //     id.descricao,
+            //     id.unidade,
+            //     id.quantidade,
+            //     id.preco_unitario,
+            //     id.total,
+            //     ROUND((id.total / tg.valor_total) * 100, 2) AS percentual
+            // FROM insumos_detalhados id
+            // CROSS JOIN total_geral tg
+            // ORDER BY id.total DESC
+            // ";
+
             $sql = "
 WITH RECURSIVE composicoes_servico AS (
     SELECT 
@@ -1352,33 +1420,33 @@ composicoes_expandida AS (
     UNION ALL
 
     SELECT 
-        c.codigo_composicao_servicos_reserva AS codigo_servico,
-        (cs.qtd_orcada * c.quantidade_composicao_reserva) AS qtd_orcada,
+        c.codigo_composicao_servicos AS codigo_servico,
+        (cs.qtd_orcada * c.quantidade_composicao) AS qtd_orcada,
         cs.nivel + 1
     FROM composicoes_expandida cs
-    INNER JOIN composicao_reserva c
-        ON cs.codigo_servico = c.codigo_servicos_reserva
+    INNER JOIN composicao c
+        ON cs.codigo_servico = c.codigo_servicos
 ),
 
 insumos_detalhados AS (
     SELECT
-        i.codigo_insumo_reserva AS codigo_insumo,
-        i.descricao_insumo_reserva AS descricao,
-        i.sigla_unidade_medida_insumo_reserva AS unidade,
-        i.preco_insumo_reserva AS preco_unitario,
-        SUM(ce.qtd_orcada * c.quantidade_composicao_reserva) AS quantidade,
-        SUM(ce.qtd_orcada * c.quantidade_composicao_reserva * i.preco_insumo_reserva) AS total
+        i.codigo_insumo AS codigo_insumo,
+        i.descricao_insumo AS descricao,
+        i.sigla_unidade_medida_insumo AS unidade,
+        i.preco_insumo AS preco_unitario,
+        SUM(ce.qtd_orcada * c.quantidade_composicao) AS quantidade,
+        SUM(ce.qtd_orcada * c.quantidade_composicao * i.preco_insumo) AS total
     FROM composicoes_expandida ce
-    INNER JOIN composicao_reserva c
-        ON ce.codigo_servico = c.codigo_servicos_reserva
-    INNER JOIN insumos_reserva i
-        ON i.codigo_insumo_reserva_formulario = c.codigo_composicao_insumos_reserva
+    INNER JOIN composicao c
+        ON ce.codigo_servico = c.codigo_servicos
+    INNER JOIN insumos i
+        ON i.codigo_insumos_formulario = c.codigo_composicao_insumos
     GROUP BY 
-        i.codigo_insumo_reserva,
-        i.descricao_insumo_reserva,
-        i.sigla_unidade_medida_insumo_reserva,
-        i.preco_insumo_reserva
-    HAVING SUM(ce.qtd_orcada * c.quantidade_composicao_reserva * i.preco_insumo_reserva) > 0
+        i.codigo_insumo,
+        i.descricao_insumo,
+        i.sigla_unidade_medida_insumo,
+        i.preco_insumo
+    HAVING SUM(ce.qtd_orcada * c.quantidade_composicao * i.preco_insumo) > 0
 ),
 
 total_geral AS (
@@ -1397,6 +1465,7 @@ FROM insumos_detalhados id
 CROSS JOIN total_geral tg
 ORDER BY id.total DESC
 ";
+
 
 
             $stmt = Conexao::Obtem()->prepare($sql);
@@ -1523,4 +1592,3 @@ ORDER BY id.total DESC
         exit;
     }
 }
-?>
