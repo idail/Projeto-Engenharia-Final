@@ -1207,17 +1207,29 @@ WHERE o.codigo_obra = :obra
 
             $sql = $sqlReserva;
 
+            // if ($u === 'Sem unidade definida') {
+            //     $sql .= " AND (o.nome_unidade_construtiva_orcamento_reserva IS NULL OR TRIM(o.nome_unidade_construtiva_orcamento_reserva) = '') ";
+            // } else {
+            //     $sql .= " AND o.nome_unidade_construtiva_orcamento_reserva LIKE :unidade ";
+            // }
+
+            // if (!empty($codigoServico)) {
+            //     $sql .= " AND o.codigo_servicos_composicao_orcamento_reserva = :codigo_servico ";
+            // }
+
+            // $sql .= " ORDER BY o.referencia_orcamento_reserva, i.tipo_insumo_reserva ";
+
             if ($u === 'Sem unidade definida') {
-                $sql .= " AND (o.nome_unidade_construtiva_orcamento_reserva IS NULL OR TRIM(o.nome_unidade_construtiva_orcamento_reserva) = '') ";
+                $sql .= " AND (o.	nome_unidade_construtiva_orcamento IS NULL OR TRIM(o.	nome_unidade_construtiva_orcamento) = '') ";
             } else {
-                $sql .= " AND o.nome_unidade_construtiva_orcamento_reserva LIKE :unidade ";
+                $sql .= " AND o.	nome_unidade_construtiva_orcamento LIKE :unidade ";
             }
 
             if (!empty($codigoServico)) {
-                $sql .= " AND o.codigo_servicos_composicao_orcamento_reserva = :codigo_servico ";
+                $sql .= " AND o.codigo_servicos_composicao_orcamento = :codigo_servico ";
             }
 
-            $sql .= " ORDER BY o.referencia_orcamento_reserva, i.tipo_insumo_reserva ";
+            $sql .= " ORDER BY o.referencia_orcamento, i.tipo_insumo ";
 
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':obra', $codigoObra, PDO::PARAM_INT);
