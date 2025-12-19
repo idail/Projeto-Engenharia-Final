@@ -251,12 +251,21 @@ class RelatorioCurvaABCServico
         if (!$nomeUnidade) {
 
             // Buscar todas as unidades da obra
+            //     $unidadesStmt = Conexao::Obtem()->prepare("
+            //     SELECT DISTINCT nome_unidade_construtiva_orcamento_reserva AS unidade
+            //     FROM orcamento_reserva
+            //     WHERE codigo_obra_orcamento_reserva = :codigo_obra
+            //     ORDER BY unidade
+            // ");
+
             $unidadesStmt = Conexao::Obtem()->prepare("
-            SELECT DISTINCT nome_unidade_construtiva_orcamento_reserva AS unidade
-            FROM orcamento_reserva
-            WHERE codigo_obra_orcamento_reserva = :codigo_obra
-            ORDER BY unidade
+            SELECT DISTINCT nome_unidade_construtiva_orcamento AS unidade
+FROM orcamento
+WHERE codigo_obra = :codigo_obra
+ORDER BY unidade
+
         ");
+
             $unidadesStmt->bindValue(':codigo_obra', $codigoObra, PDO::PARAM_INT);
             $unidadesStmt->execute();
 
@@ -290,22 +299,37 @@ class RelatorioCurvaABCServico
     private function montar_relatorio_unidade($codigoObra, $obra, $nomeUnidade, $logoDataUri)
     {
         // Buscar dados da unidade
-        $sql = "
-        SELECT 
-    o.codigo_servicos_composicao_orcamento_reserva AS codigo,
-    s.descricao_servicos_reserva AS descricao,
-    s.sigla_unidade_medida_servicos_reserva AS unidade,
-    SUM(o.quantidade_orcada_orcamento_reserva) AS quantidade,
-    o.preco_unitario_orcamento_reserva AS preco_unitario,
-    SUM(o.quantidade_orcada_orcamento_reserva * o.preco_unitario_orcamento_reserva) AS total
-FROM orcamento_reserva o
-INNER JOIN servicos_reserva s
-    ON s.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
-WHERE o.codigo_obra_orcamento_reserva = :codigo_obra
-  AND TRIM(o.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)
-GROUP BY o.codigo_servicos_composicao_orcamento_reserva
-ORDER BY total DESC
-    ";
+        //         $sql = "
+        //         SELECT 
+        //     o.codigo_servicos_composicao_orcamento_reserva AS codigo,
+        //     s.descricao_servicos_reserva AS descricao,
+        //     s.sigla_unidade_medida_servicos_reserva AS unidade,
+        //     SUM(o.quantidade_orcada_orcamento_reserva) AS quantidade,
+        //     o.preco_unitario_orcamento_reserva AS preco_unitario,
+        //     SUM(o.quantidade_orcada_orcamento_reserva * o.preco_unitario_orcamento_reserva) AS total
+        // FROM orcamento_reserva o
+        // INNER JOIN servicos_reserva s
+        //     ON s.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
+        // WHERE o.codigo_obra_orcamento_reserva = :codigo_obra
+        //   AND TRIM(o.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)
+        // GROUP BY o.codigo_servicos_composicao_orcamento_reserva
+        // ORDER BY total DESC
+        //     ";
+
+        $sql = "SELECT 
+    o.codigo_servicos_composicao_orcamento AS codigo,
+    s.descricao_servicos AS descricao,
+    s.sigla_unidade_medida_servicos AS unidade,
+    SUM(o.quantidade_orcada_orcamento) AS quantidade,
+    o.preco_unitario_orcamento AS preco_unitario,
+    SUM(o.quantidade_orcada_orcamento * o.preco_unitario_orcamento) AS total
+FROM orcamento o
+INNER JOIN servicos s
+    ON s.codigo_servicos = o.codigo_servicos_composicao_orcamento
+WHERE o.codigo_obra = :codigo_obra
+  AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:unidade)
+GROUP BY o.codigo_servicos_composicao_orcamento
+ORDER BY total DESC";
 
         $stmt = Conexao::Obtem()->prepare($sql);
         $stmt->bindValue(':codigo_obra', $codigoObra, PDO::PARAM_INT);
@@ -574,10 +598,11 @@ ORDER BY total DESC
         if (!$nomeUnidade) {
 
             $unidadesStmt = Conexao::Obtem()->prepare("
-            SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento_reserva) AS unidade
-            FROM orcamento_reserva
-            WHERE codigo_obra_orcamento_reserva = :codigo_obra
-            ORDER BY unidade
+            SELECT DISTINCT TRIM(nome_unidade_construtiva_orcamento) AS unidade
+FROM orcamento
+WHERE codigo_obra = :codigo_obra
+ORDER BY unidade
+
         ");
             $unidadesStmt->bindValue(':codigo_obra', $codigoObra, PDO::PARAM_INT);
             $unidadesStmt->execute();
@@ -626,22 +651,38 @@ ORDER BY total DESC
     private function montar_aba_excel_curva_abc($sheet, $codigoObra, $obra, $unidade)
     {
         // ===== BUSCA DOS SERVIÇOS (USANDO servicos_reserva | mesmíssimo SQL do PDF) =====
-        $sql = "
-        SELECT 
-            o.codigo_servicos_composicao_orcamento_reserva AS codigo,
-            s.descricao_servicos_reserva AS descricao,
-            s.sigla_unidade_medida_servicos_reserva AS unidade,
-            SUM(o.quantidade_orcada_orcamento_reserva) AS quantidade,
-            o.preco_unitario_orcamento_reserva AS preco_unitario,
-            SUM(o.quantidade_orcada_orcamento_reserva * o.preco_unitario_orcamento_reserva) AS total
-        FROM orcamento_reserva o
-        INNER JOIN servicos_reserva s
-            ON s.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
-        WHERE o.codigo_obra_orcamento_reserva = :codigo_obra
-          AND TRIM(o.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)
-        GROUP BY o.codigo_servicos_composicao_orcamento_reserva
-        ORDER BY total DESC
-    ";
+        //     $sql = "
+        //     SELECT 
+        //         o.codigo_servicos_composicao_orcamento_reserva AS codigo,
+        //         s.descricao_servicos_reserva AS descricao,
+        //         s.sigla_unidade_medida_servicos_reserva AS unidade,
+        //         SUM(o.quantidade_orcada_orcamento_reserva) AS quantidade,
+        //         o.preco_unitario_orcamento_reserva AS preco_unitario,
+        //         SUM(o.quantidade_orcada_orcamento_reserva * o.preco_unitario_orcamento_reserva) AS total
+        //     FROM orcamento_reserva o
+        //     INNER JOIN servicos_reserva s
+        //         ON s.codigo_servicos_reserva = o.codigo_servicos_composicao_orcamento_reserva
+        //     WHERE o.codigo_obra_orcamento_reserva = :codigo_obra
+        //       AND TRIM(o.nome_unidade_construtiva_orcamento_reserva) = TRIM(:unidade)
+        //     GROUP BY o.codigo_servicos_composicao_orcamento_reserva
+        //     ORDER BY total DESC
+        // ";
+
+        $sql = "SELECT 
+    o.codigo_servicos_composicao_orcamento AS codigo,
+    s.descricao_servicos AS descricao,
+    s.sigla_unidade_medida_servicos AS unidade,
+    SUM(o.quantidade_orcada_orcamento) AS quantidade,
+    o.preco_unitario_orcamento AS preco_unitario,
+    SUM(o.quantidade_orcada_orcamento * o.preco_unitario_orcamento) AS total
+FROM orcamento o
+INNER JOIN servicos s
+    ON s.codigo_servicos = o.codigo_servicos_composicao_orcamento
+WHERE o.codigo_obra = :codigo_obra
+  AND TRIM(o.nome_unidade_construtiva_orcamento) = TRIM(:unidade)
+GROUP BY o.codigo_servicos_composicao_orcamento
+ORDER BY total DESC
+";
 
         $stmt = Conexao::Obtem()->prepare($sql);
         $stmt->bindValue(':codigo_obra', $codigoObra, PDO::PARAM_INT);
@@ -748,4 +789,3 @@ ORDER BY total DESC
         }
     }
 }
-?>
