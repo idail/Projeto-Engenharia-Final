@@ -78,12 +78,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 array_map('intval', $recebe_codigo_unidade_construtiva_atualizar_registro_reserva);
 
             // 🔹 Controle (0 ou 1)
-            $recebe_controle_registro_reserva = 0;
+            // $recebe_controle_registro_reserva = 0;
+
+            $recebe_gravacao_registro_reserva = $_POST["valor_gravacao_registros_reserva"];
+
+            $recebe_gravacao_registros_reserva_convertido_booleana = filter_var($recebe_gravacao_registro_reserva, FILTER_VALIDATE_BOOL);
 
             $resultado =
                 $controle_registro_reserva_controladora
                 ->atualizaRegistroReserva(
-                    $recebe_controle_registro_reserva,
+                    $recebe_gravacao_registros_reserva_convertido_booleana,
                     $recebe_codigo_obra_atualizar_registro_reserva,
                     $recebe_codigo_unidade_construtiva_atualizar_registro_reserva
                 );

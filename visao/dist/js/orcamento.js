@@ -2958,14 +2958,14 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
       debugger;
       console.log("Orçamentos excluídos com sucesso:", retorno);
 
-      let recebe_controle_registro_reserva_atualiza_orcamento = true;
+      // let recebe_controle_registro_reserva_atualiza_orcamento = true;
       $.ajax({
         url: "../../API/OrcamentoAPI.php",
         type: "post",
         dataType: "json",
         data: {
           processo_orcamento: "inserir_registros_orcamento_principal_apos_exclusao_registros_antigos",
-          valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+          valor_gravacao_registros_reserva: true,
           valor_registros_orcamento_principal: registrosParaInsercao
         },
         success: function (retorno_orcamento) {
@@ -2992,7 +2992,7 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
                 dataType: "json",
                 data: {
                   processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
-                  valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+                  valor_gravacao_registros_reserva: false,
                   valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
                   valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
                 },
@@ -9872,80 +9872,326 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                             $("#total-orcado-planilha-orcamento-atual-obra").val(formatarTotais(recebe_total_orcado_unidade_construtiva_atualizado));
 
-                            trata_busca_cadastramento_obra_reserva(
-                              event,
-                              recebe_codigo_obra_controla_registro_reserva
-                            );
+                            // trata_busca_cadastramento_obra_reserva(
+                            //   event,
+                            //   recebe_codigo_obra_controla_registro_reserva
+                            // );
 
-                            trata_busca_cadastramento_unidade_construtiva_reserva(
-                              event,
-                              recebe_codigo_unidade_construtiva_controla_registro_reserva
-                            );
+                            // await trata_busca_cadastramento_unidade_construtiva_reserva(recebe_codigo_unidade_construtiva_controla_registro_reserva);
 
-                            trata_busca_cadastramento_insumo_reserva(event);
+                            // // trata_busca_cadastramento_insumo_reserva(event);
 
-                            trata_busca_cadastramento_tabela_reserva(event);
+                            // await trata_busca_cadastramento_insumo_reserva();
 
-                            trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(event);
+                            // trata_busca_cadastramento_tabela_reserva(event);
 
-                            trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(event);
+                            // // trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(event);
 
-                            trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(event);
+                            // await trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva();
 
-                            trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
-                              event
-                            );
+                            // // trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(event);
 
-                            trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(event);
+                            // await trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva();
 
-                            trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(event);
+                            // trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(event);
 
-                            trata_busca_cadastramento_tabela_detalhes_reserva(event);
+                            // await trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva();
 
-                            trata_busca_cadastramento_tabela_servico_reserva(event);
+                            // trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
+                            //   event
+                            // );
 
-                            trata_busca_cadastramento_tabela_composicao_reserva(event);
+                            // await trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva();
+
+                            // trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(event);
+
+                            // await trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva();
+
+                            // trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(event);
+
+                            // await trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva();
+
+                            // trata_busca_cadastramento_tabela_detalhes_reserva(event);
+
+                            // await trata_busca_cadastramento_tabela_detalhes_reserva();
+
+                            // trata_busca_cadastramento_tabela_servico_reserva(event);
+
+                            // await trata_busca_cadastramento_tabela_servico_reserva();
+
+                            // trata_busca_cadastramento_tabela_composicao_reserva(event);
+
+                            // await trata_busca_cadastramento_tabela_composicao_reserva();
 
                             informacoes_orcamento_niveis.length = 0;
 
+
+
+                            // $.ajax({
+                            //   url: "../../API/ControleRegistroReservaAPI.php",
+                            //   type: "post",
+                            //   dataType: "json",
+                            //   data: {
+                            //     //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
+                            //     valor_codigo_obra_orcamento: recebe_codigo_obra,
+                            //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                            //     valor_gravacao_registros_reserva:
+                            //       recebe_controle_reserva,
+                            //     valor_codigo_unidade_construtiva_registro_reserva:
+                            //       recebe_codigo_unidade_construtiva_controle_registro_reserva,
+                            //     processo_controle_registro_reserva:
+                            //       "inserir_controle_registro_reserva",
+                            //     valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+                            //   },
+                            //   success: function (retorno_controla_registro_reserva) {
+                            //     debugger;
+
+                            //     busca_orcamentos();
+
+                            //     if (retorno_controla_registro_reserva != "") {
+                            //       // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
+                            //       //   "Serviço gravado com sucesso"
+                            //       // );
+                            //       // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
+                            //       // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+
+                            //       $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
+
+                            //       const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+
+                            //       mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                            //       mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                            //     }
+                            //   },
+                            //   error: function (xhr, status, error) { },
+                            // });
+
+                            // $.ajax({
+                            //   url: "../../API/ControleRegistroReservaAPI.php",
+                            //   type: "get",
+                            //   dataType: "json",
+                            //   data: {
+                            //     processo_controle_registro_reserva: "controle_registro_reserva",
+                            //     valor_codigo_obra_orcamento_registro_reserva:
+                            //       recebe_codigo_obra_orcamento_geral,
+                            //     valor_codigo_unidade_construtiva_registro_reserva:
+                            //       recebe_codigo_unidade_construtiva_geral_parametro,
+                            //     valor_nome_unidade_construtiva_registro_reserva: recebe_nome_unidade_construtiva_geral,
+                            //   },
+                            //   success: function (retorno_registro_reserva) {
+                            //     debugger;
+                            //     console.log(retorno_registro_reserva);
+
+                            //     let recebe_registro_reserva;
+
+                            //     if (retorno_registro_reserva.controle_registro_reserva === 1) {
+                            //       recebe_controle_registro_reserva_geral = true;
+                            //     }
+                            //     else {
+                            //       recebe_controle_registro_reserva_geral = false;
+                            //       $.ajax({
+                            //         url: "../../API/ControleRegistroReservaAPI.php",
+                            //         type: "post",
+                            //         dataType: "json",
+                            //         data: {
+                            //           //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
+                            //           valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
+                            //           valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                            //           valor_gravacao_registros_reserva:
+                            //             recebe_gravar_registros_tabelas_reserva,
+                            //           valor_codigo_unidade_construtiva_registro_reserva:
+                            //             recebe_codigo_unidade_construtiva_controla_registro_reserva,
+                            //           processo_controle_registro_reserva:
+                            //             "inserir_controle_registro_reserva",
+                            //           valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+                            //         },
+                            //         success: function (retorno_controla_registro_reserva) {
+                            //           debugger;
+
+                            //           if (retorno_controla_registro_reserva != "") {
+                            //             busca_orcamentos();
+
+                            //             $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
+
+                            //             const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+
+                            //             mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                            //             mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+
+                            //             // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
+                            //             //   "Serviço gravado com sucesso"
+                            //             // );
+                            //             // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
+                            //             // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+                            //           }
+                            //         },
+                            //         error: function (xhr, status, error) {
+                            //           $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+                            //             "Falha ao gravar serviço:" + error
+                            //           );
+                            //           $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
+                            //           $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
+                            //         },
+                            //       });
+                            //       let recebe_controle_registro_reserva_atualiza_orcamento = true;
+                            //       $.ajax({
+                            //         url: "../../API/ControleRegistroReservaAPI.php",
+                            //         type: "post",
+                            //         dataType: "json",
+                            //         data: {
+                            //           processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
+                            //           valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+                            //           valor_codigo_obra_atualizar_registro_reserva: recebe_codigo_unidade_construtiva_geral_parametro,
+                            //           valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
+                            //         },
+                            //         success: function (retorno_registro_reserva) {
+                            //           debugger;
+
+                            //           console.log(retorno_registro_reserva);
+
+                            //           if (retorno_registro_reserva) {
+                            //             $("#mensagem-orcamento-atualizado").html("Orçamento atualizado com sucesso");
+
+                            //             const mensagem = $("#exibi-mensagem-orcamento-atualizado");
+
+                            //             mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                            //             mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                            //           }
+                            //         },
+                            //         error: function (xhr, status, error) {
+                            //           $("#mensagem-erro-orcamento-atualizado").html("Orçamento não foi atualizado com sucesso");
+
+                            //           const mensagem = $("#exibi-mensagem-erro-orcamento-atualizado");
+
+                            //           mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                            //           mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                            //         },
+                            //       });
+                            //     }
+
+                            //   },
+                            //   error: function (xhr, status, error) {
+
+                            //   },
+                            // });
+
                             $.ajax({
                               url: "../../API/ControleRegistroReservaAPI.php",
-                              type: "post",
+                              type: "get",
                               dataType: "json",
                               data: {
-                                //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
-                                valor_codigo_obra_orcamento: recebe_codigo_obra,
-                                valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-                                valor_gravacao_registros_reserva:
-                                  recebe_controle_reserva,
+                                processo_controle_registro_reserva: "controle_registro_reserva",
+                                valor_codigo_obra_orcamento_registro_reserva:
+                                  recebe_codigo_obra_orcamento_geral,
                                 valor_codigo_unidade_construtiva_registro_reserva:
-                                  recebe_codigo_unidade_construtiva_controle_registro_reserva,
-                                processo_controle_registro_reserva:
-                                  "inserir_controle_registro_reserva",
-                                valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+                                  recebe_codigo_unidade_construtiva_geral_parametro,
+                                valor_nome_unidade_construtiva_registro_reserva:
+                                  recebe_nome_unidade_construtiva_geral,
                               },
-                              success: function (retorno_controla_registro_reserva) {
+                              success: function (retorno_registro_reserva) {
                                 debugger;
+                                console.log(retorno_registro_reserva);
 
-                                busca_orcamentos();
+                                const controleExiste =
+                                  retorno_registro_reserva &&
+                                  retorno_registro_reserva.controle_registro_reserva !== undefined;
 
-                                if (retorno_controla_registro_reserva != "") {
-                                  // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
-                                  //   "Serviço gravado com sucesso"
-                                  // );
-                                  // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
-                                  // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+                                // 🔹 1️⃣ SE NÃO EXISTE → INSERE (UMA ÚNICA VEZ)
+                                if (!controleExiste) {
 
-                                  $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
+                                  $.ajax({
+                                    url: "../../API/ControleRegistroReservaAPI.php",
+                                    type: "post",
+                                    dataType: "json",
+                                    data: {
+                                      valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
+                                      valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                                      valor_gravacao_registros_reserva:
+                                        recebe_gravar_registros_tabelas_reserva,
+                                      valor_codigo_unidade_construtiva_registro_reserva:
+                                        recebe_codigo_unidade_construtiva_controla_registro_reserva,
+                                      processo_controle_registro_reserva:
+                                        "inserir_controle_registro_reserva",
+                                      valor_nome_unidade_construtiva_registro_reserva:
+                                        decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro),
+                                    },
+                                    success: function (retorno_controla_registro_reserva) {
+                                      debugger;
 
-                                  const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+                                      if (retorno_controla_registro_reserva != "") {
+                                        busca_orcamentos();
 
-                                  mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                                  mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                                        $("#corpo-mensagem-orcamento-cadastrado").html(
+                                          "Serviço gravado com sucesso"
+                                        );
+
+                                        const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+                                        mensagem.stop(true, true).show().css("opacity", 1);
+                                        mensagem.delay(50).fadeOut(4000);
+                                      }
+                                    },
+                                    error: function (xhr, status, error) {
+                                      $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+                                        "Falha ao gravar serviço: " + error
+                                      );
+
+                                      const mensagemErro = $("#exibi-mensagem-falha-ao-cadastrar-orcamento");
+                                      mensagemErro.stop(true, true).show().css("opacity", 1);
+                                      mensagemErro.delay(50).fadeOut(4000);
+                                    },
+                                  });
+
+                                  return; // ⛔ IMPORTANTE: NÃO EXECUTA UPDATE DEPOIS
                                 }
+
+                                // 🔹 2️⃣ SE JÁ EXISTE → ATUALIZA
+                                $.ajax({
+                                  url: "../../API/ControleRegistroReservaAPI.php",
+                                  type: "post",
+                                  dataType: "json",
+                                  data: {
+                                    processo_controle_registro_reserva:
+                                      "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
+                                    valor_gravacao_registros_reserva: true,
+                                    valor_codigo_obra_atualizar_registro_reserva:
+                                      recebe_codigo_obra_orcamento_geral,
+                                    valor_codigo_unidade_construtiva_atualizar_registro_reserva:
+                                      codigo_unidade_construtivas_selecionadas,
+                                  },
+                                  success: function (retorno_registro_reserva) {
+                                    debugger;
+
+                                    busca_orcamentos();
+
+                                    if (retorno_registro_reserva) {
+                                      $("#mensagem-orcamento-atualizado").html(
+                                        "Orçamento atualizado com sucesso"
+                                      );
+
+                                      const mensagem = $("#exibi-mensagem-orcamento-atualizado");
+                                      mensagem.stop(true, true).show().css("opacity", 1);
+                                      mensagem.delay(50).fadeOut(4000);
+                                    }
+                                  },
+                                  error: function () {
+                                    $("#mensagem-erro-orcamento-atualizado").html(
+                                      "Orçamento não foi atualizado com sucesso"
+                                    );
+
+                                    const mensagemErro = $("#exibi-mensagem-erro-orcamento-atualizado");
+                                    mensagemErro.stop(true, true).show().css("opacity", 1);
+                                    mensagemErro.delay(50).fadeOut(4000);
+                                  },
+                                });
                               },
-                              error: function (xhr, status, error) { },
+                              error: function () {
+                                console.error("Erro ao consultar controle_registro_reserva");
+                              },
                             });
+
+
+
+
                           }
                         },
                         error: function (xhr, status, error) {
@@ -24538,39 +24784,149 @@ async function separacao_gravacao_orcamentos_principal(e) {
           console.log(retorno_orcamento);
           informacoes_orcamento_servicos.length = 0;
 
-          trata_busca_cadastramento_obra_reserva(
-            e,
-            recebe_codigo_obra_controla_registro_reserva
-          );
+          // trata_busca_cadastramento_obra_reserva(
+          //   e,
+          //   recebe_codigo_obra_controla_registro_reserva
+          // );
 
-          trata_busca_cadastramento_unidade_construtiva_reserva(
-            e,
-            recebe_codigo_unidade_construtiva_controla_registro_reserva
-          );
+          // trata_busca_cadastramento_unidade_construtiva_reserva(
+          //   e,
+          //   recebe_codigo_unidade_construtiva_controla_registro_reserva
+          // );
 
-          trata_busca_cadastramento_insumo_reserva(e);
+          // trata_busca_cadastramento_insumo_reserva(e);
 
-          trata_busca_cadastramento_tabela_reserva(e);
+          // trata_busca_cadastramento_tabela_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e);
+          // trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e);
+          // trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e);
+          // trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
-            e
-          );
+          // trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
+          //   e
+          // );
 
-          trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e);
+          // trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e);
 
-          trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e);
+          // trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e);
 
-          trata_busca_cadastramento_tabela_detalhes_reserva(e);
+          // trata_busca_cadastramento_tabela_detalhes_reserva(e);
 
-          trata_busca_cadastramento_tabela_servico_reserva(e);
+          // trata_busca_cadastramento_tabela_servico_reserva(e);
 
-          trata_busca_cadastramento_tabela_composicao_reserva(e);
+          // trata_busca_cadastramento_tabela_composicao_reserva(e);
+
+
+          // $.ajax({
+          //   url: "../../API/ControleRegistroReservaAPI.php",
+          //   type: "get",
+          //   dataType: "json",
+          //   data: {
+          //     processo_controle_registro_reserva: "controle_registro_reserva",
+          //     valor_codigo_obra_orcamento_registro_reserva:
+          //       recebe_codigo_obra_orcamento_geral,
+          //     valor_codigo_unidade_construtiva_registro_reserva:
+          //       recebe_codigo_unidade_construtiva_geral_parametro,
+          //     valor_nome_unidade_construtiva_registro_reserva: recebe_nome_unidade_construtiva_geral,
+          //   },
+          //   success: function (retorno_registro_reserva) {
+          //     debugger;
+          //     console.log(retorno_registro_reserva);
+
+          //     let recebe_registro_reserva;
+
+          //     if (retorno_registro_reserva.controle_registro_reserva === 1) {
+          //       recebe_controle_registro_reserva_geral = true;
+          //     }
+          //     else {
+          //       recebe_controle_registro_reserva_geral = false;
+          //       // $.ajax({
+          //       //   url: "../../API/ControleRegistroReservaAPI.php",
+          //       //   type: "post",
+          //       //   dataType: "json",
+          //       //   data: {
+          //       //     //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
+          //       //     valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
+          //       //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+          //       //     valor_gravacao_registros_reserva:
+          //       //       recebe_gravar_registros_tabelas_reserva,
+          //       //     valor_codigo_unidade_construtiva_registro_reserva:
+          //       //       recebe_codigo_unidade_construtiva_controla_registro_reserva,
+          //       //     processo_controle_registro_reserva:
+          //       //       "inserir_controle_registro_reserva",
+          //       //     valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+          //       //   },
+          //       //   success: function (retorno_controla_registro_reserva) {
+          //       //     debugger;
+
+          //       //     if (retorno_controla_registro_reserva != "") {
+          //       //       busca_orcamentos();
+
+          //       //       $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
+
+          //       //       const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+
+          //       //       mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+          //       //       mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+
+          //       //       // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
+          //       //       //   "Serviço gravado com sucesso"
+          //       //       // );
+          //       //       // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
+          //       //       // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+          //       //     }
+          //       //   },
+          //       //   error: function (xhr, status, error) {
+          //       //     $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+          //       //       "Falha ao gravar serviço:" + error
+          //       //     );
+          //       //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
+          //       //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
+          //       //   },
+          //       // });
+          //       let recebe_controle_registro_reserva_atualiza_orcamento = true;
+          //       $.ajax({
+          //         url: "../../API/ControleRegistroReservaAPI.php",
+          //         type: "post",
+          //         dataType: "json",
+          //         data: {
+          //           processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
+          //           valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+          //           valor_codigo_obra_atualizar_registro_reserva: recebe_codigo_unidade_construtiva_geral_parametro,
+          //           valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
+          //         },
+          //         success: function (retorno_registro_reserva) {
+          //           debugger;
+
+          //           console.log(retorno_registro_reserva);
+
+          //           if (retorno_registro_reserva) {
+          //             $("#mensagem-orcamento-atualizado").html("Orçamento atualizado com sucesso");
+
+          //             const mensagem = $("#exibi-mensagem-orcamento-atualizado");
+
+          //             mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+          //             mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+          //           }
+          //         },
+          //         error: function (xhr, status, error) {
+          //           $("#mensagem-erro-orcamento-atualizado").html("Orçamento não foi atualizado com sucesso");
+
+          //           const mensagem = $("#exibi-mensagem-erro-orcamento-atualizado");
+
+          //           mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+          //           mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+          //         },
+          //       });
+          //     }
+
+          //   },
+          //   error: function (xhr, status, error) {
+
+          //   },
+          // });
 
 
           $.ajax({
@@ -24583,104 +24939,109 @@ async function separacao_gravacao_orcamentos_principal(e) {
                 recebe_codigo_obra_orcamento_geral,
               valor_codigo_unidade_construtiva_registro_reserva:
                 recebe_codigo_unidade_construtiva_geral_parametro,
-              valor_nome_unidade_construtiva_registro_reserva: recebe_nome_unidade_construtiva_geral,
+              valor_nome_unidade_construtiva_registro_reserva:
+                recebe_nome_unidade_construtiva_geral,
             },
             success: function (retorno_registro_reserva) {
               debugger;
               console.log(retorno_registro_reserva);
 
-              let recebe_registro_reserva;
+              const controleExiste =
+                retorno_registro_reserva &&
+                retorno_registro_reserva.controle_registro_reserva !== undefined;
 
-              if (retorno_registro_reserva.controle_registro_reserva === 1) {
-                recebe_controle_registro_reserva_geral = true;
-              }
-              else {
-                recebe_controle_registro_reserva_geral = false;
-                // $.ajax({
-                //   url: "../../API/ControleRegistroReservaAPI.php",
-                //   type: "post",
-                //   dataType: "json",
-                //   data: {
-                //     //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
-                //     valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
-                //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-                //     valor_gravacao_registros_reserva:
-                //       recebe_gravar_registros_tabelas_reserva,
-                //     valor_codigo_unidade_construtiva_registro_reserva:
-                //       recebe_codigo_unidade_construtiva_controla_registro_reserva,
-                //     processo_controle_registro_reserva:
-                //       "inserir_controle_registro_reserva",
-                //     valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
-                //   },
-                //   success: function (retorno_controla_registro_reserva) {
-                //     debugger;
+              // 🔹 1️⃣ SE NÃO EXISTE → INSERE (UMA ÚNICA VEZ)
+              if (!controleExiste) {
 
-                //     if (retorno_controla_registro_reserva != "") {
-                //       busca_orcamentos();
-
-                //       $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
-
-                //       const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
-
-                //       mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                //       mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
-
-                //       // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
-                //       //   "Serviço gravado com sucesso"
-                //       // );
-                //       // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
-                //       // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
-                //     }
-                //   },
-                //   error: function (xhr, status, error) {
-                //     $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
-                //       "Falha ao gravar serviço:" + error
-                //     );
-                //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
-                //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
-                //   },
-                // });
-                let recebe_controle_registro_reserva_atualiza_orcamento = true;
                 $.ajax({
                   url: "../../API/ControleRegistroReservaAPI.php",
                   type: "post",
                   dataType: "json",
                   data: {
-                    processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
-                    valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
-                    valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
-                    valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
+                    valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
+                    valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                    valor_gravacao_registros_reserva:
+                      recebe_gravar_registros_tabelas_reserva,
+                    valor_codigo_unidade_construtiva_registro_reserva:
+                      recebe_codigo_unidade_construtiva_controla_registro_reserva,
+                    processo_controle_registro_reserva:
+                      "inserir_controle_registro_reserva",
+                    valor_nome_unidade_construtiva_registro_reserva:
+                      decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro),
                   },
-                  success: function (retorno_registro_reserva) {
+                  success: function (retorno_controla_registro_reserva) {
                     debugger;
 
-                    console.log(retorno_registro_reserva);
+                    if (retorno_controla_registro_reserva != "") {
+                      busca_orcamentos();
 
-                    if (retorno_registro_reserva) {
-                      $("#mensagem-orcamento-atualizado").html("Orçamento atualizado com sucesso");
+                      $("#corpo-mensagem-orcamento-cadastrado").html(
+                        "Serviço gravado com sucesso"
+                      );
 
-                      const mensagem = $("#exibi-mensagem-orcamento-atualizado");
-
-                      mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                      mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                      const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+                      mensagem.stop(true, true).show().css("opacity", 1);
+                      mensagem.delay(50).fadeOut(4000);
                     }
                   },
                   error: function (xhr, status, error) {
-                    $("#mensagem-erro-orcamento-atualizado").html("Orçamento não foi atualizado com sucesso");
+                    $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+                      "Falha ao gravar serviço: " + error
+                    );
 
-                    const mensagem = $("#exibi-mensagem-erro-orcamento-atualizado");
-
-                    mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                    mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                    const mensagemErro = $("#exibi-mensagem-falha-ao-cadastrar-orcamento");
+                    mensagemErro.stop(true, true).show().css("opacity", 1);
+                    mensagemErro.delay(50).fadeOut(4000);
                   },
                 });
+
+                return; // ⛔ IMPORTANTE: NÃO EXECUTA UPDATE DEPOIS
               }
 
-            },
-            error: function (xhr, status, error) {
+              // 🔹 2️⃣ SE JÁ EXISTE → ATUALIZA
+              $.ajax({
+                url: "../../API/ControleRegistroReservaAPI.php",
+                type: "post",
+                dataType: "json",
+                data: {
+                  processo_controle_registro_reserva:
+                    "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
+                  valor_gravacao_registros_reserva: true,
+                  valor_codigo_obra_atualizar_registro_reserva:
+                    recebe_codigo_obra_orcamento_geral,
+                  valor_codigo_unidade_construtiva_atualizar_registro_reserva:
+                    recebe_codigo_unidade_construtiva_geral,
+                },
+                success: function (retorno_registro_reserva) {
+                  debugger;
 
+                  if (retorno_registro_reserva) {
+                    $("#mensagem-orcamento-atualizado").html(
+                      "Orçamento atualizado com sucesso"
+                    );
+
+                    const mensagem = $("#exibi-mensagem-orcamento-atualizado");
+                    mensagem.stop(true, true).show().css("opacity", 1);
+                    mensagem.delay(50).fadeOut(4000);
+                  }
+                },
+                error: function () {
+                  $("#mensagem-erro-orcamento-atualizado").html(
+                    "Orçamento não foi atualizado com sucesso"
+                  );
+
+                  const mensagemErro = $("#exibi-mensagem-erro-orcamento-atualizado");
+                  mensagemErro.stop(true, true).show().css("opacity", 1);
+                  mensagemErro.delay(50).fadeOut(4000);
+                },
+              });
+            },
+            error: function () {
+              console.error("Erro ao consultar controle_registro_reserva");
             },
           });
+
+
         } else {
           $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
             "Falha ao gravar serviço:" + retorno_orcamento
@@ -24827,171 +25188,384 @@ function trata_busca_cadastramento_obra_reserva(e, recebe_codigo_obra_reserva) {
   });
 }
 
-function trata_busca_cadastramento_unidade_construtiva_reserva(
-  e,
+// function trata_busca_cadastramento_unidade_construtiva_reserva(
+//   e,
+//   recebe_codigo_unidade_construtiva_reserva
+// ) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/UnidadeConstrutivaAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_unidade_construtiva:
+//         "buscar_unidade_construtiva_cadastramento_unidade_construtiva_reserva",
+//       valor_codigo_unidade_construtiva:
+//         recebe_codigo_unidade_construtiva_reserva,
+//     },
+//     success: function (retorno_unidade_construtiva) {
+//       debugger;
+
+//       console.log(retorno_unidade_construtiva);
+
+//       if (retorno_unidade_construtiva != "") {
+//         $.ajax({
+//           url: "../../API/UnidadeConstrutivaReservaAPI.php",
+//           type: "post",
+//           dataType: "json",
+//           data: {
+//             valor_nome_unidade_construtiva_reserva:
+//               retorno_unidade_construtiva.nome_unidade_construtiva,
+//             valor_numero_repeticoes_unidade_construtiva_reserva:
+//               retorno_unidade_construtiva.numero_repeticoes_unidade_construtiva,
+//             valor_sigla_unidade_medida_unidade_construtiva_reserva:
+//               retorno_unidade_construtiva.sigla_unidade_medida_unidade_construtiva,
+//             valor_descricao_unidade_medida_unidade_construtiva_reserva:
+//               retorno_unidade_construtiva.nome_unidade_construtiva,
+//             valor_codigo_obra_unidade_construtiva_reserva:
+//               retorno_unidade_construtiva.codigo_obra,
+//             processo_unidade_construtiva_reserva:
+//               "inserir_unidade_construtiva_reserva",
+//           },
+//           success: function (retorno_unidade_construtiva) {
+//             debugger;
+//             console.log(retorno_unidade_construtiva);
+//           },
+//           error: function (xhr, status, error) { },
+//         });
+//       }
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
+// async function trata_busca_cadastramento_unidade_construtiva_reserva(
+//   recebe_codigo_unidade_construtiva_reserva
+// ) {
+//   try {
+//     debugger;
+
+//     // 🔹 1️⃣ Busca unidade construtiva
+//     const retorno_unidade_construtiva = await ajaxPromise({
+//       url: "../../API/UnidadeConstrutivaAPI.php",
+//       type: "get",
+//       dataType: "json",
+//       data: {
+//         processo_unidade_construtiva:
+//           "buscar_unidade_construtiva_cadastramento_unidade_construtiva_reserva",
+//         valor_codigo_unidade_construtiva:
+//           recebe_codigo_unidade_construtiva_reserva
+//       }
+//     });
+
+//     console.log(retorno_unidade_construtiva);
+
+//     if (!retorno_unidade_construtiva) {
+//       return null;
+//     }
+
+//     // 🔹 2️⃣ Insere unidade construtiva reserva
+//     const retorno_insercao = await ajaxPromise({
+//       url: "../../API/UnidadeConstrutivaReservaAPI.php",
+//       type: "post",
+//       dataType: "json",
+//       data: {
+//         valor_nome_unidade_construtiva_reserva:
+//           retorno_unidade_construtiva.nome_unidade_construtiva,
+//         valor_numero_repeticoes_unidade_construtiva_reserva:
+//           retorno_unidade_construtiva.numero_repeticoes_unidade_construtiva,
+//         valor_sigla_unidade_medida_unidade_construtiva_reserva:
+//           retorno_unidade_construtiva.sigla_unidade_medida_unidade_construtiva,
+//         valor_descricao_unidade_medida_unidade_construtiva_reserva:
+//           retorno_unidade_construtiva.nome_unidade_construtiva,
+//         valor_codigo_obra_unidade_construtiva_reserva:
+//           retorno_unidade_construtiva.codigo_obra,
+//         processo_unidade_construtiva_reserva:
+//           "inserir_unidade_construtiva_reserva"
+//       }
+//     });
+
+//     console.log(retorno_insercao);
+
+//     return retorno_insercao;
+
+//   } catch (error) {
+//     console.error("Erro ao tratar unidade construtiva reserva:", error);
+//     throw error;
+//   }
+// }
+
+async function trata_busca_cadastramento_unidade_construtiva_reserva(
   recebe_codigo_unidade_construtiva_reserva
 ) {
-  // e.preventDefault();
+  debugger;
+  try {
+    const retorno_unidade_construtiva = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/UnidadeConstrutivaAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_unidade_construtiva:
+            "buscar_unidade_construtiva_cadastramento_unidade_construtiva_reserva",
+          valor_codigo_unidade_construtiva:
+            recebe_codigo_unidade_construtiva_reserva
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-  //debugger;
+    if (!retorno_unidade_construtiva) return null;
 
-  $.ajax({
-    url: "../../API/UnidadeConstrutivaAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_unidade_construtiva:
-        "buscar_unidade_construtiva_cadastramento_unidade_construtiva_reserva",
-      valor_codigo_unidade_construtiva:
-        recebe_codigo_unidade_construtiva_reserva,
-    },
-    success: function (retorno_unidade_construtiva) {
-      //debugger;
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/UnidadeConstrutivaReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_nome_unidade_construtiva_reserva:
+            retorno_unidade_construtiva.nome_unidade_construtiva,
+          valor_numero_repeticoes_unidade_construtiva_reserva:
+            retorno_unidade_construtiva.numero_repeticoes_unidade_construtiva,
+          valor_sigla_unidade_medida_unidade_construtiva_reserva:
+            retorno_unidade_construtiva.sigla_unidade_medida_unidade_construtiva,
+          valor_descricao_unidade_medida_unidade_construtiva_reserva:
+            retorno_unidade_construtiva.nome_unidade_construtiva,
+          valor_codigo_obra_unidade_construtiva_reserva:
+            retorno_unidade_construtiva.codigo_obra,
+          processo_unidade_construtiva_reserva:
+            "inserir_unidade_construtiva_reserva"
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-      console.log(retorno_unidade_construtiva);
+    return retorno_insercao;
 
-      if (retorno_unidade_construtiva != "") {
-        $.ajax({
-          url: "../../API/UnidadeConstrutivaReservaAPI.php",
-          type: "post",
-          dataType: "json",
-          data: {
-            valor_nome_unidade_construtiva_reserva:
-              retorno_unidade_construtiva.nome_unidade_construtiva,
-            valor_numero_repeticoes_unidade_construtiva_reserva:
-              retorno_unidade_construtiva.numero_repeticoes_unidade_construtiva,
-            valor_sigla_unidade_medida_unidade_construtiva_reserva:
-              retorno_unidade_construtiva.sigla_unidade_medida_unidade_construtiva,
-            valor_descricao_unidade_medida_unidade_construtiva_reserva:
-              retorno_unidade_construtiva.nome_unidade_construtiva,
-            valor_codigo_obra_unidade_construtiva_reserva:
-              retorno_unidade_construtiva.codigo_obra,
-            processo_unidade_construtiva_reserva:
-              "inserir_unidade_construtiva_reserva",
-          },
-          success: function (retorno_unidade_construtiva) {
-            debugger;
-            console.log(retorno_unidade_construtiva);
-          },
-          error: function (xhr, status, error) { },
-        });
-      }
-    },
-    error: function (xhr, status, error) { },
-  });
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
 }
+
+
+
+// let valores_insumos_principal;
+
+// function trata_busca_cadastramento_insumo_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/InsumosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_insumos: "buscar_insumo_cadastramento_insumo_reserva",
+//     },
+//     success: function (retorno_insumos) {
+//       debugger;
+
+//       valores_insumos_principal = retorno_insumos;
+
+//       //console.log(retorno_insumos);
+
+//       if (retorno_insumos.length > 0) {
+//         $.ajax({
+//           url: "../../API/InsumosReservaAPI.php",
+//           type: "get",
+//           dataType: "json",
+//           data: {
+//             processo_insumos_reserva:
+//               "busca_registros_iguais_insumos_principal",
+//           },
+//           success: function (retorno_insumos_reserva) {
+//             debugger;
+
+//             // let valores_somente_insumos_principal = valores_insumos_principal.flat().filter(valor => !retorno_insumos_reserva.flat().includes(valor));
+
+//             // let valores_somente_insumos_reserva = retorno_insumos_reserva.flat().filter(valor => !valores_insumos_principal.flat().includes(valor));
+
+//             // let somente_valores_nao_repetidos = Array(...valores_somente_insumos_principal,...valores_somente_insumos_reserva);
+
+//             // Itens que estão só em valores_insumos_principal
+//             let valores_somente_insumos_principal =
+//               valores_insumos_principal.filter(
+//                 (principal) =>
+//                   !retorno_insumos_reserva.some(
+//                     (reserva) =>
+//                       reserva.codigo_insumo_reserva === principal.codigo_insumo
+//                   )
+//               );
+
+//             // Itens que estão só em retorno_insumos_reserva
+//             let valores_somente_insumos_reserva =
+//               retorno_insumos_reserva.filter(
+//                 (reserva) =>
+//                   !valores_insumos_principal.some(
+//                     (principal) =>
+//                       principal.codigo_insumo === reserva.codigo_insumo_reserva
+//                   )
+//               );
+
+//             // Junta os não repetidos
+//             let somente_valores_nao_repetidos = [
+//               ...valores_somente_insumos_principal,
+//               ...valores_somente_insumos_reserva,
+//             ];
+
+//             console.log(somente_valores_nao_repetidos);
+
+//             if (somente_valores_nao_repetidos.length > 0) {
+//               // $.ajax({
+//               //   url: "../../API/InsumosReservaAPI.php",
+//               //   type: "post",
+//               //   dataType: "json",
+//               //   data: {
+//               //     valor_registros_insumos_reserva:
+//               //       somente_valores_nao_repetidos,
+//               //     processo_insumos_reserva: "inserir_insumos_reserva",
+//               //   },
+//               //   success: function (retorno_inserir_insumos_reserva) {
+//               //     debugger;
+//               //     console.log(retorno_inserir_insumos_reserva);
+//               //   },
+//               //   error: function (xhr, status, error) { },
+//               // });
+
+//               $.ajax({
+//                 url: "../../API/InsumosReservaAPI.php",
+//                 type: "POST",
+//                 dataType: "json",
+//                 contentType: "application/json",
+//                 data: JSON.stringify({
+//                   processo_insumos_reserva: "inserir_insumos_principal_reserva",
+//                   valor_registros_insumos_reserva: somente_valores_nao_repetidos
+//                 }),
+//                 success: function (resposta) {
+//                   debugger;
+//                   console.log(resposta);
+//                 },
+//                 error: function (xhr, status, error) {
+//                   console.log("Erro:", error);
+//                 }
+//               });
+
+//             }
+//           },
+//           error: function (xhr, status, error) { },
+//         });
+//       }
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
 
 let valores_insumos_principal;
 
-function trata_busca_cadastramento_insumo_reserva(e) {
-  e.preventDefault();
+async function trata_busca_cadastramento_insumo_reserva() {
+  try {
+    debugger;
 
-  debugger;
+    // 🔹 1️⃣ Buscar insumos principais
+    const retorno_insumos = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/InsumosAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_insumos: "buscar_insumo_cadastramento_insumo_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-  $.ajax({
-    url: "../../API/InsumosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_insumos: "buscar_insumo_cadastramento_insumo_reserva",
-    },
-    success: function (retorno_insumos) {
-      debugger;
+    valores_insumos_principal = retorno_insumos;
 
-      valores_insumos_principal = retorno_insumos;
+    if (!retorno_insumos || retorno_insumos.length === 0) {
+      return null;
+    }
 
-      //console.log(retorno_insumos);
+    // 🔹 2️⃣ Buscar insumos já existentes na reserva
+    const retorno_insumos_reserva = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/InsumosReservaAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_insumos_reserva:
+            "busca_registros_iguais_insumos_principal",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-      if (retorno_insumos.length > 0) {
-        $.ajax({
-          url: "../../API/InsumosReservaAPI.php",
-          type: "get",
-          dataType: "json",
-          data: {
-            processo_insumos_reserva:
-              "busca_registros_iguais_insumos_principal",
-          },
-          success: function (retorno_insumos_reserva) {
-            debugger;
+    // 🔹 3️⃣ Comparações (mantido igual ao seu código)
+    let valores_somente_insumos_principal =
+      valores_insumos_principal.filter(
+        (principal) =>
+          !retorno_insumos_reserva.some(
+            (reserva) =>
+              reserva.codigo_insumo_reserva === principal.codigo_insumo
+          )
+      );
 
-            // let valores_somente_insumos_principal = valores_insumos_principal.flat().filter(valor => !retorno_insumos_reserva.flat().includes(valor));
+    let valores_somente_insumos_reserva =
+      retorno_insumos_reserva.filter(
+        (reserva) =>
+          !valores_insumos_principal.some(
+            (principal) =>
+              principal.codigo_insumo === reserva.codigo_insumo_reserva
+          )
+      );
 
-            // let valores_somente_insumos_reserva = retorno_insumos_reserva.flat().filter(valor => !valores_insumos_principal.flat().includes(valor));
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_insumos_principal,
+      ...valores_somente_insumos_reserva,
+    ];
 
-            // let somente_valores_nao_repetidos = Array(...valores_somente_insumos_principal,...valores_somente_insumos_reserva);
+    console.log(somente_valores_nao_repetidos);
 
-            // Itens que estão só em valores_insumos_principal
-            let valores_somente_insumos_principal =
-              valores_insumos_principal.filter(
-                (principal) =>
-                  !retorno_insumos_reserva.some(
-                    (reserva) =>
-                      reserva.codigo_insumo_reserva === principal.codigo_insumo
-                  )
-              );
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
 
-            // Itens que estão só em retorno_insumos_reserva
-            let valores_somente_insumos_reserva =
-              retorno_insumos_reserva.filter(
-                (reserva) =>
-                  !valores_insumos_principal.some(
-                    (principal) =>
-                      principal.codigo_insumo === reserva.codigo_insumo_reserva
-                  )
-              );
+    // 🔹 4️⃣ Inserir insumos não repetidos (POST JSON)
+    const resposta_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/InsumosReservaAPI.php",
+        type: "POST",
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({
+          processo_insumos_reserva:
+            "inserir_insumos_principal_reserva",
+          valor_registros_insumos_reserva:
+            somente_valores_nao_repetidos
+        }),
+        success: resolve,
+        error: reject
+      });
+    });
 
-            // Junta os não repetidos
-            let somente_valores_nao_repetidos = [
-              ...valores_somente_insumos_principal,
-              ...valores_somente_insumos_reserva,
-            ];
+    console.log(resposta_insercao);
 
-            console.log(somente_valores_nao_repetidos);
+    return resposta_insercao;
 
-            if (somente_valores_nao_repetidos.length > 0) {
-              // $.ajax({
-              //   url: "../../API/InsumosReservaAPI.php",
-              //   type: "post",
-              //   dataType: "json",
-              //   data: {
-              //     valor_registros_insumos_reserva:
-              //       somente_valores_nao_repetidos,
-              //     processo_insumos_reserva: "inserir_insumos_reserva",
-              //   },
-              //   success: function (retorno_inserir_insumos_reserva) {
-              //     debugger;
-              //     console.log(retorno_inserir_insumos_reserva);
-              //   },
-              //   error: function (xhr, status, error) { },
-              // });
-
-              $.ajax({
-                url: "../../API/InsumosReservaAPI.php",
-                type: "POST",
-                dataType: "json",
-                contentType: "application/json",
-                data: JSON.stringify({
-                  processo_insumos_reserva: "inserir_insumos_principal_reserva",
-                  valor_registros_insumos_reserva: somente_valores_nao_repetidos
-                }),
-                success: function (resposta) {
-                  debugger;
-                  console.log(resposta);
-                },
-                error: function (xhr, status, error) {
-                  console.log("Erro:", error);
-                }
-              });
-
-            }
-          },
-          error: function (xhr, status, error) { },
-        });
-      }
-    },
-    error: function (xhr, status, error) { },
-  });
+  } catch (erro) {
+    console.error("Erro ao tratar insumos reserva:", erro);
+    throw erro;
+  }
 }
+
 
 let valores_tabelas_principal;
 
@@ -25164,26 +25738,123 @@ function trata_busca_cadastramento_tabela_reserva(e) {
   // });
 }
 
+// let valores_grupos_insumos_principal;
+// function trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/GruposInsumosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_grupo_insumos:
+//         "buscar_grupos_insumos_principais_cadastramento_grupos_insumos_principais_reserva",
+//     },
+//     success: function (retorno_grupo_insumos_principais) {
+//       //debugger;
+
+//       //console.log(retorno_grupo_insumos_principais);
+//       valores_grupos_insumos_principal = retorno_grupo_insumos_principais;
+
+//       $.ajax({
+//         url: "../../API/GruposInsumosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_grupo_insumos_principais_reserva:
+//             "buscar_registros_iguais_grupos_insumos_principais",
+//         },
+//         success: function (retorno_grupo_insumos_principais_reserva) {
+//           //debugger;
+
+//           //console.log(retorno_grupo_insumos_principais_reserva);
+
+//           let valores_somente_grupo_insumos_principal =
+//             valores_grupos_insumos_principal.filter(
+//               (principal) =>
+//                 !retorno_grupo_insumos_principais_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_grupo_principal_insumos_reserva ===
+//                     principal.codigo_grupo_principal
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_grupo_insumos_reserva =
+//             retorno_grupo_insumos_principais_reserva.filter(
+//               (reserva) =>
+//                 !valores_grupos_insumos_principal.some(
+//                   (principal) =>
+//                     principal.codigo_grupo_principal ===
+//                     reserva.codigo_grupo_principal_insumos_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_grupo_insumos_principal,
+//             ...valores_somente_grupo_insumos_reserva,
+//           ];
+
+//           //console.log(somente_valores_nao_repetidos);
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/GruposInsumosReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registros_grupos_insumos_principais_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_grupo_insumos_principais_reserva:
+//                   "inserir_grupos_insumos_principais_reserva",
+//               },
+//               success: function (retorno_grupos_insumos_principais_reserva) {
+//                 //debugger;
+//                 //console.log(retorno_grupos_insumos_principais_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
 let valores_grupos_insumos_principal;
-function trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e) {
-  // e.preventDefault();
 
-  //debugger;
+async function trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva() {
+  try {
+    debugger;
 
-  $.ajax({
-    url: "../../API/GruposInsumosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_grupo_insumos:
-        "buscar_grupos_insumos_principais_cadastramento_grupos_insumos_principais_reserva",
-    },
-    success: function (retorno_grupo_insumos_principais) {
-      //debugger;
+    // 🔹 1️⃣ Buscar grupos de insumos principais
+    const retorno_grupo_insumos_principais = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposInsumosAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_grupo_insumos:
+            "buscar_grupos_insumos_principais_cadastramento_grupos_insumos_principais_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-      //console.log(retorno_grupo_insumos_principais);
-      valores_grupos_insumos_principal = retorno_grupo_insumos_principais;
+    valores_grupos_insumos_principal = retorno_grupo_insumos_principais;
 
+    if (!retorno_grupo_insumos_principais || retorno_grupo_insumos_principais.length === 0) {
+      return null;
+    }
+
+    // 🔹 2️⃣ Buscar grupos de insumos principais já existentes na reserva
+    const retorno_grupo_insumos_principais_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/GruposInsumosReservaAPI.php",
         type: "get",
@@ -25192,87 +25863,188 @@ function trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e) {
           processo_grupo_insumos_principais_reserva:
             "buscar_registros_iguais_grupos_insumos_principais",
         },
-        success: function (retorno_grupo_insumos_principais_reserva) {
-          //debugger;
-
-          //console.log(retorno_grupo_insumos_principais_reserva);
-
-          let valores_somente_grupo_insumos_principal =
-            valores_grupos_insumos_principal.filter(
-              (principal) =>
-                !retorno_grupo_insumos_principais_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_grupo_principal_insumos_reserva ===
-                    principal.codigo_grupo_principal
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_grupo_insumos_reserva =
-            retorno_grupo_insumos_principais_reserva.filter(
-              (reserva) =>
-                !valores_grupos_insumos_principal.some(
-                  (principal) =>
-                    principal.codigo_grupo_principal ===
-                    reserva.codigo_grupo_principal_insumos_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_grupo_insumos_principal,
-            ...valores_somente_grupo_insumos_reserva,
-          ];
-
-          //console.log(somente_valores_nao_repetidos);
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/GruposInsumosReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registros_grupos_insumos_principais_reserva:
-                  somente_valores_nao_repetidos,
-                processo_grupo_insumos_principais_reserva:
-                  "inserir_grupos_insumos_principais_reserva",
-              },
-              success: function (retorno_grupos_insumos_principais_reserva) {
-                //debugger;
-                //console.log(retorno_grupos_insumos_principais_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Comparações (mantido igual)
+    let valores_somente_grupo_insumos_principal =
+      valores_grupos_insumos_principal.filter(
+        (principal) =>
+          !retorno_grupo_insumos_principais_reserva.some(
+            (reserva) =>
+              reserva.codigo_grupo_principal_insumos_reserva ===
+              principal.codigo_grupo_principal
+          )
+      );
+
+    let valores_somente_grupo_insumos_reserva =
+      retorno_grupo_insumos_principais_reserva.filter(
+        (reserva) =>
+          !valores_grupos_insumos_principal.some(
+            (principal) =>
+              principal.codigo_grupo_principal ===
+              reserva.codigo_grupo_principal_insumos_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_grupo_insumos_principal,
+      ...valores_somente_grupo_insumos_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir grupos de insumos principais na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposInsumosReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registros_grupos_insumos_principais_reserva:
+            somente_valores_nao_repetidos,
+          processo_grupo_insumos_principais_reserva:
+            "inserir_grupos_insumos_principais_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar grupos de insumos principais reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
+
+
+// let valores_grupos_insumos_secundarios;
+
+// function trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/GruposInsumosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_grupo_insumos:
+//         "buscar_grupos_insumos_secundarios_cadastramento_grupos_insumos_secundarios_reserva",
+//     },
+//     success: function (retorno_grupo_insumos_secundarios) {
+//       //debugger;
+
+//       //console.log(retorno_grupo_insumos_secundarios);
+//       valores_grupos_insumos_secundarios = retorno_grupo_insumos_secundarios;
+
+//       $.ajax({
+//         url: "../../API/GruposInsumosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_grupo_insumos_principais_reserva:
+//             "buscar_registros_iguais_grupos_insumos_secundarios",
+//         },
+//         success: function (retorno_grupo_insumos_secundarios_reserva) {
+//           //debugger;
+
+//           //console.log(retorno_grupo_insumos_secundarios_reserva);
+
+//           let valores_somente_grupo_insumos_secundarios_principal =
+//             valores_grupos_insumos_secundarios.filter(
+//               (principal) =>
+//                 !retorno_grupo_insumos_secundarios_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_grupo_secundario_reserva ===
+//                     principal.codigo_grupo_secundario
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_grupo_insumos_secundarios_reserva =
+//             retorno_grupo_insumos_secundarios_reserva.filter(
+//               (reserva) =>
+//                 !valores_grupos_insumos_secundarios.some(
+//                   (principal) =>
+//                     principal.codigo_grupo_secundario ===
+//                     reserva.codigo_grupo_secundario_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_grupo_insumos_secundarios_principal,
+//             ...valores_somente_grupo_insumos_secundarios_reserva,
+//           ];
+
+//           //console.log(somente_valores_nao_repetidos);
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/GruposInsumosReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registro_grupos_insumos_secundarios_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_grupo_insumos_principais_reserva:
+//                   "inserir_grupos_insumos_secundarios_reserva",
+//               },
+//               success: function (retorno_grupos_insumos_secundarios_reserva) {
+//                 //debugger;
+//                 //console.log(retorno_grupos_insumos_secundarios_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
 
 let valores_grupos_insumos_secundarios;
 
-function trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e) {
-  // e.preventDefault();
+async function trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva() {
+  try {
+    debugger;
 
-  //debugger;
+    // 🔹 1️⃣ Buscar grupos de insumos secundários
+    const retorno_grupo_insumos_secundarios = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposInsumosAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_grupo_insumos:
+            "buscar_grupos_insumos_secundarios_cadastramento_grupos_insumos_secundarios_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-  $.ajax({
-    url: "../../API/GruposInsumosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_grupo_insumos:
-        "buscar_grupos_insumos_secundarios_cadastramento_grupos_insumos_secundarios_reserva",
-    },
-    success: function (retorno_grupo_insumos_secundarios) {
-      //debugger;
+    valores_grupos_insumos_secundarios = retorno_grupo_insumos_secundarios;
 
-      //console.log(retorno_grupo_insumos_secundarios);
-      valores_grupos_insumos_secundarios = retorno_grupo_insumos_secundarios;
+    if (!retorno_grupo_insumos_secundarios || retorno_grupo_insumos_secundarios.length === 0) {
+      return null;
+    }
 
+    // 🔹 2️⃣ Buscar grupos de insumos secundários já existentes na reserva
+    const retorno_grupo_insumos_secundarios_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/GruposInsumosReservaAPI.php",
         type: "get",
@@ -25281,86 +26053,185 @@ function trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e) {
           processo_grupo_insumos_principais_reserva:
             "buscar_registros_iguais_grupos_insumos_secundarios",
         },
-        success: function (retorno_grupo_insumos_secundarios_reserva) {
-          //debugger;
-
-          //console.log(retorno_grupo_insumos_secundarios_reserva);
-
-          let valores_somente_grupo_insumos_secundarios_principal =
-            valores_grupos_insumos_secundarios.filter(
-              (principal) =>
-                !retorno_grupo_insumos_secundarios_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_grupo_secundario_reserva ===
-                    principal.codigo_grupo_secundario
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_grupo_insumos_secundarios_reserva =
-            retorno_grupo_insumos_secundarios_reserva.filter(
-              (reserva) =>
-                !valores_grupos_insumos_secundarios.some(
-                  (principal) =>
-                    principal.codigo_grupo_secundario ===
-                    reserva.codigo_grupo_secundario_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_grupo_insumos_secundarios_principal,
-            ...valores_somente_grupo_insumos_secundarios_reserva,
-          ];
-
-          //console.log(somente_valores_nao_repetidos);
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/GruposInsumosReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registro_grupos_insumos_secundarios_reserva:
-                  somente_valores_nao_repetidos,
-                processo_grupo_insumos_principais_reserva:
-                  "inserir_grupos_insumos_secundarios_reserva",
-              },
-              success: function (retorno_grupos_insumos_secundarios_reserva) {
-                //debugger;
-                //console.log(retorno_grupos_insumos_secundarios_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Comparações (mantido igual)
+    let valores_somente_grupo_insumos_secundarios_principal =
+      valores_grupos_insumos_secundarios.filter(
+        (principal) =>
+          !retorno_grupo_insumos_secundarios_reserva.some(
+            (reserva) =>
+              reserva.codigo_grupo_secundario_reserva ===
+              principal.codigo_grupo_secundario
+          )
+      );
+
+    let valores_somente_grupo_insumos_secundarios_reserva =
+      retorno_grupo_insumos_secundarios_reserva.filter(
+        (reserva) =>
+          !valores_grupos_insumos_secundarios.some(
+            (principal) =>
+              principal.codigo_grupo_secundario ===
+              reserva.codigo_grupo_secundario_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_grupo_insumos_secundarios_principal,
+      ...valores_somente_grupo_insumos_secundarios_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir grupos de insumos secundários na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposInsumosReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registro_grupos_insumos_secundarios_reserva:
+            somente_valores_nao_repetidos,
+          processo_grupo_insumos_principais_reserva:
+            "inserir_grupos_insumos_secundarios_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar grupos de insumos secundários reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
 
+
+// let valores_grupos_servicos_principal;
+// function trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/GruposServicosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_grupo_servicos:
+//         "buscar_grupos_servicos_principais_cadastramento_grupos_servicos_principais_reserva",
+//     },
+//     success: function (retorno_grupo_servicos_principais) {
+//       //debugger;
+
+//       //console.log(retorno_grupo_servicos_principais);
+//       valores_grupos_servicos_principal = retorno_grupo_servicos_principais;
+
+//       $.ajax({
+//         url: "../../API/GruposServicosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_grupo_servicos_principais_reserva:
+//             "buscar_registros_iguais_grupos_servicos_principais",
+//         },
+//         success: function (retorno_grupo_servicos_principais_reserva) {
+//           //debugger;
+
+//           //console.log(retorno_grupo_servicos_principais_reserva);
+
+//           let valores_somente_grupo_insumos_principal =
+//             valores_grupos_servicos_principal.filter(
+//               (principal) =>
+//                 !retorno_grupo_servicos_principais_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_grupo_principal_servicos_reserva ===
+//                     principal.codigo_grupo_principal_servicos
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_grupo_insumos_reserva =
+//             retorno_grupo_servicos_principais_reserva.filter(
+//               (reserva) =>
+//                 !valores_grupos_servicos_principal.some(
+//                   (principal) =>
+//                     principal.codigo_grupo_principal_servicos ===
+//                     reserva.codigo_grupo_principal_servicos_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_grupo_insumos_principal,
+//             ...valores_somente_grupo_insumos_reserva,
+//           ];
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/GruposServicosReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registros_grupos_servicos_principais_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_grupo_servicos_principais_reserva:
+//                   "inserir_grupos_servicos_principais_reserva",
+//               },
+//               success: function (retorno_grupos_insumos_principais_reserva) {
+//                 //debugger;
+//                 //console.log(retorno_grupos_insumos_principais_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
 let valores_grupos_servicos_principal;
-function trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e) {
-  // e.preventDefault();
 
-  //debugger;
+async function trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva() {
+  try {
+    debugger;
 
-  $.ajax({
-    url: "../../API/GruposServicosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_grupo_servicos:
-        "buscar_grupos_servicos_principais_cadastramento_grupos_servicos_principais_reserva",
-    },
-    success: function (retorno_grupo_servicos_principais) {
-      //debugger;
+    // 🔹 1️⃣ Buscar grupos de serviços principais
+    const retorno_grupo_servicos_principais = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposServicosAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_grupo_servicos:
+            "buscar_grupos_servicos_principais_cadastramento_grupos_servicos_principais_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-      //console.log(retorno_grupo_servicos_principais);
-      valores_grupos_servicos_principal = retorno_grupo_servicos_principais;
+    valores_grupos_servicos_principal = retorno_grupo_servicos_principais;
 
+    if (!retorno_grupo_servicos_principais || retorno_grupo_servicos_principais.length === 0) {
+      return null;
+    }
+
+    // 🔹 2️⃣ Buscar grupos de serviços principais já existentes na reserva
+    const retorno_grupo_servicos_principais_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/GruposServicosReservaAPI.php",
         type: "get",
@@ -25369,174 +26240,519 @@ function trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e) {
           processo_grupo_servicos_principais_reserva:
             "buscar_registros_iguais_grupos_servicos_principais",
         },
-        success: function (retorno_grupo_servicos_principais_reserva) {
-          //debugger;
-
-          //console.log(retorno_grupo_servicos_principais_reserva);
-
-          let valores_somente_grupo_insumos_principal =
-            valores_grupos_servicos_principal.filter(
-              (principal) =>
-                !retorno_grupo_servicos_principais_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_grupo_principal_servicos_reserva ===
-                    principal.codigo_grupo_principal_servicos
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_grupo_insumos_reserva =
-            retorno_grupo_servicos_principais_reserva.filter(
-              (reserva) =>
-                !valores_grupos_servicos_principal.some(
-                  (principal) =>
-                    principal.codigo_grupo_principal_servicos ===
-                    reserva.codigo_grupo_principal_servicos_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_grupo_insumos_principal,
-            ...valores_somente_grupo_insumos_reserva,
-          ];
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/GruposServicosReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registros_grupos_servicos_principais_reserva:
-                  somente_valores_nao_repetidos,
-                processo_grupo_servicos_principais_reserva:
-                  "inserir_grupos_servicos_principais_reserva",
-              },
-              success: function (retorno_grupos_insumos_principais_reserva) {
-                //debugger;
-                //console.log(retorno_grupos_insumos_principais_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Comparações (mantido igual)
+    let valores_somente_grupo_servicos_principal =
+      valores_grupos_servicos_principal.filter(
+        (principal) =>
+          !retorno_grupo_servicos_principais_reserva.some(
+            (reserva) =>
+              reserva.codigo_grupo_principal_servicos_reserva ===
+              principal.codigo_grupo_principal_servicos
+          )
+      );
+
+    let valores_somente_grupo_servicos_reserva =
+      retorno_grupo_servicos_principais_reserva.filter(
+        (reserva) =>
+          !valores_grupos_servicos_principal.some(
+            (principal) =>
+              principal.codigo_grupo_principal_servicos ===
+              reserva.codigo_grupo_principal_servicos_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_grupo_servicos_principal,
+      ...valores_somente_grupo_servicos_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir grupos de serviços principais na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposServicosReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registros_grupos_servicos_principais_reserva:
+            somente_valores_nao_repetidos,
+          processo_grupo_servicos_principais_reserva:
+            "inserir_grupos_servicos_principais_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar grupos de serviços principais reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
 
+
+// let valores_grupos_servicos_secundarios;
+// function trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
+//   e
+// ) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/GruposServicosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_grupo_servicos:
+//         "buscar_grupos_servicos_secundarios_cadastramento_grupos_servicos_secundarios_reserva",
+//     },
+//     success: function (retorno_grupo_servicos_principais) {
+//       //debugger;
+
+//       //console.log(retorno_grupo_servicos_principais);
+//       valores_grupos_servicos_secundarios = retorno_grupo_servicos_principais;
+
+//       $.ajax({
+//         url: "../../API/GruposServicosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_grupo_servicos_principais_reserva:
+//             "buscar_registros_iguais_grupos_servicos_secundarios",
+//         },
+//         success: function (retorno_grupo_servicos_secundarios_reserva) {
+//           //debugger;
+//           //console.log(retorno_grupo_servicos_secundarios_reserva);
+
+//           let valores_somente_grupo_servicos_secundarios_principal =
+//             valores_grupos_servicos_secundarios.filter(
+//               (principal) =>
+//                 !retorno_grupo_servicos_secundarios_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_grupo_secundario_servicos_reserva ===
+//                     principal.codigo_grupo_secundario_servicos
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_grupo_servicos_secundarios_reserva =
+//             retorno_grupo_servicos_secundarios_reserva.filter(
+//               (reserva) =>
+//                 !valores_grupos_servicos_secundarios.some(
+//                   (principal) =>
+//                     principal.codigo_grupo_secundario_servicos ===
+//                     reserva.codigo_grupo_secundario_servicos_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_grupo_servicos_secundarios_principal,
+//             ...valores_somente_grupo_servicos_secundarios_reserva,
+//           ];
+
+//           //console.log(somente_valores_nao_repetidos);
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/GruposServicosReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registro_grupos_servicos_secundarios_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_grupo_servicos_principais_reserva:
+//                   "inserir_grupos_servicos_secundarios_reserva",
+//               },
+//               success: function (retorno_grupos_insumos_secundarios_reserva) {
+//                 //debugger;
+//                 //console.log(retorno_grupos_insumos_secundarios_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
+// let valores_grupos_servicos_secundarios;
+
+// async function trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva() {
+//   try {
+//     debugger;
+
+//     // 🔹 1️⃣ Buscar grupos de serviços secundários
+//     const retorno_grupo_servicos_secundarios = await new Promise((resolve, reject) => {
+//       $.ajax({
+//         url: "../../API/GruposServicosAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_grupo_servicos:
+//             "buscar_grupos_servicos_secundarios_cadastramento_grupos_servicos_secundarios_reserva",
+//         },
+//         success: resolve,
+//         error: reject
+//       });
+//     });
+
+//     valores_grupos_servicos_secundarios = retorno_grupo_servicos_secundarios;
+
+//     if (!retorno_grupo_servicos_secundarios || retorno_grupo_servicos_secundarios.length === 0) {
+//       return null;
+//     }
+
+//     // 🔹 2️⃣ Buscar grupos de serviços secundários já existentes na reserva
+//     const retorno_grupo_servicos_secundarios_reserva = await new Promise((resolve, reject) => {
+//       $.ajax({
+//         url: "../../API/GruposServicosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_grupo_servicos_principais_reserva:
+//             "buscar_registros_iguais_grupos_servicos_secundarios",
+//         },
+//         success: resolve,
+//         error: reject
+//       });
+//     });
+
+//     // 🔹 3️⃣ Comparações (mantido igual)
+//     let valores_somente_grupo_servicos_secundarios_principal =
+//       valores_grupos_servicos_secundarios.filter(
+//         (principal) =>
+//           !retorno_grupo_servicos_secundarios_reserva.some(
+//             (reserva) =>
+//               reserva.codigo_grupo_secundario_servicos_reserva ===
+//               principal.codigo_grupo_secundario_servicos
+//           )
+//       );
+
+//     let valores_somente_grupo_servicos_secundarios_reserva =
+//       retorno_grupo_servicos_secundarios_reserva.filter(
+//         (reserva) =>
+//           !valores_grupos_servicos_secundarios.some(
+//             (principal) =>
+//               principal.codigo_grupo_secundario_servicos ===
+//               reserva.codigo_grupo_secundario_servicos_reserva
+//           )
+//       );
+
+//     let somente_valores_nao_repetidos = [
+//       ...valores_somente_grupo_servicos_secundarios_principal,
+//       ...valores_somente_grupo_servicos_secundarios_reserva,
+//     ];
+
+//     if (somente_valores_nao_repetidos.length === 0) {
+//       return null;
+//     }
+
+//     // 🔹 4️⃣ Inserir grupos de serviços secundários na reserva
+//     const retorno_insercao = await new Promise((resolve, reject) => {
+//       $.ajax({
+//         url: "../../API/GruposServicosReservaAPI.php",
+//         type: "post",
+//         dataType: "json",
+//         data: {
+//           valor_registro_grupos_servicos_secundarios_reserva:
+//             somente_valores_nao_repetidos,
+//           processo_grupo_servicos_principais_reserva:
+//             "inserir_grupos_servicos_secundarios_reserva",
+//         },
+//         success: resolve,
+//         error: reject
+//       });
+//     });
+
+//     return retorno_insercao;
+
+//   } catch (erro) {
+//     console.error(
+//       "Erro ao tratar grupos de serviços secundários reserva:",
+//       erro
+//     );
+//     throw erro;
+//   }
+// }
+
 let valores_grupos_servicos_secundarios;
-function trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
-  e
-) {
-  // e.preventDefault();
 
-  //debugger;
+async function trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva() {
+  debugger;
+  try {
+    // 🔹 1️⃣ Buscar grupos secundários
+    const retorno_grupo_servicos_secundarios = await new Promise((resolve) => {
+      $.ajax({
+        url: "../../API/GruposServicosAPI.php",
+        type: "get",
+        data: {
+          processo_grupo_servicos:
+            "buscar_grupos_servicos_secundarios_cadastramento_grupos_servicos_secundarios_reserva",
+        },
+        success: function (response) {
+          resolve(response || []);
+        },
+        error: function (xhr) {
+          console.warn("Nenhum grupo secundário encontrado (principal)");
+          resolve([]);
+        }
+      });
+    });
 
-  $.ajax({
-    url: "../../API/GruposServicosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_grupo_servicos:
-        "buscar_grupos_servicos_secundarios_cadastramento_grupos_servicos_secundarios_reserva",
-    },
-    success: function (retorno_grupo_servicos_principais) {
-      //debugger;
+    valores_grupos_servicos_secundarios = retorno_grupo_servicos_secundarios;
 
-      //console.log(retorno_grupo_servicos_principais);
-      valores_grupos_servicos_secundarios = retorno_grupo_servicos_principais;
+    if (valores_grupos_servicos_secundarios.length === 0) {
+      return null;
+    }
 
+    // 🔹 2️⃣ Buscar grupos secundários da reserva
+    const retorno_grupo_servicos_secundarios_reserva_recebe = await new Promise((resolve) => {
       $.ajax({
         url: "../../API/GruposServicosReservaAPI.php",
         type: "get",
-        dataType: "json",
         data: {
           processo_grupo_servicos_principais_reserva:
             "buscar_registros_iguais_grupos_servicos_secundarios",
         },
-        success: function (retorno_grupo_servicos_secundarios_reserva) {
-          //debugger;
-          //console.log(retorno_grupo_servicos_secundarios_reserva);
-
-          let valores_somente_grupo_servicos_secundarios_principal =
-            valores_grupos_servicos_secundarios.filter(
-              (principal) =>
-                !retorno_grupo_servicos_secundarios_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_grupo_secundario_servicos_reserva ===
-                    principal.codigo_grupo_secundario_servicos
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_grupo_servicos_secundarios_reserva =
-            retorno_grupo_servicos_secundarios_reserva.filter(
-              (reserva) =>
-                !valores_grupos_servicos_secundarios.some(
-                  (principal) =>
-                    principal.codigo_grupo_secundario_servicos ===
-                    reserva.codigo_grupo_secundario_servicos_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_grupo_servicos_secundarios_principal,
-            ...valores_somente_grupo_servicos_secundarios_reserva,
-          ];
-
-          //console.log(somente_valores_nao_repetidos);
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/GruposServicosReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registro_grupos_servicos_secundarios_reserva:
-                  somente_valores_nao_repetidos,
-                processo_grupo_servicos_principais_reserva:
-                  "inserir_grupos_servicos_secundarios_reserva",
-              },
-              success: function (retorno_grupos_insumos_secundarios_reserva) {
-                //debugger;
-                //console.log(retorno_grupos_insumos_secundarios_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
+        success: function (response) {
+          resolve(response || []);
         },
-        error: function (xhr, status, error) { },
+        error: function () {
+          console.warn("Nenhum grupo secundário encontrado (reserva)");
+          resolve([]);
+        }
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // // 🔹 3️⃣ Comparações (igual ao original)
+    // let valores_somente_principal =
+    //   valores_grupos_servicos_secundarios.filter(
+    //     (principal) =>
+    //       !retorno_grupo_servicos_secundarios_reserva.some(
+    //         (reserva) =>
+    //           reserva.codigo_grupo_secundario_servicos_reserva ===
+    //           principal.codigo_grupo_secundario_servicos
+    //       )
+    //   );
+
+    // let valores_somente_reserva =
+    //   retorno_grupo_servicos_secundarios_reserva.filter(
+    //     (reserva) =>
+    //       !valores_grupos_servicos_secundarios.some(
+    //         (principal) =>
+    //           principal.codigo_grupo_secundario_servicos ===
+    //           reserva.codigo_grupo_secundario_servicos_reserva
+    //       )
+    //   );
+
+    // 🔹 3️⃣ Normalização defensiva
+    if (!Array.isArray(valores_grupos_servicos_secundarios)) {
+      valores_grupos_servicos_secundarios = [valores_grupos_servicos_secundarios];
+    }
+
+    const retorno_grupo_servicos_secundarios_reserva =
+      Array.isArray(retorno_grupo_servicos_secundarios_reserva_recebe)
+        ? retorno_grupo_servicos_secundarios_reserva_recebe
+        : [];
+
+
+    // 🔹 4️⃣ Comparações
+    let valores_somente_principal =
+      valores_grupos_servicos_secundarios.filter(
+        (principal) =>
+          !retorno_grupo_servicos_secundarios_reserva.some(
+            (reserva) =>
+              reserva.codigo_grupo_secundario_servicos_reserva ==
+              principal.codigo_grupo_secundario_servicos
+          )
+      );
+
+    let valores_somente_reserva =
+      retorno_grupo_servicos_secundarios_reserva.filter(
+        (reserva) =>
+          !valores_grupos_servicos_secundarios.some(
+            (principal) =>
+              principal.codigo_grupo_secundario_servicos ==
+              reserva.codigo_grupo_secundario_servicos_reserva
+          )
+      );
+
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_principal,
+      ...valores_somente_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserção
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/GruposServicosReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registro_grupos_servicos_secundarios_reserva:
+            somente_valores_nao_repetidos,
+          processo_grupo_servicos_principais_reserva:
+            "inserir_grupos_servicos_secundarios_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error("Erro ao tratar grupos de serviços secundários reserva:", erro);
+    return null; // ⚠️ evita quebrar a cadeia
+  }
 }
 
+
+
+// let valores_unidade_medida_insumos_reserva;
+// function trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/UnidadeMedidaAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_unidade_medida:
+//         "buscar_unidade_medida_insumos_cadastramento_unidade_medida_insumos_reserva",
+//     },
+//     success: function (retorno_unidade_medida_principais) {
+//       //debugger;
+
+//       //console.log(retorno_unidade_medida_principais);
+//       valores_unidade_medida_insumos_reserva =
+//         retorno_unidade_medida_principais;
+
+//       $.ajax({
+//         url: "../../API/UnidadeMedidaReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_unidade_medida_insumos_reserva:
+//             "buscar_unidade_medida_insumos_reserva",
+//         },
+//         success: function (retorno_unidade_medida_reserva) {
+//           //debugger;
+
+//           let valores_somente_unidade_medida_insumos_principal =
+//             valores_unidade_medida_insumos_reserva.filter(
+//               (principal) =>
+//                 !retorno_unidade_medida_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_unidade_medida_insumos_reserva ===
+//                     principal.codigo_unidade_medida
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_unidade_medida_insumos_reserva =
+//             retorno_unidade_medida_reserva.filter(
+//               (reserva) =>
+//                 !valores_unidade_medida_insumos_reserva.some(
+//                   (principal) =>
+//                     principal.codigo_unidade_medida ===
+//                     reserva.codigo_unidade_medida_insumos_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_unidade_medida_insumos_principal,
+//             ...valores_somente_unidade_medida_insumos_reserva,
+//           ];
+
+//           //console.log(somente_valores_nao_repetidos);
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/UnidadeMedidaReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registros_unidade_medida_insumos_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_unidade_medida_insumos_reserva:
+//                   "inserir_unidade_medida__principal_reserva",
+//               },
+//               success: function (
+//                 retorno_inserir_unidade_medida_insumos_reserva
+//               ) {
+//                 //debugger;
+//                 //console.log(retorno_inserir_unidade_medida_insumos_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
 let valores_unidade_medida_insumos_reserva;
-function trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e) {
-  // e.preventDefault();
 
-  //debugger;
+async function trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva() {
+  try {
+    debugger;
 
-  $.ajax({
-    url: "../../API/UnidadeMedidaAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_unidade_medida:
-        "buscar_unidade_medida_insumos_cadastramento_unidade_medida_insumos_reserva",
-    },
-    success: function (retorno_unidade_medida_principais) {
-      //debugger;
+    // 🔹 1️⃣ Buscar unidades de medida de insumos (principal)
+    const retorno_unidade_medida_principais = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/UnidadeMedidaAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_unidade_medida:
+            "buscar_unidade_medida_insumos_cadastramento_unidade_medida_insumos_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
 
-      //console.log(retorno_unidade_medida_principais);
-      valores_unidade_medida_insumos_reserva =
-        retorno_unidade_medida_principais;
+    valores_unidade_medida_insumos_reserva = retorno_unidade_medida_principais;
 
+    if (
+      !retorno_unidade_medida_principais ||
+      retorno_unidade_medida_principais.length === 0
+    ) {
+      return null;
+    }
+
+    // 🔹 2️⃣ Buscar unidades de medida já existentes na reserva
+    const retorno_unidade_medida_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/UnidadeMedidaReservaAPI.php",
         type: "get",
@@ -25545,328 +26761,641 @@ function trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e) {
           processo_unidade_medida_insumos_reserva:
             "buscar_unidade_medida_insumos_reserva",
         },
-        success: function (retorno_unidade_medida_reserva) {
-          //debugger;
-
-          let valores_somente_unidade_medida_insumos_principal =
-            valores_unidade_medida_insumos_reserva.filter(
-              (principal) =>
-                !retorno_unidade_medida_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_unidade_medida_insumos_reserva ===
-                    principal.codigo_unidade_medida
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_unidade_medida_insumos_reserva =
-            retorno_unidade_medida_reserva.filter(
-              (reserva) =>
-                !valores_unidade_medida_insumos_reserva.some(
-                  (principal) =>
-                    principal.codigo_unidade_medida ===
-                    reserva.codigo_unidade_medida_insumos_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_unidade_medida_insumos_principal,
-            ...valores_somente_unidade_medida_insumos_reserva,
-          ];
-
-          //console.log(somente_valores_nao_repetidos);
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/UnidadeMedidaReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registros_unidade_medida_insumos_reserva:
-                  somente_valores_nao_repetidos,
-                processo_unidade_medida_insumos_reserva:
-                  "inserir_unidade_medida__principal_reserva",
-              },
-              success: function (
-                retorno_inserir_unidade_medida_insumos_reserva
-              ) {
-                //debugger;
-                //console.log(retorno_inserir_unidade_medida_insumos_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Comparação dos registros
+    let valores_somente_unidade_medida_insumos_principal =
+      valores_unidade_medida_insumos_reserva.filter(
+        (principal) =>
+          !retorno_unidade_medida_reserva.some(
+            (reserva) =>
+              reserva.codigo_unidade_medida_insumos_reserva ===
+              principal.codigo_unidade_medida
+          )
+      );
+
+    let valores_somente_unidade_medida_insumos_reserva =
+      retorno_unidade_medida_reserva.filter(
+        (reserva) =>
+          !valores_unidade_medida_insumos_reserva.some(
+            (principal) =>
+              principal.codigo_unidade_medida ===
+              reserva.codigo_unidade_medida_insumos_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_unidade_medida_insumos_principal,
+      ...valores_somente_unidade_medida_insumos_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir unidades de medida na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/UnidadeMedidaReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registros_unidade_medida_insumos_reserva:
+            somente_valores_nao_repetidos,
+          processo_unidade_medida_insumos_reserva:
+            "inserir_unidade_medida__principal_reserva",
+        },
+        success: resolve,
+        error: reject
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar unidade de medida de insumos reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
 
+
+// let valores_unidade_medida_servicos_reserva;
+// function trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e) {
+//   // e.preventDefault();
+
+//   //debugger;
+
+//   $.ajax({
+//     url: "../../API/UnidadeMedidaServicosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_unidade_medida_servicos:
+//         "buscar_unidade_medida_servicos_cadastramento_unidade_medida_servicos_reserva",
+//     },
+//     success: function (retorno_unidade_medida_servicos) {
+//       //debugger;
+
+//       valores_unidade_medida_servicos_reserva = retorno_unidade_medida_servicos;
+
+//       $.ajax({
+//         url: "../../API/UnidadeMedidaServicosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_unidade_medida_servicos_reserva:
+//             "buscar_unidade_medida_servicos_reserva",
+//         },
+//         success: function (retorno_unidade_medida_servicos_reserva) {
+//           //debugger;
+
+//           let valores_somente_unidade_medida_servicos_principal =
+//             valores_unidade_medida_servicos_reserva.filter(
+//               (principal) =>
+//                 !retorno_unidade_medida_servicos_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_unidade_medida_servicos_reserva ===
+//                     principal.codigo_unidade_medida_servicos
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_unidade_medida_servicos_reserva =
+//             retorno_unidade_medida_servicos_reserva.filter(
+//               (reserva) =>
+//                 !valores_unidade_medida_servicos_reserva.some(
+//                   (principal) =>
+//                     principal.codigo_unidade_medida_servicos ===
+//                     reserva.codigo_unidade_medida_servicos_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_unidade_medida_servicos_principal,
+//             ...valores_somente_unidade_medida_servicos_reserva,
+//           ];
+
+//           //console.log(somente_valores_nao_repetidos);
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/UnidadeMedidaServicosReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registros_unidade_medida_servicos_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_unidade_medida_servicos_reserva:
+//                   "inserir_unidade_medida_servicos_reserva",
+//               },
+//               success: function (
+//                 retorno_inserir_unidade_medida_servicos_reserva
+//               ) {
+//                 //debugger;
+//                 //console.log(retorno_inserir_unidade_medida_servicos_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
 let valores_unidade_medida_servicos_reserva;
-function trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e) {
-  // e.preventDefault();
 
-  //debugger;
+async function trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva() {
+  try {
+    debugger;
 
-  $.ajax({
-    url: "../../API/UnidadeMedidaServicosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_unidade_medida_servicos:
-        "buscar_unidade_medida_servicos_cadastramento_unidade_medida_servicos_reserva",
-    },
-    success: function (retorno_unidade_medida_servicos) {
-      //debugger;
+    // 🔹 1️⃣ Buscar unidades de medida de serviços (principal)
+    const retorno_unidade_medida_servicos = await new Promise(
+      (resolve, reject) => {
+        $.ajax({
+          url: "../../API/UnidadeMedidaServicosAPI.php",
+          type: "get",
+          dataType: "json",
+          data: {
+            processo_unidade_medida_servicos:
+              "buscar_unidade_medida_servicos_cadastramento_unidade_medida_servicos_reserva",
+          },
+          success: resolve,
+          error: reject,
+        });
+      }
+    );
 
-      valores_unidade_medida_servicos_reserva = retorno_unidade_medida_servicos;
+    valores_unidade_medida_servicos_reserva =
+      retorno_unidade_medida_servicos;
 
+    if (
+      !retorno_unidade_medida_servicos ||
+      retorno_unidade_medida_servicos.length === 0
+    ) {
+      return null;
+    }
+
+    // 🔹 2️⃣ Buscar unidades de medida já existentes na reserva
+    const retorno_unidade_medida_servicos_reserva = await new Promise(
+      (resolve, reject) => {
+        $.ajax({
+          url: "../../API/UnidadeMedidaServicosReservaAPI.php",
+          type: "get",
+          dataType: "json",
+          data: {
+            processo_unidade_medida_servicos_reserva:
+              "buscar_unidade_medida_servicos_reserva",
+          },
+          success: resolve,
+          error: reject,
+        });
+      }
+    );
+
+    // 🔹 3️⃣ Comparação dos registros
+    let valores_somente_unidade_medida_servicos_principal =
+      valores_unidade_medida_servicos_reserva.filter(
+        (principal) =>
+          !retorno_unidade_medida_servicos_reserva.some(
+            (reserva) =>
+              reserva.codigo_unidade_medida_servicos_reserva ===
+              principal.codigo_unidade_medida_servicos
+          )
+      );
+
+    let valores_somente_unidade_medida_servicos_reserva =
+      retorno_unidade_medida_servicos_reserva.filter(
+        (reserva) =>
+          !valores_unidade_medida_servicos_reserva.some(
+            (principal) =>
+              principal.codigo_unidade_medida_servicos ===
+              reserva.codigo_unidade_medida_servicos_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_unidade_medida_servicos_principal,
+      ...valores_somente_unidade_medida_servicos_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir unidades de medida de serviços na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/UnidadeMedidaServicosReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registros_unidade_medida_servicos_reserva:
+            somente_valores_nao_repetidos,
+          processo_unidade_medida_servicos_reserva:
+            "inserir_unidade_medida_servicos_reserva",
+        },
+        success: resolve,
+        error: reject,
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar unidade de medida de serviços reserva:",
+      erro
+    );
+    throw erro;
+  }
+}
+
+
+// let valores_detalhes_reserva;
+// function trata_busca_cadastramento_tabela_detalhes_reserva(e) {
+//   // e.preventDefault();
+
+//   //debugger;
+
+//   $.ajax({
+//     url: "../../API/DetalhesAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_detalhes:
+//         "buscar_detalhes_insumos_cadastramento_detalhes_insumos_reserva",
+//     },
+//     success: function (retorno_detalhes) {
+//       //debugger;
+
+//       //console.log(retorno_detalhes);
+
+//       valores_detalhes_reserva = retorno_detalhes;
+
+//       $.ajax({
+//         url: "../../API/DetalhesReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_detalhes_insumos_reserva: "buscar_detalhes_insumos_reserva",
+//         },
+//         success: function (retorno_detalhes_reserva) {
+//           //debugger;
+
+//           // Itens que estão só em valores_insumos_principal
+//           let valores_somente_detalhes_principal =
+//             valores_detalhes_reserva.filter(
+//               (principal) =>
+//                 !retorno_detalhes_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_detalhes_reserva ===
+//                     principal.codigo_detalhes
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_detalhes_reserva =
+//             retorno_detalhes_reserva.filter(
+//               (reserva) =>
+//                 !valores_detalhes_reserva.some(
+//                   (principal) =>
+//                     principal.codigo_detalhes ===
+//                     reserva.codigo_detalhes_reserva
+//                 )
+//             );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_detalhes_principal,
+//             ...valores_somente_detalhes_reserva,
+//           ];
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               url: "../../API/DetalhesReservaAPI.php",
+//               type: "post",
+//               dataType: "json",
+//               data: {
+//                 valor_registros_detalhes_insumos_reserva:
+//                   somente_valores_nao_repetidos,
+//                 processo_detalhes_insumos_reserva:
+//                   "inserir_detalhes_principal_insumos_reserva",
+//               },
+//               success: function (retorno_inserir_detalhes_reserva) {
+//                 //debugger;
+//                 //console.log(retorno_inserir_detalhes_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
+let valores_detalhes_reserva;
+
+async function trata_busca_cadastramento_tabela_detalhes_reserva() {
+  debugger;
+  try {
+    // 🔹 1️⃣ Buscar detalhes principais
+    const retorno_detalhes = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/DetalhesAPI.php",
         type: "get",
         dataType: "json",
         data: {
-          processo_unidade_medida_servicos_reserva:
-            "buscar_unidade_medida_servicos_reserva",
+          processo_detalhes:
+            "buscar_detalhes_insumos_cadastramento_detalhes_insumos_reserva",
         },
-        success: function (retorno_unidade_medida_servicos_reserva) {
-          //debugger;
-
-          let valores_somente_unidade_medida_servicos_principal =
-            valores_unidade_medida_servicos_reserva.filter(
-              (principal) =>
-                !retorno_unidade_medida_servicos_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_unidade_medida_servicos_reserva ===
-                    principal.codigo_unidade_medida_servicos
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_unidade_medida_servicos_reserva =
-            retorno_unidade_medida_servicos_reserva.filter(
-              (reserva) =>
-                !valores_unidade_medida_servicos_reserva.some(
-                  (principal) =>
-                    principal.codigo_unidade_medida_servicos ===
-                    reserva.codigo_unidade_medida_servicos_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_unidade_medida_servicos_principal,
-            ...valores_somente_unidade_medida_servicos_reserva,
-          ];
-
-          //console.log(somente_valores_nao_repetidos);
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/UnidadeMedidaServicosReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registros_unidade_medida_servicos_reserva:
-                  somente_valores_nao_repetidos,
-                processo_unidade_medida_servicos_reserva:
-                  "inserir_unidade_medida_servicos_reserva",
-              },
-              success: function (
-                retorno_inserir_unidade_medida_servicos_reserva
-              ) {
-                //debugger;
-                //console.log(retorno_inserir_unidade_medida_servicos_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject,
       });
-    },
-    error: function (xhr, status, error) { },
-  });
-}
+    });
 
-let valores_detalhes_reserva;
-function trata_busca_cadastramento_tabela_detalhes_reserva(e) {
-  // e.preventDefault();
+    valores_detalhes_reserva = retorno_detalhes;
 
-  //debugger;
+    if (!retorno_detalhes || retorno_detalhes.length === 0) {
+      return null;
+    }
 
-  $.ajax({
-    url: "../../API/DetalhesAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_detalhes:
-        "buscar_detalhes_insumos_cadastramento_detalhes_insumos_reserva",
-    },
-    success: function (retorno_detalhes) {
-      //debugger;
-
-      //console.log(retorno_detalhes);
-
-      valores_detalhes_reserva = retorno_detalhes;
-
+    // 🔹 2️⃣ Buscar detalhes já cadastrados na reserva
+    const retorno_detalhes_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/DetalhesReservaAPI.php",
         type: "get",
         dataType: "json",
         data: {
-          processo_detalhes_insumos_reserva: "buscar_detalhes_insumos_reserva",
+          processo_detalhes_insumos_reserva:
+            "buscar_detalhes_insumos_reserva",
         },
-        success: function (retorno_detalhes_reserva) {
-          //debugger;
-
-          // Itens que estão só em valores_insumos_principal
-          let valores_somente_detalhes_principal =
-            valores_detalhes_reserva.filter(
-              (principal) =>
-                !retorno_detalhes_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_detalhes_reserva ===
-                    principal.codigo_detalhes
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_detalhes_reserva =
-            retorno_detalhes_reserva.filter(
-              (reserva) =>
-                !valores_detalhes_reserva.some(
-                  (principal) =>
-                    principal.codigo_detalhes ===
-                    reserva.codigo_detalhes_reserva
-                )
-            );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_detalhes_principal,
-            ...valores_somente_detalhes_reserva,
-          ];
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              url: "../../API/DetalhesReservaAPI.php",
-              type: "post",
-              dataType: "json",
-              data: {
-                valor_registros_detalhes_insumos_reserva:
-                  somente_valores_nao_repetidos,
-                processo_detalhes_insumos_reserva:
-                  "inserir_detalhes_principal_insumos_reserva",
-              },
-              success: function (retorno_inserir_detalhes_reserva) {
-                //debugger;
-                //console.log(retorno_inserir_detalhes_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject,
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Comparação dos registros
+    let valores_somente_detalhes_principal =
+      valores_detalhes_reserva.filter(
+        (principal) =>
+          !retorno_detalhes_reserva.some(
+            (reserva) =>
+              reserva.codigo_detalhes_reserva ===
+              principal.codigo_detalhes
+          )
+      );
+
+    let valores_somente_detalhes_reserva =
+      retorno_detalhes_reserva.filter(
+        (reserva) =>
+          !valores_detalhes_reserva.some(
+            (principal) =>
+              principal.codigo_detalhes ===
+              reserva.codigo_detalhes_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_detalhes_principal,
+      ...valores_somente_detalhes_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir detalhes na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/DetalhesReservaAPI.php",
+        type: "post",
+        dataType: "json",
+        data: {
+          valor_registros_detalhes_insumos_reserva:
+            somente_valores_nao_repetidos,
+          processo_detalhes_insumos_reserva:
+            "inserir_detalhes_principal_insumos_reserva",
+        },
+        success: resolve,
+        error: reject,
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar detalhes de insumos da reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
 
+
+// let valores_servico_reserva;
+// function trata_busca_cadastramento_tabela_servico_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/ServicosAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_servicos: "buscar_servico_cadastramento_servico_reserva",
+//     },
+//     success: function (retorno_servico) {
+//       debugger;
+
+//       console.log(retorno_servico);
+
+//       valores_servico_reserva = retorno_servico;
+
+//       $.ajax({
+//         url: "../../API/ServicosReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_servico_reserva: "buscar_servico_reserva_verificacao_principais",
+//         },
+//         success: function (retorno_servico_reserva) {
+//           debugger;
+
+//           console.log(retorno_servico_reserva);
+
+//           //console.log(valores_servico_reserva);
+
+//           // Itens que estão só em valores_insumos_principal
+//           let valores_somente_servico_principal =
+//             valores_servico_reserva.filter(
+//               (principal) =>
+//                 !retorno_servico_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_servicos_reserva ===
+//                     principal.codigo_servicos
+//                 )
+//             );
+
+//           // Itens que estão só em retorno_insumos_reserva
+//           let valores_somente_servico_reserva = retorno_servico_reserva.filter(
+//             (reserva) =>
+//               !valores_servico_reserva.some(
+//                 (principal) =>
+//                   principal.codigo_servicos === reserva.codigo_servicos_reserva
+//               )
+//           );
+
+//           // Junta os não repetidos
+//           let somente_valores_nao_repetidos = [
+//             ...valores_somente_servico_principal,
+//             ...valores_somente_servico_reserva,
+//           ];
+
+//           if (somente_valores_nao_repetidos.length > 0) {
+//             $.ajax({
+//               // url: "../../API/ServicosReservaAPI.php",
+//               // type: "post",
+//               // dataType: "json",
+//               // data: {
+//               //   processo_servico_reserva: "inserir_servico_reserva",
+//               //   valor_registros_servico_reserva: somente_valores_nao_repetidos,
+//               // },
+//               url: "../../API/ServicosReservaAPI.php",
+//               contentType: "application/json",
+//               type: "post",
+//               data: JSON.stringify({
+//                 processo_servico_reserva: "inserir_servico_reserva",
+//                 valor_registros_servico_reserva: somente_valores_nao_repetidos
+//               }),
+//               success: function (retorno_inserir_servico_reserva) {
+//                 debugger;
+//                 console.log(retorno_inserir_servico_reserva);
+//               },
+//               error: function (xhr, status, error) { },
+//             });
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
 let valores_servico_reserva;
-function trata_busca_cadastramento_tabela_servico_reserva(e) {
-  e.preventDefault();
 
+async function trata_busca_cadastramento_tabela_servico_reserva() {
   debugger;
+  try {
+    // 🔹 1️⃣ Buscar serviços principais
+    const retorno_servico = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/ServicosAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_servicos:
+            "buscar_servico_cadastramento_servico_reserva",
+        },
+        success: resolve,
+        error: reject,
+      });
+    });
 
-  $.ajax({
-    url: "../../API/ServicosAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_servicos: "buscar_servico_cadastramento_servico_reserva",
-    },
-    success: function (retorno_servico) {
-      debugger;
+    valores_servico_reserva = retorno_servico;
 
-      console.log(retorno_servico);
+    if (!retorno_servico || retorno_servico.length === 0) {
+      return null;
+    }
 
-      valores_servico_reserva = retorno_servico;
-
+    // 🔹 2️⃣ Buscar serviços já cadastrados na reserva
+    const retorno_servico_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/ServicosReservaAPI.php",
         type: "get",
         dataType: "json",
         data: {
-          processo_servico_reserva: "buscar_servico_reserva_verificacao_principais",
+          processo_servico_reserva:
+            "buscar_servico_reserva_verificacao_principais",
         },
-        success: function (retorno_servico_reserva) {
-          debugger;
-
-          console.log(retorno_servico_reserva);
-
-          //console.log(valores_servico_reserva);
-
-          // Itens que estão só em valores_insumos_principal
-          let valores_somente_servico_principal =
-            valores_servico_reserva.filter(
-              (principal) =>
-                !retorno_servico_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_servicos_reserva ===
-                    principal.codigo_servicos
-                )
-            );
-
-          // Itens que estão só em retorno_insumos_reserva
-          let valores_somente_servico_reserva = retorno_servico_reserva.filter(
-            (reserva) =>
-              !valores_servico_reserva.some(
-                (principal) =>
-                  principal.codigo_servicos === reserva.codigo_servicos_reserva
-              )
-          );
-
-          // Junta os não repetidos
-          let somente_valores_nao_repetidos = [
-            ...valores_somente_servico_principal,
-            ...valores_somente_servico_reserva,
-          ];
-
-          if (somente_valores_nao_repetidos.length > 0) {
-            $.ajax({
-              // url: "../../API/ServicosReservaAPI.php",
-              // type: "post",
-              // dataType: "json",
-              // data: {
-              //   processo_servico_reserva: "inserir_servico_reserva",
-              //   valor_registros_servico_reserva: somente_valores_nao_repetidos,
-              // },
-              url: "../../API/ServicosReservaAPI.php",
-              contentType: "application/json",
-              type: "post",
-              data: JSON.stringify({
-                processo_servico_reserva: "inserir_servico_reserva",
-                valor_registros_servico_reserva: somente_valores_nao_repetidos
-              }),
-              success: function (retorno_inserir_servico_reserva) {
-                debugger;
-                console.log(retorno_inserir_servico_reserva);
-              },
-              error: function (xhr, status, error) { },
-            });
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject,
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Comparação dos registros
+    let valores_somente_servico_principal =
+      valores_servico_reserva.filter(
+        (principal) =>
+          !retorno_servico_reserva.some(
+            (reserva) =>
+              reserva.codigo_servicos_reserva ===
+              principal.codigo_servicos
+          )
+      );
+
+    let valores_somente_servico_reserva =
+      retorno_servico_reserva.filter(
+        (reserva) =>
+          !valores_servico_reserva.some(
+            (principal) =>
+              principal.codigo_servicos ===
+              reserva.codigo_servicos_reserva
+          )
+      );
+
+    let somente_valores_nao_repetidos = [
+      ...valores_somente_servico_principal,
+      ...valores_somente_servico_reserva,
+    ];
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 4️⃣ Inserir serviços na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/ServicosReservaAPI.php",
+        type: "post",
+        contentType: "application/json",
+        dataType: "json",
+        data: JSON.stringify({
+          processo_servico_reserva: "inserir_servico_reserva",
+          valor_registros_servico_reserva:
+            somente_valores_nao_repetidos,
+        }),
+        success: resolve,
+        error: reject,
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar cadastro de serviços da reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
+
 
 function verificarDescricaoExiste(arrayMaior, arrayMenor) {
   return arrayMenor.some((objMenor) =>
@@ -25877,27 +27406,165 @@ function verificarDescricaoExiste(arrayMaior, arrayMenor) {
   );
 }
 
+// let valores_composicao_reserva;
+// let verificando_itens_repetidos = false;
+// function trata_busca_cadastramento_tabela_composicao_reserva(e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   $.ajax({
+//     url: "../../API/ComposicaoAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       processo_composicao: "buscar_composicao_cadastramento_composicao_reserva",
+//     },
+//     success: function (retorno_composicao) {
+//       debugger;
+
+//       console.log(retorno_composicao);
+
+//       valores_composicao_reserva = retorno_composicao;
+
+//       $.ajax({
+//         url: "../../API/ComposicaoReservaAPI.php",
+//         type: "get",
+//         dataType: "json",
+//         data: {
+//           processo_composicao_reserva: "buscar_composicao_reserva",
+//         },
+//         success: function (retorno_composicao_reserva) {
+//           debugger;
+
+//           console.log(retorno_composicao_reserva);
+
+//           // // Itens que estão só em valores_insumos_principal
+//           // let valores_somente_composicao_principal = valores_composicao_reserva.filter(principal =>
+//           //   !retorno_composicao_reserva.some(reserva => reserva.codigo_composicao_reserva === principal.codigo_composicao)
+//           // );
+
+//           // // Itens que estão só em retorno_insumos_reserva
+//           // let valores_somente_composicao_reserva = retorno_composicao_reserva.filter(reserva =>
+//           //   !valores_composicao_reserva.some(principal => principal.codigo_composicao === reserva.codigo_composicao_reserva)
+//           // );
+
+//           // // Junta os não repetidos
+//           // let somente_valores_nao_repetidos = [...valores_somente_composicao_principal, ...valores_somente_composicao_reserva];
+
+//           // Identifica os códigos que estão na tabela principal, mas não na reserva
+//           let valores_somente_composicao_principal =
+//             valores_composicao_reserva.filter(
+//               (principal) =>
+//                 !retorno_composicao_reserva.some(
+//                   (reserva) =>
+//                     reserva.codigo_composicao_reserva ===
+//                     principal.codigo_composicao
+//                 )
+//             );
+
+//           // Verifica se **todos os registros da tabela principal já foram copiados para a reserva**
+//           let todos_dados_repopulados = valores_composicao_reserva.every(
+//             (principal) =>
+//               retorno_composicao_reserva.some(
+//                 (reserva) =>
+//                   reserva.codigo_composicao_reserva ===
+//                   principal.codigo_composicao
+//               )
+//           );
+
+//           // Se já foi repopulado, **não adiciona nada novo**
+//           let somente_valores_nao_repetidos = todos_dados_repopulados
+//             ? []
+//             : valores_somente_composicao_principal;
+
+//           console.log(somente_valores_nao_repetidos);
+
+//           // if(retorno_composicao_reserva.length > 0)
+//           // {
+//           //   verificando_itens_repetidos = verificarDescricaoExiste(retorno_composicao_reserva,somente_valores_nao_repetidos);
+//           //   console.log(verificando_itens_repetidos);
+//           // }
+
+//           if (
+//             valores_composicao_reserva.length ===
+//             retorno_composicao_reserva.length
+//           ) {
+//             console.log("registros ja repopulados");
+//           } else {
+//             if (somente_valores_nao_repetidos.length > 0) {
+//               // $.ajax({
+//               //   url: "../../API/ComposicaoReservaAPI.php",
+//               //   type: "post",
+//               //   dataType: "json",
+//               //   data: {
+//               //     valor_registros_composicao_reserva:
+//               //       somente_valores_nao_repetidos,
+//               //     processo_composicao_reserva: "inserir_composicao_reserva",
+//               //   },
+//               //   success: function (retorno_inserir_detalhes_reserva) {
+//               //     debugger;
+
+//               //     console.log(retorno_inserir_detalhes_reserva);
+//               //   },
+//               //   error: function (xhr, status, error) { },
+//               // });
+//               $.ajax({
+//                 url: "../../API/ComposicaoReservaAPI.php",
+//                 type: "POST",
+//                 dataType: "json",
+//                 contentType: "application/json",
+//                 data: JSON.stringify({
+//                   processo_composicao_reserva: "inserir_composicao_reserva",
+//                   valor_registros_composicao_reserva: somente_valores_nao_repetidos
+//                 }),
+//                 success: function (resposta) {
+//                   console.log(resposta);
+//                 },
+//                 error: function (xhr, status, error) {
+//                   console.log("Erro:", error);
+//                 }
+//               });
+
+//             }
+//           }
+//         },
+//         error: function (xhr, status, error) { },
+//       });
+//     },
+//     error: function (xhr, status, error) { },
+//   });
+// }
+
 let valores_composicao_reserva;
 let verificando_itens_repetidos = false;
-function trata_busca_cadastramento_tabela_composicao_reserva(e) {
-  e.preventDefault();
 
+async function trata_busca_cadastramento_tabela_composicao_reserva() {
   debugger;
+  try {
+    // 🔹 1️⃣ Buscar composição principal
+    const retorno_composicao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/ComposicaoAPI.php",
+        type: "get",
+        dataType: "json",
+        data: {
+          processo_composicao:
+            "buscar_composicao_cadastramento_composicao_reserva",
+        },
+        success: resolve,
+        error: reject,
+      });
+    });
 
-  $.ajax({
-    url: "../../API/ComposicaoAPI.php",
-    type: "get",
-    dataType: "json",
-    data: {
-      processo_composicao: "buscar_composicao_cadastramento_composicao_reserva",
-    },
-    success: function (retorno_composicao) {
-      debugger;
+    valores_composicao_reserva = retorno_composicao;
 
-      console.log(retorno_composicao);
+    if (!retorno_composicao || retorno_composicao.length === 0) {
+      return null;
+    }
 
-      valores_composicao_reserva = retorno_composicao;
-
+    // 🔹 2️⃣ Buscar composição já existente na reserva
+    const retorno_composicao_reserva = await new Promise((resolve, reject) => {
       $.ajax({
         url: "../../API/ComposicaoReservaAPI.php",
         type: "get",
@@ -25905,107 +27572,74 @@ function trata_busca_cadastramento_tabela_composicao_reserva(e) {
         data: {
           processo_composicao_reserva: "buscar_composicao_reserva",
         },
-        success: function (retorno_composicao_reserva) {
-          debugger;
-
-          console.log(retorno_composicao_reserva);
-
-          // // Itens que estão só em valores_insumos_principal
-          // let valores_somente_composicao_principal = valores_composicao_reserva.filter(principal =>
-          //   !retorno_composicao_reserva.some(reserva => reserva.codigo_composicao_reserva === principal.codigo_composicao)
-          // );
-
-          // // Itens que estão só em retorno_insumos_reserva
-          // let valores_somente_composicao_reserva = retorno_composicao_reserva.filter(reserva =>
-          //   !valores_composicao_reserva.some(principal => principal.codigo_composicao === reserva.codigo_composicao_reserva)
-          // );
-
-          // // Junta os não repetidos
-          // let somente_valores_nao_repetidos = [...valores_somente_composicao_principal, ...valores_somente_composicao_reserva];
-
-          // Identifica os códigos que estão na tabela principal, mas não na reserva
-          let valores_somente_composicao_principal =
-            valores_composicao_reserva.filter(
-              (principal) =>
-                !retorno_composicao_reserva.some(
-                  (reserva) =>
-                    reserva.codigo_composicao_reserva ===
-                    principal.codigo_composicao
-                )
-            );
-
-          // Verifica se **todos os registros da tabela principal já foram copiados para a reserva**
-          let todos_dados_repopulados = valores_composicao_reserva.every(
-            (principal) =>
-              retorno_composicao_reserva.some(
-                (reserva) =>
-                  reserva.codigo_composicao_reserva ===
-                  principal.codigo_composicao
-              )
-          );
-
-          // Se já foi repopulado, **não adiciona nada novo**
-          let somente_valores_nao_repetidos = todos_dados_repopulados
-            ? []
-            : valores_somente_composicao_principal;
-
-          console.log(somente_valores_nao_repetidos);
-
-          // if(retorno_composicao_reserva.length > 0)
-          // {
-          //   verificando_itens_repetidos = verificarDescricaoExiste(retorno_composicao_reserva,somente_valores_nao_repetidos);
-          //   console.log(verificando_itens_repetidos);
-          // }
-
-          if (
-            valores_composicao_reserva.length ===
-            retorno_composicao_reserva.length
-          ) {
-            console.log("registros ja repopulados");
-          } else {
-            if (somente_valores_nao_repetidos.length > 0) {
-              // $.ajax({
-              //   url: "../../API/ComposicaoReservaAPI.php",
-              //   type: "post",
-              //   dataType: "json",
-              //   data: {
-              //     valor_registros_composicao_reserva:
-              //       somente_valores_nao_repetidos,
-              //     processo_composicao_reserva: "inserir_composicao_reserva",
-              //   },
-              //   success: function (retorno_inserir_detalhes_reserva) {
-              //     debugger;
-
-              //     console.log(retorno_inserir_detalhes_reserva);
-              //   },
-              //   error: function (xhr, status, error) { },
-              // });
-              $.ajax({
-                url: "../../API/ComposicaoReservaAPI.php",
-                type: "POST",
-                dataType: "json",
-                contentType: "application/json",
-                data: JSON.stringify({
-                  processo_composicao_reserva: "inserir_composicao_reserva",
-                  valor_registros_composicao_reserva: somente_valores_nao_repetidos
-                }),
-                success: function (resposta) {
-                  console.log(resposta);
-                },
-                error: function (xhr, status, error) {
-                  console.log("Erro:", error);
-                }
-              });
-
-            }
-          }
-        },
-        error: function (xhr, status, error) { },
+        success: resolve,
+        error: reject,
       });
-    },
-    error: function (xhr, status, error) { },
-  });
+    });
+
+    // 🔹 3️⃣ Composições que NÃO estão na reserva
+    let valores_somente_composicao_principal =
+      valores_composicao_reserva.filter(
+        (principal) =>
+          !retorno_composicao_reserva.some(
+            (reserva) =>
+              reserva.codigo_composicao_reserva ===
+              principal.codigo_composicao
+          )
+      );
+
+    // 🔹 4️⃣ Verifica se tudo já foi repopulado
+    let todos_dados_repopulados =
+      valores_composicao_reserva.every(
+        (principal) =>
+          retorno_composicao_reserva.some(
+            (reserva) =>
+              reserva.codigo_composicao_reserva ===
+              principal.codigo_composicao
+          )
+      );
+
+    let somente_valores_nao_repetidos = todos_dados_repopulados
+      ? []
+      : valores_somente_composicao_principal;
+
+    if (todos_dados_repopulados) {
+      console.log("registros ja repopulados");
+      return null;
+    }
+
+    if (somente_valores_nao_repetidos.length === 0) {
+      return null;
+    }
+
+    // 🔹 5️⃣ Inserir novas composições na reserva
+    const retorno_insercao = await new Promise((resolve, reject) => {
+      $.ajax({
+        url: "../../API/ComposicaoReservaAPI.php",
+        type: "POST",
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({
+          processo_composicao_reserva: "inserir_composicao_reserva",
+          valor_registros_composicao_reserva:
+            somente_valores_nao_repetidos,
+        }),
+        success: resolve,
+        error: reject,
+      });
+    });
+
+    return retorno_insercao;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao tratar cadastro de composição da reserva:",
+      erro
+    );
+    throw erro;
+  }
 }
+
 
 let registros = []; // Array para armazenar os registros e seus estados
 let primeiraSelecao = null; // Para armazenar o índice da primeira seleção
