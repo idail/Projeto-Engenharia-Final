@@ -179,7 +179,7 @@ class InsumosReserva
                 $instrucao_cadastra_insumo_reserva = "insert into insumos_reserva(codigo_tabela_insumo_reserva,nome_tabela_insumo_reserva,
                 descricao_insumo_reserva,sinonimo_insumo_reserva,grupo_insumo_reserva,tipo_insumo_reserva,preco_insumo_reserva,tipo_do_insumo_reserva,sigla_unidade_medida_insumo_reserva,descricao_unidade_medida_insumo_reserva,codigo_insumo_reserva_formulario)
                 values(:recebe_codigo_tabela_insumo_reserva,:recebe_nome_tabela_insumo_reserva,:recebe_descricao_insumo_reserva,:recebe_recebe_sinonimo_insumo_reserva,:recebe_grupo_insumo_reserva,
-                :recebe_tipo_insumo_reserva,:recebe_preco_insumo_reserva,recebe_tipo_do_insumo_reserva,:recebe_sigla_unidade_medida_insumo_reserva,:recebe_descricao_unidade_medida_insumo_reserva,:recebe_codigo_insumo_reserva_formulario)";
+                :recebe_tipo_insumo_reserva,:recebe_preco_insumo_reserva,:recebe_tipo_do_insumo_reserva,:recebe_sigla_unidade_medida_insumo_reserva,:recebe_descricao_unidade_medida_insumo_reserva,:recebe_codigo_insumo_reserva_formulario)";
                 $comando_cadastro_insumo_reserva = Conexao::Obtem()->prepare($instrucao_cadastra_insumo_reserva);
                 $comando_cadastro_insumo_reserva->bindValue(":recebe_codigo_tabela_insumo_reserva", $insumo['codigo_tabela_insumos']);
                 $comando_cadastro_insumo_reserva->bindValue(":recebe_nome_tabela_insumo_reserva", $insumo["nome_tabela_insumos"]);

@@ -24430,7 +24430,7 @@ function separacao_gravacao_orcamentos_reserva(e) {
         processo_orcamento: "inserir_orcamento",
         valor_nome_unidade_construtiva_orcamento: recebe_nome_unidade_construtiva_orcamento,
       },
-      success: function (retorno_orcamento) {
+      success: async function (retorno_orcamento) {
         debugger;
 
         if (retorno_orcamento != "") {
@@ -24453,39 +24453,38 @@ function separacao_gravacao_orcamentos_reserva(e) {
 
           $("#total-orcado-planilha-orcamento-atual-obra").val(formatarTotais(recebe_total_orcado_unidade_construtiva_atualizado));
 
-          trata_busca_cadastramento_obra_reserva(
-            e,
-            recebe_codigo_obra_controla_registro_reserva
-          );
+          // trata_busca_cadastramento_obra_reserva(
+          //   e,
+          //   recebe_codigo_obra_controla_registro_reserva
+          // );
 
-          trata_busca_cadastramento_unidade_construtiva_reserva(
-            e,
+          await trata_busca_cadastramento_unidade_construtiva_reserva(
             recebe_codigo_unidade_construtiva_controla_registro_reserva
           );
 
-          trata_busca_cadastramento_insumo_reserva(e);
+          await trata_busca_cadastramento_insumo_reserva();
 
-          trata_busca_cadastramento_tabela_reserva(e);
+          // trata_busca_cadastramento_tabela_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e);
+          // trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e);
+          // trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e);
+          // trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva(e);
 
-          trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
-            e
-          );
+          // trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva(
+          //   e
+          // );
 
-          trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e);
+          // trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva(e);
 
-          trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e);
+          // trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e);
 
-          trata_busca_cadastramento_tabela_detalhes_reserva(e);
+          // trata_busca_cadastramento_tabela_detalhes_reserva(e);
 
-          trata_busca_cadastramento_tabela_servico_reserva(e);
+          // trata_busca_cadastramento_tabela_servico_reserva(e);
 
-          trata_busca_cadastramento_tabela_composicao_reserva(e);
+          // trata_busca_cadastramento_tabela_composicao_reserva(e);
 
           busca_orcamentos();
 
@@ -25126,7 +25125,7 @@ async function trata_busca_cadastramento_orcamentos_reserva(recebe_codigo_obra, 
 function trata_busca_cadastramento_obra_reserva(e, recebe_codigo_obra_reserva) {
   // e.preventDefault();
 
-  //debugger;
+  debugger;
 
   $.ajax({
     url: "../../API/ObraAPI.php",
