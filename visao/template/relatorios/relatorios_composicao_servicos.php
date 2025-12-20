@@ -49,7 +49,7 @@
                             </div>
                         </div>
 
-                        <h6 class="card-subtitle">Serviço</h6>
+                        <!-- <h6 class="card-subtitle">Serviço</h6>
                         <div class="row">
                             <div class="col-md-2 col-6 col-sm-6">
                                 <div class="form-group">
@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                         <!-- <div class="row">
                             <div class="col-md-3 col-6 col-sm-6">
