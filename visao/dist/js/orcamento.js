@@ -22044,9 +22044,26 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             const referenciaAnterior = retorno_referencia_orcamento?.referencia;
 
             // Etapa recebida (ex: "01.003")
-            let etapaRecebida =
-              recebe_referencia_nivel_etapa_orcamento_reserva ||
-              recebe_etapa_servico_orcamento;
+            // let etapaRecebida =
+            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
+            //   recebe_etapa_servico_orcamento;
+
+            let etapaRecebida = null;
+
+            // 1️⃣ prioridade: referência direta (string)
+            if (typeof recebe_referencia_nivel_etapa_orcamento_reserva === 'string') {
+              etapaRecebida = recebe_referencia_nivel_etapa_orcamento_reserva;
+
+              // 2️⃣ fallback: array de etapas
+            } else if (
+              Array.isArray(recebe_etapa_servico_orcamento) &&
+              recebe_etapa_servico_orcamento.length > 0 &&
+              typeof recebe_etapa_servico_orcamento[0].referencia === 'string'
+            ) {
+              // pega a primeira (ou a correta, se houver critério)
+              etapaRecebida = recebe_etapa_servico_orcamento[0].referencia;
+            }
+
 
             // Subetapa existente (pode ser de outra etapa!)
             let subetapaExistente =
@@ -24555,48 +24572,113 @@ async function separacao_gravacao_orcamentos_principal(e) {
 
           trata_busca_cadastramento_tabela_composicao_reserva(e);
 
+
           $.ajax({
             url: "../../API/ControleRegistroReservaAPI.php",
-            type: "post",
+            type: "get",
             dataType: "json",
             data: {
-              //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
-              valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
-              valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-              valor_gravacao_registros_reserva:
-                recebe_gravar_registros_tabelas_reserva,
+              processo_controle_registro_reserva: "controle_registro_reserva",
+              valor_codigo_obra_orcamento_registro_reserva:
+                recebe_codigo_obra_orcamento_geral,
               valor_codigo_unidade_construtiva_registro_reserva:
-                recebe_codigo_unidade_construtiva_controla_registro_reserva,
-              processo_controle_registro_reserva:
-                "inserir_controle_registro_reserva",
-              valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+                recebe_codigo_unidade_construtiva_geral_parametro,
+              valor_nome_unidade_construtiva_registro_reserva: recebe_nome_unidade_construtiva_geral,
             },
-            success: function (retorno_controla_registro_reserva) {
+            success: function (retorno_registro_reserva) {
               debugger;
+              console.log(retorno_registro_reserva);
 
-              if (retorno_controla_registro_reserva != "") {
-                busca_orcamentos();
+              let recebe_registro_reserva;
 
-                $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
-
-                const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
-
-                mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
-
-                // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
-                //   "Serviço gravado com sucesso"
-                // );
-                // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
-                // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+              if (retorno_registro_reserva.controle_registro_reserva === 1) {
+                recebe_controle_registro_reserva_geral = true;
               }
+              else {
+                recebe_controle_registro_reserva_geral = false;
+                // $.ajax({
+                //   url: "../../API/ControleRegistroReservaAPI.php",
+                //   type: "post",
+                //   dataType: "json",
+                //   data: {
+                //     //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
+                //     valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento,
+                //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                //     valor_gravacao_registros_reserva:
+                //       recebe_gravar_registros_tabelas_reserva,
+                //     valor_codigo_unidade_construtiva_registro_reserva:
+                //       recebe_codigo_unidade_construtiva_controla_registro_reserva,
+                //     processo_controle_registro_reserva:
+                //       "inserir_controle_registro_reserva",
+                //     valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+                //   },
+                //   success: function (retorno_controla_registro_reserva) {
+                //     debugger;
+
+                //     if (retorno_controla_registro_reserva != "") {
+                //       busca_orcamentos();
+
+                //       $("#corpo-mensagem-orcamento-cadastrado").html("Serviço gravada com sucesso");
+
+                //       const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
+
+                //       mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                //       mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+
+                //       // $("#corpo-mensagem-servico-orcamento-cadastrado").html(
+                //       //   "Serviço gravado com sucesso"
+                //       // );
+                //       // $("#exibi-mensagem-servico-orcamento-cadastrado").show();
+                //       // $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+                //     }
+                //   },
+                //   error: function (xhr, status, error) {
+                //     $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+                //       "Falha ao gravar serviço:" + error
+                //     );
+                //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
+                //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
+                //   },
+                // });
+                let recebe_controle_registro_reserva_atualiza_orcamento = true;
+                $.ajax({
+                  url: "../../API/ControleRegistroReservaAPI.php",
+                  type: "post",
+                  dataType: "json",
+                  data: {
+                    processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
+                    valor_gravacao_registros_reserva: recebe_controle_registro_reserva_atualiza_orcamento,
+                    valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
+                    valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
+                  },
+                  success: function (retorno_registro_reserva) {
+                    debugger;
+
+                    console.log(retorno_registro_reserva);
+
+                    if (retorno_registro_reserva) {
+                      $("#mensagem-orcamento-atualizado").html("Orçamento atualizado com sucesso");
+
+                      const mensagem = $("#exibi-mensagem-orcamento-atualizado");
+
+                      mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                      mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                    }
+                  },
+                  error: function (xhr, status, error) {
+                    $("#mensagem-erro-orcamento-atualizado").html("Orçamento não foi atualizado com sucesso");
+
+                    const mensagem = $("#exibi-mensagem-erro-orcamento-atualizado");
+
+                    mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
+                    mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
+                  },
+                });
+              }
+
             },
             error: function (xhr, status, error) {
-              $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
-                "Falha ao gravar serviço:" + error
-              );
-              $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
-              $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
+
             },
           });
         } else {
