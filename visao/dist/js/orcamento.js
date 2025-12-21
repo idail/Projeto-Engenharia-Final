@@ -24478,11 +24478,11 @@ function separacao_gravacao_orcamentos_reserva(e) {
 
           await trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva();
 
-          // trata_busca_cadastramento_tabela_detalhes_reserva(e);
+          await trata_busca_cadastramento_tabela_detalhes_reserva();
 
-          // trata_busca_cadastramento_tabela_servico_reserva(e);
+          await trata_busca_cadastramento_tabela_servico_reserva();
 
-          // trata_busca_cadastramento_tabela_composicao_reserva(e);
+          await trata_busca_cadastramento_tabela_composicao_reserva();
 
           busca_orcamentos();
 
@@ -27463,31 +27463,79 @@ async function trata_busca_cadastramento_tabela_detalhes_reserva() {
       });
     });
 
+    function normalizaTexto(valor) {
+      return (valor ?? "")
+        .toString()
+        .trim()
+        .toLowerCase();
+    }
+
+
     // 🔹 3️⃣ Comparação dos registros
+    // let valores_somente_detalhes_principal =
+    //   valores_detalhes_reserva.filter(
+    //     (principal) =>
+    //       !retorno_detalhes_reserva.some(
+    //         (reserva) =>
+    //           reserva.codigo_detalhes_reserva ===
+    //           principal.codigo_detalhes
+    //       )
+    //   );
+
+    // let valores_somente_detalhes_reserva =
+    //   retorno_detalhes_reserva.filter(
+    //     (reserva) =>
+    //       !valores_detalhes_reserva.some(
+    //         (principal) =>
+    //           principal.codigo_detalhes ===
+    //           reserva.codigo_detalhes_reserva
+    //       )
+    //   );
+
+    // let somente_valores_nao_repetidos = [
+    //   ...valores_somente_detalhes_principal,
+    //   ...valores_somente_detalhes_reserva,
+    // ];
+
+    // 🔹 3️⃣ Comparação dos registros por descrição + memorial
+
     let valores_somente_detalhes_principal =
-      valores_detalhes_reserva.filter(
-        (principal) =>
-          !retorno_detalhes_reserva.some(
-            (reserva) =>
-              reserva.codigo_detalhes_reserva ===
-              principal.codigo_detalhes
-          )
-      );
+      valores_detalhes_reserva.filter((principal) => {
+        const descPrincipal = normalizaTexto(principal.descricao_detalhe);
+        const memPrincipal = normalizaTexto(principal.memorial_descritivo);
+
+        return !retorno_detalhes_reserva.some((reserva) => {
+          const descReserva = normalizaTexto(reserva.descricao_detalhe_reserva);
+          const memReserva = normalizaTexto(reserva.memorial_descritivo_reserva);
+
+          return (
+            descPrincipal === descReserva &&
+            memPrincipal === memReserva
+          );
+        });
+      });
 
     let valores_somente_detalhes_reserva =
-      retorno_detalhes_reserva.filter(
-        (reserva) =>
-          !valores_detalhes_reserva.some(
-            (principal) =>
-              principal.codigo_detalhes ===
-              reserva.codigo_detalhes_reserva
-          )
-      );
+      retorno_detalhes_reserva.filter((reserva) => {
+        const descReserva = normalizaTexto(reserva.descricao_detalhe_reserva);
+        const memReserva = normalizaTexto(reserva.memorial_descritivo_reserva);
+
+        return !valores_detalhes_reserva.some((principal) => {
+          const descPrincipal = normalizaTexto(principal.descricao_detalhe);
+          const memPrincipal = normalizaTexto(principal.memorial_descritivo);
+
+          return (
+            descPrincipal === descReserva &&
+            memPrincipal === memReserva
+          );
+        });
+      });
 
     let somente_valores_nao_repetidos = [
       ...valores_somente_detalhes_principal,
       ...valores_somente_detalhes_reserva,
     ];
+
 
     if (somente_valores_nao_repetidos.length === 0) {
       return null;
@@ -27654,31 +27702,68 @@ async function trata_busca_cadastramento_tabela_servico_reserva() {
       });
     });
 
+    function normalizaTexto(valor) {
+      return (valor ?? "")
+        .toString()
+        .trim()
+        .toLowerCase();
+    }
+
+
     // 🔹 3️⃣ Comparação dos registros
+    // let valores_somente_servico_principal =
+    //   valores_servico_reserva.filter(
+    //     (principal) =>
+    //       !retorno_servico_reserva.some(
+    //         (reserva) =>
+    //           reserva.codigo_servicos_reserva ===
+    //           principal.codigo_servicos
+    //       )
+    //   );
+
+    // let valores_somente_servico_reserva =
+    //   retorno_servico_reserva.filter(
+    //     (reserva) =>
+    //       !valores_servico_reserva.some(
+    //         (principal) =>
+    //           principal.codigo_servicos ===
+    //           reserva.codigo_servicos_reserva
+    //       )
+    //   );
+
+    // let somente_valores_nao_repetidos = [
+    //   ...valores_somente_servico_principal,
+    //   ...valores_somente_servico_reserva,
+    // ];
+
+    // 🔹 3️⃣ Comparação dos registros por descrição do serviço
+
+    // 🔹 3️⃣ Comparação dos registros pelo vínculo da tabela de serviços
+
     let valores_somente_servico_principal =
-      valores_servico_reserva.filter(
-        (principal) =>
-          !retorno_servico_reserva.some(
-            (reserva) =>
-              reserva.codigo_servicos_reserva ===
-              principal.codigo_servicos
-          )
+      valores_servico_reserva.filter((principal) =>
+        !retorno_servico_reserva.some(
+          (reserva) =>
+            Number(reserva.codigo_tabela_servicos_reserva) ===
+            Number(principal.codigo_tabela_servicos)
+        )
       );
 
     let valores_somente_servico_reserva =
-      retorno_servico_reserva.filter(
-        (reserva) =>
-          !valores_servico_reserva.some(
-            (principal) =>
-              principal.codigo_servicos ===
-              reserva.codigo_servicos_reserva
-          )
+      retorno_servico_reserva.filter((reserva) =>
+        !valores_servico_reserva.some(
+          (principal) =>
+            Number(principal.codigo_tabela_servicos) ===
+            Number(reserva.codigo_tabela_servicos_reserva)
+        )
       );
 
     let somente_valores_nao_repetidos = [
       ...valores_somente_servico_principal,
       ...valores_somente_servico_reserva,
     ];
+
+
 
     if (somente_valores_nao_repetidos.length === 0) {
       return null;
