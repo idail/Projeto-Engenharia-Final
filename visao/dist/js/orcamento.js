@@ -18814,22 +18814,98 @@ $(document).on(
   }
 );
 
+// $(document).on("click", "#busca-insumo-composicao-orcamento-rapido", function (e) {
+//   e.preventDefault();
+
+//   debugger;
+
+//   // url: "../../API/InsumosAPI.php",
+//   //   type: "get",
+//   //   dataType: "json",
+//   //   data: {
+//   //     valor_filtro_insumo_composicao_orcamento:
+//   //       "todos_insumo_composicao_orcamento",
+//   //     valor_busca_filtro_insumo_composicao_orcamento:
+//   //       "todos_insumo_composicao_orcamento",
+//   //     processo_insumos: "buscar_insumo_orcamento_composicao",
+//   //   },
+
+//   $.ajax({
+//     url: "../../API/InsumosReservaAPI.php",
+//     type: "get",
+//     dataType: "json",
+//     data: {
+//       valor_filtro_insumo_composicao_orcamento:
+//         "todos_insumo_composicao_orcamento",
+//       valor_busca_filtro_insumo_composicao_orcamento:
+//         "todos_insumo_composicao_orcamento",
+//       // processo_insumos_reserva: "buscar_insumo_orcamento_composicao_reserva",
+//       processo_insumos_reserva:"buscar_insumo_composicao_reserva",
+//     },
+//     success: function (retorno_insumos) {
+//       debugger;
+
+//       console.log(retorno_insumos);
+
+//       if (retorno_insumos.length > 0) {
+//         $("#exibi-insumo-composicao-orcamentos").html("");
+
+//         let recebe_tabela_composicao_orcamentos = document.querySelector(
+//           "#exibi-insumo-composicao-orcamentos"
+//         );
+
+//         let recebe_array_insumos = retorno_insumos[0];
+
+//         for (let indice = 0; indice < recebe_array_insumos.length; indice++) {
+//           recebe_tabela_composicao_orcamentos +=
+//             "<tr>" +
+//             "<td><input type='checkbox' name='valor_insumo_composicao_orcamento' id='valor-insumo-composicao-orcamento' value='" +
+//             recebe_array_insumos[indice].codigo_insumo_reserva_formulario +
+//             "-" +
+//             recebe_array_insumos[indice].descricao_insumo_reserva +
+//             "-" +
+//             recebe_array_insumos[indice].sigla_unidade_medida_insumo_reserva +
+//             "-" +
+//             recebe_array_insumos[indice].descricao_unidade_medida_reserva +
+//             "-" +
+//             recebe_array_insumos[indice].preco_insumo_reserva +
+//             "'></td>" +
+//             "<td>" +
+//             recebe_array_insumos[indice].codigo_insumo_reserva_formulario +
+//             "</td>" +
+//             "<td>" +
+//             recebe_array_insumos[indice].descricao_insumo_reserva +
+//             "</td>" +
+//             "<td>" +
+//             recebe_array_insumos[indice].sigla_unidade_medida_insumo_reserva +
+//             "</td>" +
+//             "</tr>";
+//         }
+//         $("#exibi-insumo-composicao-orcamentos").append(
+//           recebe_tabela_composicao_orcamentos
+//         );
+//       } else {
+//         $("#exibi-insumo-composicao-orcamentos").html("");
+//         $("#exibi-insumo-composicao-orcamentos").append(
+//           "Nenhum registro localizado"
+//         );
+//       }
+
+//       $("#modal-busca-insumo-composicao-orcamento-rapido").modal("show");
+//     },
+//     error: function (xhr, status, error) {
+//       $("#corpo-mensagem-falha-ao-buscar-insumo-composicao-orcamento").html(
+//         "Falha ao buscar insumos:" + error
+//       );
+//       $("#mensagem-falha-ao-buscar-insumo-composicao-orcamento").show();
+//       $("#mensagem-falha-ao-buscar-insumo-composicao-orcamento").fadeOut(4000);
+//     },
+//   });
+// });
+
 $(document).on("click", "#busca-insumo-composicao-orcamento-rapido", function (e) {
   e.preventDefault();
-
   debugger;
-
-  // url: "../../API/InsumosAPI.php",
-  //   type: "get",
-  //   dataType: "json",
-  //   data: {
-  //     valor_filtro_insumo_composicao_orcamento:
-  //       "todos_insumo_composicao_orcamento",
-  //     valor_busca_filtro_insumo_composicao_orcamento:
-  //       "todos_insumo_composicao_orcamento",
-  //     processo_insumos: "buscar_insumo_orcamento_composicao",
-  //   },
-
   $.ajax({
     url: "../../API/InsumosReservaAPI.php",
     type: "get",
@@ -18839,68 +18915,59 @@ $(document).on("click", "#busca-insumo-composicao-orcamento-rapido", function (e
         "todos_insumo_composicao_orcamento",
       valor_busca_filtro_insumo_composicao_orcamento:
         "todos_insumo_composicao_orcamento",
-      processo_insumos_reserva: "buscar_insumo_orcamento_composicao_reserva",
+      processo_insumos_reserva:"buscar_insumo_composicao_reserva",
     },
-    success: function (retorno_insumos) {
+
+    success: function (lista) {
       debugger;
 
-      console.log(retorno_insumos);
+      // 🔥 SEM REGISTROS
+      if (!lista || lista.length === 0) {
+        $("#exibi-insumo-composicao-orcamentos").html(`
+          <tr>
+            <td colspan="4">Nenhum registro localizado</td>
+          </tr>
+        `);
 
-      if (retorno_insumos.length > 0) {
-        $("#exibi-insumo-composicao-orcamentos").html("");
-
-        let recebe_tabela_composicao_orcamentos = document.querySelector(
-          "#exibi-insumo-composicao-orcamentos"
-        );
-
-        let recebe_array_insumos = retorno_insumos[0];
-
-        for (let indice = 0; indice < recebe_array_insumos.length; indice++) {
-          recebe_tabela_composicao_orcamentos +=
-            "<tr>" +
-            "<td><input type='checkbox' name='valor_insumo_composicao_orcamento' id='valor-insumo-composicao-orcamento' value='" +
-            recebe_array_insumos[indice].codigo_insumo_reserva_formulario +
-            "-" +
-            recebe_array_insumos[indice].descricao_insumo_reserva +
-            "-" +
-            recebe_array_insumos[indice].sigla_unidade_medida_insumo_reserva +
-            "-" +
-            recebe_array_insumos[indice].descricao_unidade_medida_reserva +
-            "-" +
-            recebe_array_insumos[indice].preco_insumo_reserva +
-            "'></td>" +
-            "<td>" +
-            recebe_array_insumos[indice].codigo_insumo_reserva_formulario +
-            "</td>" +
-            "<td>" +
-            recebe_array_insumos[indice].descricao_insumo_reserva +
-            "</td>" +
-            "<td>" +
-            recebe_array_insumos[indice].sigla_unidade_medida_insumo_reserva +
-            "</td>" +
-            "</tr>";
-        }
-        $("#exibi-insumo-composicao-orcamentos").append(
-          recebe_tabela_composicao_orcamentos
-        );
-      } else {
-        $("#exibi-insumo-composicao-orcamentos").html("");
-        $("#exibi-insumo-composicao-orcamentos").append(
-          "Nenhum registro localizado"
-        );
+        $("#modal-busca-insumo-composicao-orcamento-rapido").modal("show");
+        return;
       }
+
+      // 🔥 MONTAGEM RÁPIDA DO HTML
+      let html = "";
+
+      for (let item of lista) {
+        html += `
+          <tr>
+            <td>
+              <input type="checkbox"
+                     name="valor_insumo_composicao_orcamento"
+                     value="${item.codigo_insumo_reserva_formulario}-${item.descricao_insumo_reserva}-${item.sigla_unidade_medida_insumo_reserva}-${item.descricao_unidade_medida_reserva}-${item.preco_insumo_reserva}">
+            </td>
+            <td>${item.codigo_insumo_reserva_formulario}</td>
+            <td>${item.descricao_insumo_reserva}</td>
+            <td>${item.sigla_unidade_medida_insumo_reserva}</td>
+          </tr>
+        `;
+      }
+
+      // 🔥 1 ÚNICA INSERÇÃO NO DOM
+      $("#exibi-insumo-composicao-orcamentos").html(html);
 
       $("#modal-busca-insumo-composicao-orcamento-rapido").modal("show");
     },
+
     error: function (xhr, status, error) {
-      $("#corpo-mensagem-falha-ao-buscar-insumo-composicao-orcamento").html(
-        "Falha ao buscar insumos:" + error
-      );
-      $("#mensagem-falha-ao-buscar-insumo-composicao-orcamento").show();
-      $("#mensagem-falha-ao-buscar-insumo-composicao-orcamento").fadeOut(4000);
+      $("#corpo-mensagem-falha-ao-buscar-insumo-composicao-orcamento")
+        .html("Falha ao buscar insumos: " + error);
+
+      $("#mensagem-falha-ao-buscar-insumo-composicao-orcamento")
+        .show()
+        .fadeOut(4000);
     },
   });
 });
+
 
 let recebe_valor_pesquisa_filtro_insumo_composicao_orcamento;
 let recebe_filtro_pesquisa_insumo_composicao_orcamento;
@@ -20603,7 +20670,7 @@ $(document).on("click", "#gravar-composicoes-insumo-orcamento", function (e) {
     url: "../../API/ComposicaoReservaAPI.php",
     type: "post",
     dataType: "json",
-    data: {
+    data:JSON.stringify({
       valor_descricao_composicao_insumo:
         recebe_nome_insumo_cadastro_composicao_no_orcamento,
       valor_sigla_unidade_medida_composicao_insumo:
@@ -20619,7 +20686,7 @@ $(document).on("click", "#gravar-composicoes-insumo-orcamento", function (e) {
       valor_codigo_servico_registrado:
         recebe_codigo_servico_insumo_cadastro_composicao_no_orcamento,
       processo_composicao_reserva: "inserir_composicao_insumo_orcamento_reserva",
-    },
+    }),
     success: function (retorno_insumo) {
       debugger;
 

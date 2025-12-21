@@ -117,6 +117,24 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
         ,"","",$recebe_codigo_auxiliar_servico_composicao_orcamento,$recebe_codigo_servico_composicao_orcamento);
 
         echo json_encode($resultado_cadastro_composicao_orcamento_servico);
+    }else if($processo_composicao_reserva === "inserir_composicao_insumo_orcamento_reserva")
+    {
+        $recebe_descricao_composicao_insumo = $dados["valor_descricao_composicao_insumo"];
+        $recebe_sigla_unidade_medida_composicao_insumo = $dados["valor_sigla_unidade_medida_composicao_insumo"];
+        $recebe_quantidade_composicao_insumo = $dados["valor_quantidade_composicao_insumo"];
+        $recebe_preco_unitario_composicao_insumo = $dados["valor_preco_unitario_composicao_insumo"];
+        $recebe_total_composicao_insumo = $dados["valor_total_composicao_insumo"];
+        $recebe_data_composicao_insumo = $dados["valor_data_composicao_insumo"];
+
+        $recebe_codigo_composicao_insumo = $dados["valor_codigo_ic"];
+
+        $recebe_codigo_servico_composicao_insumo = $dados["valor_codigo_servico_registrado"];
+
+        $resultadoCadastrarComposicaoInsumoReserva = $composicao_reserva_controladora->cadastrarComposicaoVindaOrcamentoReserva($recebe_descricao_composicao_insumo,
+        $recebe_sigla_unidade_medida_composicao_insumo,$recebe_quantidade_composicao_insumo,$recebe_preco_unitario_composicao_insumo,
+        $recebe_total_composicao_insumo,$recebe_data_composicao_insumo,$recebe_codigo_composicao_insumo,"",$recebe_codigo_servico_composicao_insumo);
+
+        echo json_encode($resultadoCadastrarComposicaoInsumoReserva);
     }
 
     // $processo_composicao_reserva = $_POST["processo_composicao_reserva"];
