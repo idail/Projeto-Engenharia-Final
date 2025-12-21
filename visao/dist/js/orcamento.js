@@ -24476,7 +24476,7 @@ function separacao_gravacao_orcamentos_reserva(e) {
 
           await trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva();
 
-          // trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(e);
+          await trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva();
 
           // trata_busca_cadastramento_tabela_detalhes_reserva(e);
 
@@ -27262,31 +27262,47 @@ async function trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva(
       }
     );
 
+    const normalizaTexto = (texto) =>
+      texto?.toString().trim().toLowerCase() || "";
+
+
     // 🔹 3️⃣ Comparação dos registros
+    // let valores_somente_unidade_medida_servicos_principal =
+    //   valores_unidade_medida_servicos_reserva.filter(
+    //     (principal) =>
+    //       !retorno_unidade_medida_servicos_reserva.some(
+    //         (reserva) =>
+    //           reserva.codigo_unidade_medida_servicos_reserva ===
+    //           principal.codigo_unidade_medida_servicos
+    //       )
+    //   );
+
+    // let valores_somente_unidade_medida_servicos_reserva =
+    //   retorno_unidade_medida_servicos_reserva.filter(
+    //     (reserva) =>
+    //       !valores_unidade_medida_servicos_reserva.some(
+    //         (principal) =>
+    //           principal.codigo_unidade_medida_servicos ===
+    //           reserva.codigo_unidade_medida_servicos_reserva
+    //       )
+    //   );
+
+    // let somente_valores_nao_repetidos = [
+    //   ...valores_somente_unidade_medida_servicos_principal,
+    //   ...valores_somente_unidade_medida_servicos_reserva,
+    // ];
+
     let valores_somente_unidade_medida_servicos_principal =
-      valores_unidade_medida_servicos_reserva.filter(
-        (principal) =>
-          !retorno_unidade_medida_servicos_reserva.some(
-            (reserva) =>
-              reserva.codigo_unidade_medida_servicos_reserva ===
-              principal.codigo_unidade_medida_servicos
-          )
+      valores_unidade_medida_servicos_reserva.filter((principal) =>
+        !retorno_unidade_medida_servicos_reserva.some((reserva) =>
+          normalizaTexto(reserva.sigla_unidade_medida_servicos_reserva) ===
+          normalizaTexto(principal.sigla_unidade_medida_servicos) &&
+          normalizaTexto(reserva.descricao_unidade_medida_servicos) ===
+          normalizaTexto(principal.descricao_unidade_medida_servicos)
+        )
       );
 
-    let valores_somente_unidade_medida_servicos_reserva =
-      retorno_unidade_medida_servicos_reserva.filter(
-        (reserva) =>
-          !valores_unidade_medida_servicos_reserva.some(
-            (principal) =>
-              principal.codigo_unidade_medida_servicos ===
-              reserva.codigo_unidade_medida_servicos_reserva
-          )
-      );
-
-    let somente_valores_nao_repetidos = [
-      ...valores_somente_unidade_medida_servicos_principal,
-      ...valores_somente_unidade_medida_servicos_reserva,
-    ];
+    let somente_valores_nao_repetidos = valores_somente_unidade_medida_servicos_principal;
 
     if (somente_valores_nao_repetidos.length === 0) {
       return null;
