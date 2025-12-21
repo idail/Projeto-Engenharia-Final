@@ -28097,6 +28097,8 @@ $(document).on("click", "#excluir-registro", function (e) {
 
   $(document).on("click", "#exclusao-registro-orcamento", function (e) {
 
+    debugger;
+
     $("#fill-danger-modal").modal("hide"); // Fecha o modal
 
 
@@ -28194,10 +28196,14 @@ $(document).on("click", "#excluir-registro", function (e) {
               mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
             } else {
               $.ajax({
+                // url: "../../API/OrcamentoAPI.php",
+                // type: "DELETE",
+                // dataType: "json",
+                // data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
                 url: "../../API/OrcamentoAPI.php",
                 type: "DELETE",
                 dataType: "json",
-                data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
+                data: { codigo_orcamento_reserva_exclusao: recebe_codigo_orcamento, recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral },
                 success: function (retorno) {
                   debugger;
                   console.log(retorno);
@@ -28291,10 +28297,14 @@ $(document).on("click", "#excluir-registro", function (e) {
               mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
             } else {
               $.ajax({
+                // url: "../../API/OrcamentoAPI.php",
+                // type: "DELETE",
+                // dataType: "json",
+                // data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
                 url: "../../API/OrcamentoAPI.php",
                 type: "DELETE",
                 dataType: "json",
-                data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
+                data: { codigo_orcamento_reserva_exclusao: recebe_codigo_orcamento, recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral },
                 success: function (retorno) {
                   debugger;
                   console.log(retorno);
@@ -28381,10 +28391,14 @@ $(document).on("click", "#excluir-registro", function (e) {
               mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
             } else {
               $.ajax({
+                // url: "../../API/OrcamentoAPI.php",
+                // type: "DELETE",
+                // dataType: "json",
+                // data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
                 url: "../../API/OrcamentoAPI.php",
                 type: "DELETE",
                 dataType: "json",
-                data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
+                data: { codigo_orcamento_reserva_exclusao: recebe_codigo_orcamento, recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral },
                 success: function (retorno) {
                   debugger;
                   console.log(retorno);
@@ -28418,7 +28432,7 @@ $(document).on("click", "#excluir-registro", function (e) {
           url: "../../API/OrcamentoAPI.php",
           type: "DELETE",
           dataType: "json",
-          data: { codigo_orcamento_reserva: recebe_codigo_orcamento },
+          data: { codigo_orcamento_reserva_exclusao: recebe_codigo_orcamento, recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral },
           success: function (retorno) {
             debugger;
             console.log(retorno);

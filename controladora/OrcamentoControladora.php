@@ -89,6 +89,13 @@ class OrcamentoControladora
         return $this->orcamento->excluirOrcamentoReservaAposOrcamentoPrincipalAtualizado();
     }
 
+    public function excluirRegistroEspecificoOrcamento(bool $recebe_booleano_controle_registro_reserva,$recebe_codigo_orcamento)
+    {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
+        $this->orcamento->setCodigo_Orcamento($recebe_codigo_orcamento);
+        return $this->orcamento->excluirRegistroEspecificoOrcamento();
+    }
+
     public function buscarTotalOrcamentosObraInformativoTotalObra($recebe_codigo_obra, $recebe_booleano_controle_registro_reserva)
     {
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);

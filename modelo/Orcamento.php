@@ -1234,23 +1234,26 @@ GROUP BY
         }
     }
 
-    // public function excluirRegistroOrcamentoReserva()
-    // {
-    //     try {
-    //         $instrucao_excluir_registro_orcamento_reserva =
-    //             "delete from orcamento_reserva where codigo_orcamento_reserva = :recebe_codigo_orcamento_reserva";
-    //         $comando_excluir_registro_orcamento_reserva = Conexao::Obtem()->prepare($instrucao_excluir_registro_orcamento_reserva);
-    //         $comando_excluir_registro_orcamento_reserva->bindValue(":recebe_codigo_orcamento_reserva", $this->getCodigo_Orcamento());
-    //         $resultado_excluir_registro_orcamento_reserva = $comando_excluir_registro_orcamento_reserva->execute();
-    //         return $resultado_excluir_registro_orcamento_reserva;
-    //     } catch (PDOException $exception) {
-    //         return $exception->getMessage();
-    //     } catch (Exception $excecao) {
-    //         return $excecao->getMessage();
-    //     } finally {
-    //         Conexao::$conexao = null;
-    //     }
-    // }
+    public function excluirRegistroEspecificoOrcamento()
+    {
+        try {
+            if ($this->getGravacao_Registros_Reserva()) {
+                $instrucao_excluir_registro_orcamento_reserva =
+                    "delete from orcamento_reserva where codigo_orcamento_reserva = :recebe_codigo_orcamento_reserva";
+                $comando_excluir_registro_orcamento_reserva = Conexao::Obtem()->prepare($instrucao_excluir_registro_orcamento_reserva);
+                $comando_excluir_registro_orcamento_reserva->bindValue(":recebe_codigo_orcamento_reserva", $this->getCodigo_Orcamento());
+                $resultado_excluir_registro_orcamento_reserva = $comando_excluir_registro_orcamento_reserva->execute();
+                return $resultado_excluir_registro_orcamento_reserva;
+            } else {
+            }
+        } catch (PDOException $exception) {
+            return $exception->getMessage();
+        } catch (Exception $excecao) {
+            return $excecao->getMessage();
+        } finally {
+            Conexao::$conexao = null;
+        }
+    }
 
     public function buscarTodosRegistrosAbaixoCelulaConstrutivaSelecionada()
     {

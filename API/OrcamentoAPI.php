@@ -811,6 +811,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $retorno = "entrou para excluir registros orcamento reserva";
 
         echo json_encode($retorno);
+    }else if($_DELETE["codigo_orcamento_reserva_exclusao"])
+    {
+        $recebe_controle_registro_reserva = $_DELETE["recebe_controle_registro_reserva"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
+        $resultado_exclui_registro_orcamento_reserva = 
+        $orcamento_controladora->excluirRegistroEspecificoOrcamento($recebe_booleano_controle_registro_reserva,$_DELETE["codigo_orcamento_reserva_exclusao"]);
+
+        echo json_encode($resultado_exclui_registro_orcamento_reserva);
     }
 }
 ?>
