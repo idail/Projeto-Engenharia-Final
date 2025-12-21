@@ -103,24 +103,27 @@ class OrcamentoControladora
         return $this->orcamento->buscarTotalOrcamentosObraInformativoTotalObra();
     }
 
-    public function buscarTodosDescendentesCelulaSelecionadaReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
+    public function buscarTodosDescendentesCelulaSelecionadaReserva(bool $recebe_booleano_controle_registro_reserva,$recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         return $this->orcamento->buscarTodosDescendentesCelulaSelecionada();
     }
 
-    public function buscarTodosDescendentesEtapaSelecionadaReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
+    public function buscarTodosDescendentesEtapaSelecionadaReserva(bool $recebe_booleano_controle_registro_reserva,$recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         return $this->orcamento->buscarTodosDescendentesEtapaSelecionada();
     }
 
-    public function buscarTodosDescendentesSubetapaSelecionadaReserva($recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
+    public function buscarTodosDescendentesSubetapaSelecionadaReserva(bool $recebe_booleano_controle_registro_reserva,$recebe_codigo_obra, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);

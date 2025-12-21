@@ -1146,9 +1146,10 @@ GROUP BY
     public function buscarTodosDescendentesCelulaSelecionada()
     {
         try {
-            $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
+            if ($this->getGravacao_Registros_Reserva()) {
+                $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
 
-            $instrucao_busca_todos_descendentes_celula_selecionada = "SELECT *
+                $instrucao_busca_todos_descendentes_celula_selecionada = "SELECT *
             FROM orcamento_reserva
             WHERE codigo_obra_orcamento_reserva = :codigo_obra
             AND nome_unidade_construtiva_orcamento_reserva = :nome_unidade_construtiva
@@ -1157,14 +1158,36 @@ GROUP BY
                     OR referencia_orcamento_reserva LIKE :referenciaLike
                 )
             ORDER BY referencia_orcamento_reserva";
-            $comando_busca_todos_descendentes_celula_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_celula_selecionada);
-            $comando_busca_todos_descendentes_celula_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
-            $comando_busca_todos_descendentes_celula_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
-            $comando_busca_todos_descendentes_celula_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
-            $comando_busca_todos_descendentes_celula_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
-            $comando_busca_todos_descendentes_celula_selecionada->execute();
-            $resultado_busca_todos_descendentes_celula_selecionada = $comando_busca_todos_descendentes_celula_selecionada->fetchAll(PDO::FETCH_ASSOC);
-            return $resultado_busca_todos_descendentes_celula_selecionada;
+                $comando_busca_todos_descendentes_celula_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_celula_selecionada);
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
+                $comando_busca_todos_descendentes_celula_selecionada->execute();
+                $resultado_busca_todos_descendentes_celula_selecionada = $comando_busca_todos_descendentes_celula_selecionada->fetchAll(PDO::FETCH_ASSOC);
+                return $resultado_busca_todos_descendentes_celula_selecionada;
+            } else {
+                $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
+                $instrucao_busca_todos_descendentes_celula_selecionada = "
+    SELECT *
+    FROM orcamento
+    WHERE codigo_obra = :codigo_obra
+      AND nome_unidade_construtiva_orcamento = :nome_unidade_construtiva
+      AND (
+            referencia_orcamento = :referencia
+            OR referencia_orcamento LIKE :referenciaLike
+          )
+    ORDER BY referencia_orcamento
+";
+                $comando_busca_todos_descendentes_celula_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_celula_selecionada);
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
+                $comando_busca_todos_descendentes_celula_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
+                $comando_busca_todos_descendentes_celula_selecionada->execute();
+                $resultado_busca_todos_descendentes_celula_selecionada = $comando_busca_todos_descendentes_celula_selecionada->fetchAll(PDO::FETCH_ASSOC);
+                return $resultado_busca_todos_descendentes_celula_selecionada;
+            }
         } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {
@@ -1177,9 +1200,10 @@ GROUP BY
     public function buscarTodosDescendentesEtapaSelecionada()
     {
         try {
-            $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
+            if ($this->getGravacao_Registros_Reserva()) {
+                $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
 
-            $instrucao_busca_todos_descendentes_etapa_selecionada = "
+                $instrucao_busca_todos_descendentes_etapa_selecionada = "
             SELECT *
             FROM orcamento_reserva
             WHERE codigo_obra_orcamento_reserva = :codigo_obra
@@ -1187,14 +1211,34 @@ GROUP BY
             AND referencia_orcamento_reserva LIKE :referenciaLike
             AND referencia_orcamento_reserva != :referencia
             ORDER BY referencia_orcamento_reserva";
-            $comando_busca_todos_descendentes_etapa_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_etapa_selecionada);
-            $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
-            $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
-            $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
-            $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
-            $comando_busca_todos_descendentes_etapa_selecionada->execute();
-            $resultado_busca_todos_descendentes_etapa_selecionada = $comando_busca_todos_descendentes_etapa_selecionada->fetchAll(PDO::FETCH_ASSOC);
-            return $resultado_busca_todos_descendentes_etapa_selecionada;
+                $comando_busca_todos_descendentes_etapa_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_etapa_selecionada);
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
+                $comando_busca_todos_descendentes_etapa_selecionada->execute();
+                $resultado_busca_todos_descendentes_etapa_selecionada = $comando_busca_todos_descendentes_etapa_selecionada->fetchAll(PDO::FETCH_ASSOC);
+                return $resultado_busca_todos_descendentes_etapa_selecionada;
+            } else {
+                $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
+                $instrucao_busca_todos_descendentes_etapa_selecionada = "
+    SELECT *
+    FROM orcamento
+    WHERE codigo_obra = :codigo_obra
+      AND nome_unidade_construtiva_orcamento = :nome_unidade_construtiva
+      AND referencia_orcamento LIKE :referenciaLike
+      AND referencia_orcamento != :referencia
+    ORDER BY referencia_orcamento
+";
+                $comando_busca_todos_descendentes_etapa_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_etapa_selecionada);
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
+                $comando_busca_todos_descendentes_etapa_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
+                $comando_busca_todos_descendentes_etapa_selecionada->execute();
+                $resultado_busca_todos_descendentes_etapa_selecionada = $comando_busca_todos_descendentes_etapa_selecionada->fetchAll(PDO::FETCH_ASSOC);
+                return $resultado_busca_todos_descendentes_etapa_selecionada;
+            }
         } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {
@@ -1207,9 +1251,10 @@ GROUP BY
     public function buscarTodosDescendentesSubetapaSelecionada()
     {
         try {
-            $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
+            if ($this->getGravacao_Registros_Reserva()) {
+                $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
 
-            $instrucao_busca_todos_descendentes_subetapa_selecionada = "
+                $instrucao_busca_todos_descendentes_subetapa_selecionada = "
             SELECT *
             FROM orcamento_reserva
             WHERE codigo_obra_orcamento_reserva = :codigo_obra
@@ -1217,14 +1262,34 @@ GROUP BY
             AND referencia_orcamento_reserva LIKE :referenciaLike
             AND referencia_orcamento_reserva != :referencia
             ORDER BY referencia_orcamento_reserva";
-            $comando_busca_todos_descendentes_subetapa_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_subetapa_selecionada);
-            $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
-            $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
-            $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
-            $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
-            $comando_busca_todos_descendentes_subetapa_selecionada->execute();
-            $resultado_busca_todos_descendentes_subetapa_selecionada = $comando_busca_todos_descendentes_subetapa_selecionada->fetchAll(PDO::FETCH_ASSOC);
-            return $resultado_busca_todos_descendentes_subetapa_selecionada;
+                $comando_busca_todos_descendentes_subetapa_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_subetapa_selecionada);
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
+                $comando_busca_todos_descendentes_subetapa_selecionada->execute();
+                $resultado_busca_todos_descendentes_subetapa_selecionada = $comando_busca_todos_descendentes_subetapa_selecionada->fetchAll(PDO::FETCH_ASSOC);
+                return $resultado_busca_todos_descendentes_subetapa_selecionada;
+            } else {
+                $recebe_referencia_orcamento = $this->getReferencia_Orcamento();
+
+                $instrucao_busca_todos_descendentes_subetapa_selecionada = "
+    SELECT *
+    FROM orcamento
+    WHERE codigo_obra = :codigo_obra
+      AND nome_unidade_construtiva_orcamento = :nome_unidade_construtiva
+      AND referencia_orcamento LIKE :referenciaLike
+      AND referencia_orcamento != :referencia
+    ORDER BY referencia_orcamento
+";
+                $comando_busca_todos_descendentes_subetapa_selecionada = Conexao::Obtem()->prepare($instrucao_busca_todos_descendentes_subetapa_selecionada);
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":codigo_obra", $this->getCodigo_Obra());
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":nome_unidade_construtiva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":referencia", $this->getReferencia_Orcamento());
+                $comando_busca_todos_descendentes_subetapa_selecionada->bindValue(":referenciaLike", "$recebe_referencia_orcamento%");
+                $comando_busca_todos_descendentes_subetapa_selecionada->execute();
+                $resultado_busca_todos_descendentes_subetapa_selecionada = $comando_busca_todos_descendentes_subetapa_selecionada->fetchAll(PDO::FETCH_ASSOC);
+            }
         } catch (PDOException $exception) {
             return $exception->getMessage();
         } catch (Exception $excecao) {

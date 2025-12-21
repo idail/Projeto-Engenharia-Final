@@ -28133,7 +28133,8 @@ $(document).on("click", "#excluir-registro", function (e) {
             processo_orcamento: "buscar_descendentes_celula_selecionada_reserva",
             valor_referencia_orcamento: recebe_referencia_orcamento,
             valor_nome_unidade_construtiva: recebe_nome_unidade_construtiva_geral,
-            valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento_geral
+            valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento_geral,
+            recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral
           },
           success: async function (retorno_descendentes_celula_selecionada) {
             debugger;
@@ -28241,7 +28242,8 @@ $(document).on("click", "#excluir-registro", function (e) {
             processo_orcamento: "buscar_todos_descendentes_etapa_selecionada_reserva",
             valor_referencia_orcamento: recebe_referencia_orcamento,
             valor_nome_unidade_construtiva: recebe_nome_unidade_construtiva_geral,
-            valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento_geral
+            valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento_geral,
+            recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral
           },
           success: async function (retorno_descendentes_etapa_selecionada) {
             debugger;
@@ -28342,7 +28344,8 @@ $(document).on("click", "#excluir-registro", function (e) {
             processo_orcamento: "buscar_todos_descendentes_subetapa_selecionada_reserva",
             valor_referencia_orcamento: recebe_referencia_orcamento,
             valor_nome_unidade_construtiva: recebe_nome_unidade_construtiva_geral,
-            valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento_geral
+            valor_codigo_obra_orcamento: recebe_codigo_obra_orcamento_geral,
+            recebe_controle_registro_reserva: recebe_controle_registro_reserva_geral
           },
           success: async function (retorno_descendentes_subetapa_selecionada) {
             debugger;
