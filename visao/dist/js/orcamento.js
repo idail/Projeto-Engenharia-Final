@@ -24758,7 +24758,7 @@ async function separacao_gravacao_orcamentos_principal(e) {
         processo_orcamento: "inserir_orcamento",
         valor_nome_unidade_construtiva_orcamento: recebe_nome_unidade_construtiva_orcamento,
       },
-      success: function (retorno_orcamento) {
+      success: async function (retorno_orcamento) {
         debugger;
 
         if (retorno_orcamento != "") {
@@ -24780,6 +24780,32 @@ async function separacao_gravacao_orcamentos_principal(e) {
 
           console.log(retorno_orcamento);
           informacoes_orcamento_servicos.length = 0;
+
+          await trata_busca_cadastramento_unidade_construtiva_reserva(
+            recebe_codigo_unidade_construtiva_controla_registro_reserva
+          );
+
+          await trata_busca_cadastramento_insumo_reserva();
+
+          await trata_busca_cadastramento_tabela_reserva();
+
+          await trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva();
+
+          await trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva();
+
+          await trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva();
+
+          await trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva();
+
+          await trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva();
+
+          await trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva();
+
+          await trata_busca_cadastramento_tabela_detalhes_reserva();
+
+          await trata_busca_cadastramento_tabela_servico_reserva();
+
+          await trata_busca_cadastramento_tabela_composicao_reserva();
 
           // trata_busca_cadastramento_obra_reserva(
           //   e,
