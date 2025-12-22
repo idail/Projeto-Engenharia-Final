@@ -73,6 +73,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ];
             }
 
+            if(isset($_POST["valor_acao"])){
+                $recebe_valor_acao = $_POST["valor_acao"];
+            }
+
             // Força inteiro nos códigos
             $recebe_codigo_unidade_construtiva_atualizar_registro_reserva =
                 array_map('intval', $recebe_codigo_unidade_construtiva_atualizar_registro_reserva);
@@ -84,7 +88,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             // $recebe_gravacao_registros_reserva_convertido_booleana = filter_var($recebe_gravacao_registro_reserva, FILTER_VALIDATE_BOOL);
 
-            $recebe_gravacao_registros_reserva_convertido_booleana = false;
+            // $recebe_gravacao_registros_reserva_convertido_booleana = false;
+
+            if($recebe_valor_acao === "atualizacao_orcamento_final")
+            {
+                $recebe_gravacao_registros_reserva_convertido_booleana = false;
+            }else{
+                $recebe_gravacao_registros_reserva_convertido_booleana = true;
+            }
 
             $resultado =
                 $controle_registro_reserva_controladora

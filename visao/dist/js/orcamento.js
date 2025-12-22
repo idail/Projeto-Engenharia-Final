@@ -2994,6 +2994,7 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
                   processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
                   valor_gravacao_registros_reserva: true,
                   valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
+                  valor_acao:"atualizacao_orcamento_final",
                   "valor_codigo_unidade_construtiva_atualizar_registro_reserva[]": codigo_unidade_construtivas_selecionadas,
                 },
                 success: function (retorno_registro_reserva) {
@@ -22036,6 +22037,78 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             await executarBuscaSubEtapa();
             await executarBuscaSubEtapaOrcamentoReserva();
 
+            // const referenciaAnterior = retorno_referencia_orcamento?.referencia || null;
+
+            // let celulaAtual = '01';
+            // let etapaAtual = '000';
+            // let subetapaAtual = '000';
+            // let numeroServico = 1;
+
+            // // 🔑 ESTE É O CONTROLE QUE RESOLVE TUDO
+            // // 'CELULA' | 'ETAPA' | 'SUBETAPA'
+            // const nivelAtualSelecionado = window.nivelSelecionadoUsuario;
+
+            // // ================================
+            // // DEFINIÇÃO DO CONTEXTO
+            // // ================================
+            // if (nivelAtualSelecionado === 'subetapa') {
+            //   const partes = recebe_referencia_nivel_subetapa_orcamento_reserva.split('.');
+            //   celulaAtual = partes[0];
+            //   etapaAtual = partes[1];
+            //   subetapaAtual = partes[2];
+
+            // } else if (nivelAtualSelecionado === 'etapa') {
+            //   const partes = recebe_referencia_nivel_etapa_orcamento_reserva.split('.');
+            //   celulaAtual = partes[0];
+            //   etapaAtual = partes[1];
+            //   subetapaAtual = '000';
+
+            // } else if(nivelAtualSelecionado === "celula_construtiva") { // CELULA
+            //   celulaAtual =
+            //     recebe_referencia_nivel_celula_construtiva_orcamento_reserva ||
+            //     recebe_referencia_nivel_orcamento ||
+            //     '01';
+
+            //   etapaAtual = '000';
+            //   subetapaAtual = '000';
+            // } else{
+            //   const partes = recebe_referencia_nivel_subetapa_orcamento_reserva.split('.');
+            //   celulaAtual = partes[0];
+            //   etapaAtual = partes[1];
+            //   subetapaAtual = partes[2];
+            //   servico = partes[4];
+            // }
+
+            // // ================================
+            // // INCREMENTO OU RESET
+            // // ================================
+            // if (referenciaAnterior) {
+            //   const partes = referenciaAnterior.split('.');
+
+            //   if (partes.length === 4) {
+            //     const mesmoContexto =
+            //       partes[0] === celulaAtual &&
+            //       partes[1] === etapaAtual &&
+            //       partes[2] === subetapaAtual;
+
+            //     if (mesmoContexto) {
+            //       const ultimoServico = parseInt(partes[3], 10);
+            //       if (!isNaN(ultimoServico)) {
+            //         numeroServico = ultimoServico + 1;
+            //       }
+            //     }
+            //   }
+            // }
+
+            // // ================================
+            // // CÓDIGO FINAL
+            // // ================================
+            // const codigoServico = `${celulaAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
+            //   .toString()
+            //   .padStart(3, '0')}`;
+
+            // recebe_referencia_orcamento_valor_total = codigoServico;
+
             const referenciaAnterior = retorno_referencia_orcamento?.referencia || null;
 
             let celulaAtual = '01';
@@ -22043,26 +22116,29 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             let subetapaAtual = '000';
             let numeroServico = 1;
 
-            // 🔑 ESTE É O CONTROLE QUE RESOLVE TUDO
-            // 'CELULA' | 'ETAPA' | 'SUBETAPA'
+            // 🔑 CONTROLE DEFINIDO PELO USUÁRIO
+            // 'celula_construtiva' | 'etapa' | 'subetapa' | undefined
             const nivelAtualSelecionado = window.nivelSelecionadoUsuario;
 
             // ================================
-            // DEFINIÇÃO DO CONTEXTO
+            // 1️⃣ DEFINIÇÃO DO CONTEXTO
             // ================================
             if (nivelAtualSelecionado === 'subetapa') {
+
               const partes = recebe_referencia_nivel_subetapa_orcamento_reserva.split('.');
               celulaAtual = partes[0];
               etapaAtual = partes[1];
               subetapaAtual = partes[2];
 
             } else if (nivelAtualSelecionado === 'etapa') {
+
               const partes = recebe_referencia_nivel_etapa_orcamento_reserva.split('.');
               celulaAtual = partes[0];
               etapaAtual = partes[1];
               subetapaAtual = '000';
 
-            } else { // CELULA
+            } else if (nivelAtualSelecionado === 'celula_construtiva') {
+
               celulaAtual =
                 recebe_referencia_nivel_celula_construtiva_orcamento_reserva ||
                 recebe_referencia_nivel_orcamento ||
@@ -22070,10 +22146,24 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
 
               etapaAtual = '000';
               subetapaAtual = '000';
+
+            } else {
+              // 🔥 NENHUM NÍVEL FOI SELECIONADO
+              // 👉 CONTINUA A PARTIR DO ÚLTIMO SERVIÇO
+
+              if (referenciaAnterior) {
+                const partes = referenciaAnterior.split('.');
+
+                if (partes.length === 4) {
+                  celulaAtual = partes[0];
+                  etapaAtual = partes[1];
+                  subetapaAtual = partes[2];
+                }
+              }
             }
 
             // ================================
-            // INCREMENTO OU RESET
+            // 2️⃣ INCREMENTO DO SERVIÇO
             // ================================
             if (referenciaAnterior) {
               const partes = referenciaAnterior.split('.');
@@ -22094,13 +22184,15 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             }
 
             // ================================
-            // CÓDIGO FINAL
+            // 3️⃣ CÓDIGO FINAL
             // ================================
             const codigoServico = `${celulaAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
               .toString()
               .padStart(3, '0')}`;
 
             recebe_referencia_orcamento_valor_total = codigoServico;
+
+
 
 
             console.log(recebe_referencia_nivel_orcamento);
@@ -24748,6 +24840,10 @@ async function separacao_gravacao_orcamentos_principal(e) {
                 return; // ⛔ IMPORTANTE: NÃO EXECUTA UPDATE DEPOIS
               }
 
+              let recebe_codigo_unidade_construtiva = [];
+
+              recebe_codigo_unidade_construtiva.push(parseInt(recebe_codigo_unidade_construtiva_geral,10));
+
               // 🔹 2️⃣ SE JÁ EXISTE → ATUALIZA
               $.ajax({
                 url: "../../API/ControleRegistroReservaAPI.php",
@@ -24759,11 +24855,14 @@ async function separacao_gravacao_orcamentos_principal(e) {
                   valor_gravacao_registros_reserva: true,
                   valor_codigo_obra_atualizar_registro_reserva:
                     recebe_codigo_obra_orcamento_geral,
-                  valor_codigo_unidade_construtiva_atualizar_registro_reserva:
-                    recebe_codigo_unidade_construtiva_geral,
+                  valor_acao:"alteracoes_orcamento_final",
+                  "valor_codigo_unidade_construtiva_atualizar_registro_reserva[]":
+                    recebe_codigo_unidade_construtiva,
                 },
                 success: function (retorno_registro_reserva) {
                   debugger;
+
+                  busca_orcamentos();
 
                   if (retorno_registro_reserva) {
                     $("#mensagem-orcamento-atualizado").html(
