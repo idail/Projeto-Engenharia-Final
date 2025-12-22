@@ -2992,9 +2992,9 @@ $(document).on("click", "#atualiza-orcamento", function (e) {
                 dataType: "json",
                 data: {
                   processo_controle_registro_reserva: "atualizar_controle_registro_reserva_apos_atualizar_orcamento",
-                  valor_gravacao_registros_reserva: false,
+                  valor_gravacao_registros_reserva: true,
                   valor_codigo_obra_atualizar_registro_reserva: codigoObra.trim(),
-                  valor_codigo_unidade_construtiva_atualizar_registro_reserva: codigo_unidade_construtivas_selecionadas,
+                  "valor_codigo_unidade_construtiva_atualizar_registro_reserva[]": codigo_unidade_construtivas_selecionadas,
                 },
                 success: function (retorno_registro_reserva) {
                   debugger;

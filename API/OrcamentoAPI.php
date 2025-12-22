@@ -826,9 +826,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $codigos,
                 $codigo_obra
             );
-        $retorno = "entrou para excluir registros orcamento reserva";
+        //$retorno = "entrou para excluir registros orcamento reserva";
 
-        echo json_encode($retorno);
+        echo json_encode($resultado);
     }else if($_DELETE["codigo_orcamento_reserva_exclusao"])
     {
         $recebe_controle_registro_reserva = $_DELETE["recebe_controle_registro_reserva"];

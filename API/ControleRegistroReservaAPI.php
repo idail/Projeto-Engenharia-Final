@@ -82,7 +82,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             $recebe_gravacao_registro_reserva = $_POST["valor_gravacao_registros_reserva"];
 
-            $recebe_gravacao_registros_reserva_convertido_booleana = filter_var($recebe_gravacao_registro_reserva, FILTER_VALIDATE_BOOL);
+            // $recebe_gravacao_registros_reserva_convertido_booleana = filter_var($recebe_gravacao_registro_reserva, FILTER_VALIDATE_BOOL);
+
+            $recebe_gravacao_registros_reserva_convertido_booleana = false;
 
             $resultado =
                 $controle_registro_reserva_controladora
