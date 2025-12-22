@@ -8251,14 +8251,37 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
                         //   }
                         // }
 
+                        // if (resultado) {
+                        //   // existe serviço(s) no contexto atual: usa o nível do último
+                        //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+                        // } else {
+                        //   // ❗ NÃO existe serviço ainda nesse contexto
+                        //   // regra: iniciar do 3 para gerar o primeiro serviço com nível 4
+                        //   ultimoServicoNivel = 3;
+                        // }
+
                         if (resultado) {
-                          // existe serviço(s) no contexto atual: usa o nível do último
+                          // existe serviço(s) no mesmo ramo
                           ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                        } else if (
+                          recebe_nivel_orcamento_geracao_servico_celula_construtiva &&
+                          Number.isFinite(
+                            Number(recebe_nivel_orcamento_geracao_servico_celula_construtiva.nivel_orcamento_reserva)
+                          )
+                        ) {
+                          // ❗ NÃO existe serviço nesse ramo,
+                          // mas inserção NÃO é direta na célula → continua nível global
+                          ultimoServicoNivel = Number(
+                            recebe_nivel_orcamento_geracao_servico_celula_construtiva.nivel_orcamento_reserva
+                          );
+
                         } else {
-                          // ❗ NÃO existe serviço ainda nesse contexto
-                          // regra: iniciar do 3 para gerar o primeiro serviço com nível 4
+                          // ❗ Inserção direta em uma célula construtiva (01, 02, 03, 04...)
+                          // Reinicia o nível local
                           ultimoServicoNivel = 3;
                         }
+
 
 
                         // let recebe_nivel_referencia_incrementado;
@@ -18915,7 +18938,7 @@ $(document).on("click", "#busca-insumo-composicao-orcamento-rapido", function (e
         "todos_insumo_composicao_orcamento",
       valor_busca_filtro_insumo_composicao_orcamento:
         "todos_insumo_composicao_orcamento",
-      processo_insumos_reserva:"buscar_insumo_composicao_reserva",
+      processo_insumos_reserva: "buscar_insumo_composicao_reserva",
     },
 
     success: function (lista) {
@@ -20670,7 +20693,7 @@ $(document).on("click", "#gravar-composicoes-insumo-orcamento", function (e) {
     url: "../../API/ComposicaoReservaAPI.php",
     type: "post",
     dataType: "json",
-    data:JSON.stringify({
+    data: JSON.stringify({
       valor_descricao_composicao_insumo:
         recebe_nome_insumo_cadastro_composicao_no_orcamento,
       valor_sigla_unidade_medida_composicao_insumo:
@@ -21896,461 +21919,14 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             await executarBuscaSubEtapa();
             await executarBuscaSubEtapaOrcamentoReserva();
 
-            // await executaBuscarMaiorReferenciaOrcamento();
 
-            // 1. Determina o nível atual
-            // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva
-            //   || recebe_referencia_nivel_orcamento
-            //   || retorno_referencia_orcamento.referencia_orcamento;
 
-            // if (!nivelAtual) nivelAtual = "01";
-
-            // 2. Referência anterior
-            // const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-            // let nivelAnterior = null;
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-            //   if (partes.length === 4) nivelAnterior = partes[0];
-            // }
-            // const mudouNivel = nivelAtual !== nivelAnterior;
-
-            // // 3. Etapa e subetapa recebidas
-            // let etapaRecebida = recebe_referencia_nivel_etapa_orcamento_reserva || recebe_etapa_servico_orcamento;
-            // let subetapaRecebida = recebe_referencia_nivel_subetapa_orcamento_reserva || recebe_subetapa_servico_orcamento;
-
-            // // 4. Verifica se são válidas para o novo nível
-            // let etapaValida = etapaRecebida && etapaRecebida.startsWith(`${nivelAtual}.`);
-            // let subetapaValida = subetapaRecebida && subetapaRecebida.startsWith(`${nivelAtual}.`);
-
-            // let etapaAtual = '000';
-            // let subetapaAtual = '000';
-
-            // // 5. Define etapa/subetapa com base nas regras
-            // if (etapaValida) {
-            //   etapaAtual = etapaRecebida.split('.')[1]; // só o número
-            // }
-            // if (subetapaValida) {
-            //   subetapaAtual = subetapaRecebida.split('.')[2]; // só o número
-            // }
-
-            // // 6. Monta a subetapa corrigida
-            // const subetapaCorrigida = `${nivelAtual}.${etapaAtual}.${subetapaAtual}`;
-
-            // // 7. Define número do serviço (corrigido)
-            // let numeroServico = 1;
-
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-            //   const subetapaCorrigidaPartes = subetapaCorrigida.split('.');
-
-            //   if (
-            //     partes.length === 4 &&
-            //     partes[0] === subetapaCorrigidaPartes[0] &&
-            //     partes[1] === subetapaCorrigidaPartes[1] &&
-            //     partes[2] === subetapaCorrigidaPartes[2]
-            //   ) {
-            //     const ultimoNumero = parseInt(partes[3]);
-            //     if (!isNaN(ultimoNumero)) {
-            //       numeroServico = ultimoNumero + 1;
-            //     }
-            //   }
-            // }
-
-            // // 8. Monta o código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
-
-            // // 9. Armazena
-            // recebe_referencia_orcamento_valor_total = codigoServico;
-
-
-            // // Referência anterior
-            // const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // // Etapa recebida (ex: "01.002")
-            // let etapaRecebida = recebe_referencia_nivel_etapa_orcamento_reserva || recebe_etapa_servico_orcamento;
-
-            // // Fallbacks
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            // // Regra: se não existe subetapa explícita → usa 000
-            // let subetapaAtual = '000';
-
-            // let numeroServico = 1;
-
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-
-            //   if (partes.length === 4) {
-            //     const nivelAnterior = partes[0];
-            //     const etapaAnterior = partes[1];
-            //     const subetapaAnterior = partes[2];
-            //     const ultimoServico = parseInt(partes[3]);
-
-            //     // ✅ REGRA-CHAVE: compara SOMENTE A ETAPA
-            //     if (
-            //       nivelAnterior === nivelAtual &&
-            //       etapaAnterior === etapaAtual
-            //     ) {
-            //       if (!isNaN(ultimoServico)) {
-            //         numeroServico = ultimoServico + 1;
-            //       }
-            //     }
-            //   }
-            // }
-
-            // // Código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-            //   .toString()
-            //   .padStart(3, '0')}`;
-
-            // // Armazena
-            // recebe_referencia_orcamento_valor_total = codigoServico;
-
-            // Referência anterior
-            // const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // // Etapa e subetapa recebidas
-            // let etapaRecebida =
-            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
-            //   recebe_etapa_servico_orcamento; // ex: "01.002"
-
-            // let subetapaRecebida =
-            //   recebe_referencia_nivel_subetapa_orcamento_reserva ||
-            //   recebe_subetapa_servico_orcamento; // ex: "01.002.001"
-
-            // // Quebra valores atuais
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            // // Se não existe subetapa → 000
-            // let subetapaAtual = subetapaRecebida
-            //   ? subetapaRecebida.split('.')[2]
-            //   : '000';
-
-            // let numeroServico = 1;
-
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-
-            //   if (partes.length === 4) {
-            //     const nivelAnterior = partes[0];
-            //     const etapaAnterior = partes[1];
-            //     const subetapaAnterior = partes[2];
-            //     const ultimoServico = parseInt(partes[3]);
-
-            //     // 1️⃣ Mesma etapa
-            //     if (
-            //       nivelAnterior === nivelAtual &&
-            //       etapaAnterior === etapaAtual
-            //     ) {
-            //       // 2️⃣ Mesma subetapa
-            //       if (subetapaAnterior === subetapaAtual) {
-            //         if (!isNaN(ultimoServico)) {
-            //           numeroServico = ultimoServico + 1;
-            //         }
-            //       }
-            //       // 3️⃣ Nova subetapa → reinicia serviço
-            //       else {
-            //         numeroServico = 1;
-            //       }
-            //     }
-            //     // 4️⃣ Nova etapa → reinicia tudo
-            //     else {
-            //       numeroServico = 1;
-            //     }
-            //   }
-            // }
-
-            // // Código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-            //   .toString()
-            //   .padStart(3, '0')}`;
-
-            //             const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // // Etapa e subetapa recebidas
-            // let etapaRecebida =
-            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
-            //   recebe_etapa_servico_orcamento; // ex: "01.003"
-
-            // let subetapaRecebida =
-            //   recebe_referencia_nivel_subetapa_orcamento_reserva ||
-            //   recebe_subetapa_servico_orcamento; // ex: "01.003.001"
-
-            // // Quebra valores atuais
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            // // Defaults
-            // let subetapaAtual = '000';
-            // let numeroServico = 1;
-
-            // // Dados anteriores
-            // let nivelAnterior = null;
-            // let etapaAnterior = null;
-            // let subetapaAnterior = null;
-            // let ultimoServico = null;
-
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-            //   if (partes.length === 4) {
-            //     nivelAnterior = partes[0];
-            //     etapaAnterior = partes[1];
-            //     subetapaAnterior = partes[2];
-            //     ultimoServico = parseInt(partes[3]);
-            //   }
-            // }
-
-            // // 🔹 Detecta mudança de etapa
-            // const mudouEtapa =
-            //   nivelAnterior !== nivelAtual ||
-            //   etapaAnterior !== etapaAtual;
-
-            // // 🔹 Se NÃO mudou etapa, aí sim podemos usar subetapa
-            // if (!mudouEtapa) {
-            //   if (subetapaRecebida) {
-            //     subetapaAtual = subetapaRecebida.split('.')[2];
-            //   }
-
-            //   // Mesma subetapa → incrementa
-            //   if (
-            //     subetapaAnterior === subetapaAtual &&
-            //     !isNaN(ultimoServico)
-            //   ) {
-            //     numeroServico = ultimoServico + 1;
-            //   } else {
-            //     // Nova subetapa dentro da mesma etapa
-            //     numeroServico = 1;
-            //   }
-            // }
-            // // 🔹 Se mudou etapa → força 000.001
-            // else {
-            //   subetapaAtual = '000';
-            //   numeroServico = 1;
-            // }
-
-            // // Código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-            //   .toString()
-            //   .padStart(3, '0')}`;
-
-            // recebe_referencia_orcamento_valor_total = codigoServico;
-
-
-            // recebe_referencia_orcamento_valor_total = codigoServico;
-
-            //             const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // // Etapa recebida
-            // let etapaRecebida =
-            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
-            //   recebe_etapa_servico_orcamento; // ex: "01.003"
-
-            // // Flag REAL: existe subetapa no banco para essa etapa?
-            // // ⚠️ ESSENCIAL
-            // let existeSubetapaNaEtapaAtual = Boolean(
-            //   listaSubetapasDaEtapaAtual?.length // ajuste para sua variável real
-            // );
-
-            // // Quebra valores
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            // let subetapaAtual = '000';
-            // let numeroServico = 1;
-
-            // // Dados anteriores
-            // let nivelAnterior = null;
-            // let etapaAnterior = null;
-            // let subetapaAnterior = null;
-            // let ultimoServico = null;
-
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-            //   if (partes.length === 4) {
-            //     nivelAnterior = partes[0];
-            //     etapaAnterior = partes[1];
-            //     subetapaAnterior = partes[2];
-            //     ultimoServico = parseInt(partes[3]);
-            //   }
-            // }
-
-            // // Detecta mudança de etapa
-            // const mudouEtapa =
-            //   nivelAnterior !== nivelAtual ||
-            //   etapaAnterior !== etapaAtual;
-
-            // // 🔹 NOVA ETAPA → força 000
-            // if (mudouEtapa) {
-            //   subetapaAtual = '000';
-            //   numeroServico = 1;
-            // }
-            // // 🔹 MESMA ETAPA
-            // else {
-            //   // Só usa subetapa se ela EXISTIR
-            //   if (existeSubetapaNaEtapaAtual) {
-            //     const subetapaRecebida =
-            //       recebe_referencia_nivel_subetapa_orcamento_reserva ||
-            //       recebe_subetapa_servico_orcamento;
-
-            //     if (subetapaRecebida) {
-            //       subetapaAtual = subetapaRecebida.split('.')[2];
-            //     }
-            //   }
-
-            //   // Incremento correto
-            //   if (
-            //     subetapaAnterior === subetapaAtual &&
-            //     !isNaN(ultimoServico)
-            //   ) {
-            //     numeroServico = ultimoServico + 1;
-            //   } else {
-            //     numeroServico = 1;
-            //   }
-            // }
-
-            // // Código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-            //   .toString()
-            //   .padStart(3, '0')}`;
-
-            // recebe_referencia_orcamento_valor_total = codigoServico;
-
-
-            // const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // // Etapa recebida (ex: "01.003")
-            // let etapaRecebida =
-            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
-            //   recebe_etapa_servico_orcamento;
-
-            // // Subetapa EXISTENTE no banco (ex: "01.002.001" ou null)
-            // let referenciaSubetapaExistente = referencia_orcamento_reserva || null;
-
-            // // Quebra valores
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            // // 🔴 REGRA: só usa subetapa se ela EXISTIR
-            // let subetapaAtual = referenciaSubetapaExistente
-            //   ? referenciaSubetapaExistente.split('.')[2]
-            //   : '000';
-
-            // let numeroServico = 1;
-
-            // // Dados anteriores
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-
-            //   if (partes.length === 4) {
-            //     const nivelAnterior = partes[0];
-            //     const etapaAnterior = partes[1];
-            //     const subetapaAnterior = partes[2];
-            //     const ultimoServico = parseInt(partes[3]);
-
-            //     const mesmaEtapa =
-            //       nivelAnterior === nivelAtual &&
-            //       etapaAnterior === etapaAtual;
-
-            //     // 🔹 Nova etapa → reinicia tudo
-            //     if (!mesmaEtapa) {
-            //       subetapaAtual = '000';
-            //       numeroServico = 1;
-            //     }
-            //     // 🔹 Mesma etapa
-            //     else {
-            //       // Se não existe subetapa → força 000
-            //       if (!referenciaSubetapaExistente) {
-            //         subetapaAtual = '000';
-            //       }
-
-            //       // Incremento correto
-            //       if (
-            //         subetapaAnterior === subetapaAtual &&
-            //         !isNaN(ultimoServico)
-            //       ) {
-            //         numeroServico = ultimoServico + 1;
-            //       } else {
-            //         numeroServico = 1;
-            //       }
-            //     }
-            //   }
-            // }
-
-            // // Código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-            //   .toString()
-            //   .padStart(3, '0')}`;
-
-            // recebe_referencia_orcamento_valor_total = codigoServico;
-
-            // const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // // Etapa recebida (ex: "01.003")
-            // let etapaRecebida =
-            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
-            //   recebe_etapa_servico_orcamento;
-
-            // // Subetapa EXISTENTE (ex: "01.003.001" ou null)
-            // let subetapaExistente =
-            //   recebe_referencia_nivel_subetapa_orcamento_reserva || null;
-
-            // // Quebra da etapa
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            // // 🔴 REGRA: só usa subetapa se ela existir
-            // let subetapaAtual = subetapaExistente
-            //   ? subetapaExistente.split('.')[2]
-            //   : '000';
-
-            // let numeroServico = 1;
-
-            // if (referenciaAnterior) {
-            //   const partes = referenciaAnterior.split('.');
-
-            //   if (partes.length === 4) {
-            //     const nivelAnterior = partes[0];
-            //     const etapaAnterior = partes[1];
-            //     const subetapaAnterior = partes[2];
-            //     const ultimoServico = parseInt(partes[3]);
-
-            //     const mesmaEtapa =
-            //       nivelAnterior === nivelAtual &&
-            //       etapaAnterior === etapaAtual;
-
-            //     // 🔹 Nova etapa → reinicia tudo
-            //     if (!mesmaEtapa) {
-            //       subetapaAtual = '000';
-            //       numeroServico = 1;
-            //     }
-            //     // 🔹 Mesma etapa
-            //     else {
-            //       // Se não existe subetapa → força 000
-            //       if (!subetapaExistente) {
-            //         subetapaAtual = '000';
-            //       }
-
-            //       // Incrementa apenas se tudo bater
-            //       if (
-            //         subetapaAnterior === subetapaAtual &&
-            //         !isNaN(ultimoServico)
-            //       ) {
-            //         numeroServico = ultimoServico + 1;
-            //       } else {
-            //         numeroServico = 1;
-            //       }
-            //     }
-            //   }
-            // }
-
-            // // Código final
-            // const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-            //   .toString()
-            //   .padStart(3, '0')}`;
-
-            // recebe_referencia_orcamento_valor_total = codigoServico;
+            console.log(recebe_referencia_nivel_orcamento);
+            console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
+            console.log(recebe_etapa_servico_orcamento);
+            console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
+            console.log(recebe_subetapa_servico_orcamento);
+            console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
 
             console.log(recebe_maior_referencia_orcamento);
 
@@ -22361,32 +21937,85 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             //   recebe_referencia_nivel_etapa_orcamento_reserva ||
             //   recebe_etapa_servico_orcamento;
 
-            let etapaRecebida = null;
+            // let etapaRecebida = null;
 
             // 1️⃣ prioridade: referência direta (string)
-            if (typeof recebe_referencia_nivel_etapa_orcamento_reserva === 'string') {
-              etapaRecebida = recebe_referencia_nivel_etapa_orcamento_reserva;
+            // if (typeof recebe_referencia_nivel_etapa_orcamento_reserva === 'string') {
+            //   etapaRecebida = recebe_referencia_nivel_etapa_orcamento_reserva;
 
-              // 2️⃣ fallback: array de etapas
-            } else if (
-              Array.isArray(recebe_etapa_servico_orcamento) &&
-              recebe_etapa_servico_orcamento.length > 0 &&
-              typeof recebe_etapa_servico_orcamento[0].referencia === 'string'
+            //   // 2️⃣ fallback: array de etapas
+            // } else if (
+            //   Array.isArray(recebe_etapa_servico_orcamento) &&
+            //   recebe_etapa_servico_orcamento.length > 0 &&
+            //   typeof recebe_etapa_servico_orcamento[0].referencia === 'string'
+            // ) {
+            //   // pega a primeira (ou a correta, se houver critério)
+            //   etapaRecebida = recebe_etapa_servico_orcamento[0].referencia;
+            // }
+
+            let etapaRecebida = null;
+
+            if (
+              retorno_referencia_orcamento?.referencia &&
+              typeof retorno_referencia_orcamento.referencia === 'string'
             ) {
-              // pega a primeira (ou a correta, se houver critério)
-              etapaRecebida = recebe_etapa_servico_orcamento[0].referencia;
+              const partes = retorno_referencia_orcamento.referencia.split('.');
+              if (partes.length === 4) {
+                etapaRecebida = `${partes[0]}.${partes[1]}`;
+              }
             }
 
 
+
             // Subetapa existente (pode ser de outra etapa!)
-            let subetapaExistente =
-              recebe_referencia_nivel_subetapa_orcamento_reserva || null;
+            // let subetapaExistente =
+            //   recebe_referencia_nivel_subetapa_orcamento_reserva || null;
+
+            let subetapaExistente = null;
+
+            if (
+              retorno_referencia_orcamento?.referencia &&
+              typeof retorno_referencia_orcamento.referencia === 'string'
+            ) {
+              const partes = retorno_referencia_orcamento.referencia.split('.');
+              if (partes.length === 4) {
+                subetapaExistente = `${partes[0]}.${partes[1]}.${partes[2]}`;
+              }
+            }
+
 
             // Quebra da etapa
-            let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-            let etapaAtual = etapaRecebida?.split('.')[1] || '000';
+            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
+
+            let nivelAtual =
+              recebe_referencia_nivel_celula_construtiva_orcamento_reserva ||
+              recebe_referencia_nivel_orcamento ||
+              etapaRecebida?.split('.')[0] ||
+              '01';
+
+
+            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
+
+            let etapaAtual = '000';
+
+            if (
+              etapaRecebida &&
+              etapaRecebida.split('.')[0] === nivelAtual
+            ) {
+              etapaAtual = etapaRecebida.split('.')[1] || '000';
+            }
+
 
             // 🔴 REGRA CORRETA: só aceita subetapa se ela pertencer à etapa atual
+            // let subetapaAtual = '000';
+
+            // if (
+            //   subetapaExistente &&
+            //   subetapaExistente.startsWith(`${nivelAtual}.${etapaAtual}.`)
+            // ) {
+            //   subetapaAtual = subetapaExistente.split('.')[2];
+            // }
+
             let subetapaAtual = '000';
 
             if (
@@ -22395,6 +22024,7 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             ) {
               subetapaAtual = subetapaExistente.split('.')[2];
             }
+
 
             let numeroServico = 1;
 
@@ -22407,42 +22037,67 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
                 const subetapaAnterior = partes[2];
                 const ultimoServico = parseInt(partes[3]);
 
-                const mesmaEtapa =
-                  nivelAnterior === nivelAtual &&
-                  etapaAnterior === etapaAtual;
+                // const mesmaEtapa =
+                //   nivelAnterior === nivelAtual &&
+                //   etapaAnterior === etapaAtual;
+
+                const mesmaCelula = nivelAnterior === nivelAtual;
+                const mesmaEtapa = mesmaCelula && etapaAnterior === etapaAtual;
+
 
                 // 🔹 Nova etapa → reinicia tudo
                 // if (!mesmaEtapa) {
                 //   subetapaAtual = '000';
                 //   numeroServico = 1;
                 // }
-                if (!mesmaEtapa) {
-                  // 🔹 Nova etapa
-                  // Se já existe subetapa para essa etapa, usa ela
-                  if (
-                    subetapaExistente &&
-                    subetapaExistente.startsWith(`${nivelAtual}.${etapaAtual}.`)
-                  ) {
-                    subetapaAtual = subetapaExistente.split('.')[2];
-                  } else {
-                    subetapaAtual = '000';
-                  }
+                // if (!mesmaEtapa) {
+                //   // 🔹 Nova etapa
+                //   // Se já existe subetapa para essa etapa, usa ela
+                //   if (
+                //     subetapaExistente &&
+                //     subetapaExistente.startsWith(`${nivelAtual}.${etapaAtual}.`)
+                //   ) {
+                //     subetapaAtual = subetapaExistente.split('.')[2];
+                //   } else {
+                //     subetapaAtual = '000';
+                //   }
 
+                //   numeroServico = 1;
+                // }
+
+                // // 🔹 Mesma etapa
+                // else {
+                //   // Se estava em subetapa diferente → reinicia serviço
+                //   if (
+                //     subetapaAnterior === subetapaAtual &&
+                //     !isNaN(ultimoServico)
+                //   ) {
+                //     numeroServico = ultimoServico + 1;
+                //   } else {
+                //     numeroServico = 1;
+                //   }
+                // }
+
+                if (!mesmaCelula) {
+                  // 🔹 Mudou célula construtiva
+                  etapaAtual = '000';
+                  subetapaAtual = '000';
                   numeroServico = 1;
-                }
 
-                // 🔹 Mesma etapa
-                else {
-                  // Se estava em subetapa diferente → reinicia serviço
-                  if (
-                    subetapaAnterior === subetapaAtual &&
-                    !isNaN(ultimoServico)
-                  ) {
+                } else if (!mesmaEtapa) {
+                  // 🔹 Mesma célula, nova etapa
+                  subetapaAtual = '000';
+                  numeroServico = 1;
+
+                } else {
+                  // 🔹 Mesma célula + mesma etapa
+                  if (subetapaAnterior === subetapaAtual && !isNaN(ultimoServico)) {
                     numeroServico = ultimoServico + 1;
                   } else {
                     numeroServico = 1;
                   }
                 }
+
               }
             }
 
