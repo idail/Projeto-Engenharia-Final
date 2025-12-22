@@ -4674,6 +4674,120 @@ async function montaNivelReferenciasOrcamento(
 
                         console.log(informacoes_orcamento_niveis);
                       }
+                    } else {
+                      // let recebe_ultimo_numero_etapa_orcamento_reserva =
+                      //   recebe_etapa_servico_orcamento.substring(5, 6);
+
+                      // recebe_referencia_orcamento_int = parseInt(
+                      //   recebe_ultimo_numero_etapa_orcamento_reserva
+                      // );
+
+                      // recebe_referencia_orcamento_incrementado =
+                      //   recebe_referencia_orcamento_int + 1;
+
+                      // recebe_referencia_orcamento_novo_valor =
+                      //   recebe_referencia_nivel_celula_construtiva_orcamento_reserva +
+                      //   ".00" +
+                      //   recebe_referencia_orcamento_incrementado;
+
+                      // informacoes_orcamento_niveis.push(
+                      //   2,
+                      //   recebe_referencia_orcamento_novo_valor
+                      // );
+
+                      // console.log(informacoes_orcamento_niveis);
+
+                      // valor inicial
+                      // let recebe_ultimo_numero_etapa_orcamento_reserva = 0;
+
+                      // // 🔹 extrai ETAPA da última referência existente
+                      // if (
+                      //   typeof recebe_etapa_servico_orcamento === 'string' &&
+                      //   recebe_etapa_servico_orcamento.includes('.')
+                      // ) {
+                      //   const partes = recebe_etapa_servico_orcamento.split('.');
+
+                      //   // formato esperado: CC.ETAPA ou CC.ETAPA.XXX.XXX
+                      //   recebe_ultimo_numero_etapa_orcamento_reserva =
+                      //     parseInt(partes[1], 10) || 0;
+                      // }
+
+                      // // 🔹 incrementa etapa
+                      // const proximaEtapa = (
+                      //   recebe_ultimo_numero_etapa_orcamento_reserva + 1
+                      // )
+                      //   .toString()
+                      //   .padStart(3, '0');
+
+                      // // 🔹 monta nova referência (SEM serviço)
+                      // const recebe_referencia_orcamento_novo_valor =
+                      //   recebe_referencia_nivel_celula_construtiva_orcamento_reserva +
+                      //   '.' +
+                      //   proximaEtapa;
+
+                      // // 🔹 adiciona ao array de níveis
+                      // informacoes_orcamento_niveis.push(
+                      //   2,
+                      //   recebe_referencia_orcamento_novo_valor
+                      // );
+
+                      // console.log(informacoes_orcamento_niveis);
+
+                      // ===================================
+                      // GERAÇÃO DE ETAPA (SEM SERVIÇO)
+                      // ===================================
+
+                      // valor inicial
+                      let recebe_ultimo_numero_etapa_orcamento_reserva = 0;
+
+                      // 🔹 ETAPA vinda do orçamento principal
+                      if (
+                        typeof recebe_inicial_etapa_orcamento_principal === 'string' &&
+                        recebe_inicial_etapa_orcamento_principal.includes('.')
+                      ) {
+                        const partesPrincipal = recebe_inicial_etapa_orcamento_principal.split('.');
+                        const etapaPrincipal = parseInt(partesPrincipal[1], 10) || 0;
+
+                        if (etapaPrincipal > recebe_ultimo_numero_etapa_orcamento_reserva) {
+                          recebe_ultimo_numero_etapa_orcamento_reserva = etapaPrincipal;
+                        }
+                      }
+
+                      // 🔹 ETAPA vinda do serviço reserva
+                      if (
+                        typeof recebe_inicial_etapa_servico_orcamento_reserva === 'string' &&
+                        recebe_inicial_etapa_servico_orcamento_reserva.includes('.')
+                      ) {
+                        const partesReserva = recebe_inicial_etapa_servico_orcamento_reserva.split('.');
+                        const etapaReserva = parseInt(partesReserva[1], 10) || 0;
+
+                        if (etapaReserva > recebe_ultimo_numero_etapa_orcamento_reserva) {
+                          recebe_ultimo_numero_etapa_orcamento_reserva = etapaReserva;
+                        }
+                      }
+
+                      // 🔹 incrementa a ETAPA
+                      const proximaEtapa = (
+                        recebe_ultimo_numero_etapa_orcamento_reserva + 1
+                      )
+                        .toString()
+                        .padStart(3, '0');
+
+                      // 🔹 monta referência FINAL (SEM serviço)
+                      const recebe_referencia_orcamento_novo_valor =
+                        recebe_referencia_nivel_celula_construtiva_orcamento_reserva +
+                        '.' +
+                        proximaEtapa;
+
+                      // 🔹 adiciona no controle de níveis
+                      informacoes_orcamento_niveis.push(
+                        2,
+                        recebe_referencia_orcamento_novo_valor
+                      );
+
+                      console.log(informacoes_orcamento_niveis);
+
+
                     }
                   } else {
                     let recebe_ultimo_numero_etapa_orcamento =
@@ -5935,6 +6049,7 @@ $("#tabela-registros-orcamentos tbody").on("click", "tr", function () {
   houveCliqueNaTabela = true;
 });
 
+window.nivelSelecionadoUsuario;
 
 $("#inserir-nivel-orcamento").click(async function (e) {
   e.preventDefault();
@@ -5959,6 +6074,7 @@ $("#inserir-nivel-orcamento").click(async function (e) {
       }
 
       recebe_tipo_nivel_orcamento = recebeNivelOrcamento;
+      window.nivelSelecionadoUsuario = recebeNivelOrcamento;
       console.log(recebe_tipo_nivel_orcamento);
       await trata_montagem_niveis_orcamento(e, linhaSelecionada);
 
@@ -5969,6 +6085,7 @@ $("#inserir-nivel-orcamento").click(async function (e) {
       let recebeCodigoObra = $("#numero-obra").val();
 
       recebe_tipo_nivel_orcamento = recebeNivelOrcamento;
+      window.nivelSelecionadoUsuario = recebeNivelOrcamento;
 
       if (!recebeNivelOrcamento) {
         $("#corpo-mensagem-falha-campo-vazio-orcamento").html(
@@ -21919,6 +22036,71 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             await executarBuscaSubEtapa();
             await executarBuscaSubEtapaOrcamentoReserva();
 
+            const referenciaAnterior = retorno_referencia_orcamento?.referencia || null;
+
+            let celulaAtual = '01';
+            let etapaAtual = '000';
+            let subetapaAtual = '000';
+            let numeroServico = 1;
+
+            // 🔑 ESTE É O CONTROLE QUE RESOLVE TUDO
+            // 'CELULA' | 'ETAPA' | 'SUBETAPA'
+            const nivelAtualSelecionado = window.nivelSelecionadoUsuario;
+
+            // ================================
+            // DEFINIÇÃO DO CONTEXTO
+            // ================================
+            if (nivelAtualSelecionado === 'subetapa') {
+              const partes = recebe_referencia_nivel_subetapa_orcamento_reserva.split('.');
+              celulaAtual = partes[0];
+              etapaAtual = partes[1];
+              subetapaAtual = partes[2];
+
+            } else if (nivelAtualSelecionado === 'etapa') {
+              const partes = recebe_referencia_nivel_etapa_orcamento_reserva.split('.');
+              celulaAtual = partes[0];
+              etapaAtual = partes[1];
+              subetapaAtual = '000';
+
+            } else { // CELULA
+              celulaAtual =
+                recebe_referencia_nivel_celula_construtiva_orcamento_reserva ||
+                recebe_referencia_nivel_orcamento ||
+                '01';
+
+              etapaAtual = '000';
+              subetapaAtual = '000';
+            }
+
+            // ================================
+            // INCREMENTO OU RESET
+            // ================================
+            if (referenciaAnterior) {
+              const partes = referenciaAnterior.split('.');
+
+              if (partes.length === 4) {
+                const mesmoContexto =
+                  partes[0] === celulaAtual &&
+                  partes[1] === etapaAtual &&
+                  partes[2] === subetapaAtual;
+
+                if (mesmoContexto) {
+                  const ultimoServico = parseInt(partes[3], 10);
+                  if (!isNaN(ultimoServico)) {
+                    numeroServico = ultimoServico + 1;
+                  }
+                }
+              }
+            }
+
+            // ================================
+            // CÓDIGO FINAL
+            // ================================
+            const codigoServico = `${celulaAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
+              .toString()
+              .padStart(3, '0')}`;
+
+            recebe_referencia_orcamento_valor_total = codigoServico;
 
 
             console.log(recebe_referencia_nivel_orcamento);
@@ -21930,183 +22112,6 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
 
             console.log(recebe_maior_referencia_orcamento);
 
-            const referenciaAnterior = retorno_referencia_orcamento?.referencia;
-
-            // Etapa recebida (ex: "01.003")
-            // let etapaRecebida =
-            //   recebe_referencia_nivel_etapa_orcamento_reserva ||
-            //   recebe_etapa_servico_orcamento;
-
-            // let etapaRecebida = null;
-
-            // 1️⃣ prioridade: referência direta (string)
-            // if (typeof recebe_referencia_nivel_etapa_orcamento_reserva === 'string') {
-            //   etapaRecebida = recebe_referencia_nivel_etapa_orcamento_reserva;
-
-            //   // 2️⃣ fallback: array de etapas
-            // } else if (
-            //   Array.isArray(recebe_etapa_servico_orcamento) &&
-            //   recebe_etapa_servico_orcamento.length > 0 &&
-            //   typeof recebe_etapa_servico_orcamento[0].referencia === 'string'
-            // ) {
-            //   // pega a primeira (ou a correta, se houver critério)
-            //   etapaRecebida = recebe_etapa_servico_orcamento[0].referencia;
-            // }
-
-            let etapaRecebida = null;
-
-            if (
-              retorno_referencia_orcamento?.referencia &&
-              typeof retorno_referencia_orcamento.referencia === 'string'
-            ) {
-              const partes = retorno_referencia_orcamento.referencia.split('.');
-              if (partes.length === 4) {
-                etapaRecebida = `${partes[0]}.${partes[1]}`;
-              }
-            }
-
-
-
-            // Subetapa existente (pode ser de outra etapa!)
-            // let subetapaExistente =
-            //   recebe_referencia_nivel_subetapa_orcamento_reserva || null;
-
-            let subetapaExistente = null;
-
-            if (
-              retorno_referencia_orcamento?.referencia &&
-              typeof retorno_referencia_orcamento.referencia === 'string'
-            ) {
-              const partes = retorno_referencia_orcamento.referencia.split('.');
-              if (partes.length === 4) {
-                subetapaExistente = `${partes[0]}.${partes[1]}.${partes[2]}`;
-              }
-            }
-
-
-            // Quebra da etapa
-            // let nivelAtual = etapaRecebida?.split('.')[0] || '01';
-
-            let nivelAtual =
-              recebe_referencia_nivel_celula_construtiva_orcamento_reserva ||
-              recebe_referencia_nivel_orcamento ||
-              etapaRecebida?.split('.')[0] ||
-              '01';
-
-
-            // let etapaAtual = etapaRecebida?.split('.')[1] || '000';
-
-            let etapaAtual = '000';
-
-            if (
-              etapaRecebida &&
-              etapaRecebida.split('.')[0] === nivelAtual
-            ) {
-              etapaAtual = etapaRecebida.split('.')[1] || '000';
-            }
-
-
-            // 🔴 REGRA CORRETA: só aceita subetapa se ela pertencer à etapa atual
-            // let subetapaAtual = '000';
-
-            // if (
-            //   subetapaExistente &&
-            //   subetapaExistente.startsWith(`${nivelAtual}.${etapaAtual}.`)
-            // ) {
-            //   subetapaAtual = subetapaExistente.split('.')[2];
-            // }
-
-            let subetapaAtual = '000';
-
-            if (
-              subetapaExistente &&
-              subetapaExistente.startsWith(`${nivelAtual}.${etapaAtual}.`)
-            ) {
-              subetapaAtual = subetapaExistente.split('.')[2];
-            }
-
-
-            let numeroServico = 1;
-
-            if (referenciaAnterior) {
-              const partes = referenciaAnterior.split('.');
-
-              if (partes.length === 4) {
-                const nivelAnterior = partes[0];
-                const etapaAnterior = partes[1];
-                const subetapaAnterior = partes[2];
-                const ultimoServico = parseInt(partes[3]);
-
-                // const mesmaEtapa =
-                //   nivelAnterior === nivelAtual &&
-                //   etapaAnterior === etapaAtual;
-
-                const mesmaCelula = nivelAnterior === nivelAtual;
-                const mesmaEtapa = mesmaCelula && etapaAnterior === etapaAtual;
-
-
-                // 🔹 Nova etapa → reinicia tudo
-                // if (!mesmaEtapa) {
-                //   subetapaAtual = '000';
-                //   numeroServico = 1;
-                // }
-                // if (!mesmaEtapa) {
-                //   // 🔹 Nova etapa
-                //   // Se já existe subetapa para essa etapa, usa ela
-                //   if (
-                //     subetapaExistente &&
-                //     subetapaExistente.startsWith(`${nivelAtual}.${etapaAtual}.`)
-                //   ) {
-                //     subetapaAtual = subetapaExistente.split('.')[2];
-                //   } else {
-                //     subetapaAtual = '000';
-                //   }
-
-                //   numeroServico = 1;
-                // }
-
-                // // 🔹 Mesma etapa
-                // else {
-                //   // Se estava em subetapa diferente → reinicia serviço
-                //   if (
-                //     subetapaAnterior === subetapaAtual &&
-                //     !isNaN(ultimoServico)
-                //   ) {
-                //     numeroServico = ultimoServico + 1;
-                //   } else {
-                //     numeroServico = 1;
-                //   }
-                // }
-
-                if (!mesmaCelula) {
-                  // 🔹 Mudou célula construtiva
-                  etapaAtual = '000';
-                  subetapaAtual = '000';
-                  numeroServico = 1;
-
-                } else if (!mesmaEtapa) {
-                  // 🔹 Mesma célula, nova etapa
-                  subetapaAtual = '000';
-                  numeroServico = 1;
-
-                } else {
-                  // 🔹 Mesma célula + mesma etapa
-                  if (subetapaAnterior === subetapaAtual && !isNaN(ultimoServico)) {
-                    numeroServico = ultimoServico + 1;
-                  } else {
-                    numeroServico = 1;
-                  }
-                }
-
-              }
-            }
-
-            // Código final
-            const codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
-              .toString()
-              .padStart(3, '0')}`;
-
-            recebe_referencia_orcamento_valor_total = codigoServico;
 
 
 
