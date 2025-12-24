@@ -894,9 +894,65 @@ GROUP BY
         }
     }
 
+    public function getOrcamentosReservaPorUnidadeChecagemRepopularOrcamentoReserva()
+    {
+        // Agora é UMA unidade construtiva (string)
+        $unidadeConstrutiva = $this->getNome_Unidade_Construtiva_Orcamento();
 
+        if (empty($unidadeConstrutiva) || !is_string($unidadeConstrutiva)) {
+            return [];
+        }
 
+        $sql = "
+        SELECT 
+            r.codigo_orcamento_reserva AS codigo,
+            r.nivel_orcamento_reserva AS nivel,
+            r.referencia_orcamento_reserva AS referencia,
+            r.descricao_orcamento_reserva AS descricao,
+            r.quantidade_orcada_orcamento_reserva AS quantidade,
+            r.unidade_orcamento_reserva AS unidade,
+            r.preco_unitario_orcamento_reserva AS preco_unitario,
+            r.preco_total_orcamento_reserva AS preco_total,
+            r.codigo_servicos_composicao_orcamento_reserva AS codigo_servico,
+            r.codigo_obra_orcamento_reserva AS codigo_obra,
+            r.nome_unidade_construtiva_orcamento_reserva AS nome_unidade_construtiva,
+            r.registro_colado_orcamento_reserva AS registro_colado,
+            r.codigo_pai_colado_orcamento_reserva AS codigo_pai_colado,
+            r.registro_selecionado_orcamento_reserva AS registro_selecionado,
+            r.codigo_pai_registro_selecionado_orcamento_reserva AS codigo_pai_registro_selecionado,
+            r.codigo_usuario_orcamento_reserva AS codigo_usuario,
+            1 AS ordenacao_base,
+            SUBSTRING_INDEX(r.referencia_orcamento_reserva, '.', 1) AS referencia_pai,
+            r.referencia_orcamento_reserva AS caminho
+        FROM orcamento_reserva r
+        WHERE 
+            r.codigo_obra_orcamento_reserva = :codigo_obra
+            AND r.nome_unidade_construtiva_orcamento_reserva = :unidade
+        ORDER BY 
+            ordenacao_base,
+            CASE 
+                WHEN CAST(SUBSTRING_INDEX(r.referencia_orcamento_reserva, '.', 1) AS UNSIGNED) > 9 THEN 1 
+                ELSE 0 
+            END,
+            r.referencia_orcamento_reserva
+    ";
 
+        try {
+            $stmt = Conexao::Obtem()->prepare($sql);
+
+            // Bind explícito dos parâmetros
+            $stmt->bindValue(':codigo_obra', $this->getCodigo_Obra(), PDO::PARAM_INT);
+            $stmt->bindValue(':unidade', $unidadeConstrutiva, PDO::PARAM_STR);
+
+            $stmt->execute();
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {
+            return [];
+        } finally {
+            Conexao::$conexao = null;
+        }
+    }
 
 
     // public function excluirOrcamentosAntesDaAtualizacao()

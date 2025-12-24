@@ -54,6 +54,13 @@ class OrcamentoControladora
         return $this->orcamento->getOrcamentosReservaPorUnidade();
     }
 
+    public function getOrcamentosReservaPorUnidadeChecagemRepopularOrcamentoReserva($recebe_nome_unidade_construtiva,$recebe_codigo_obra)
+    {
+        $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva);
+        $this->orcamento->setCodigo_Obra($recebe_codigo_obra);
+        return $this->orcamento->getOrcamentosReservaPorUnidadeChecagemRepopularOrcamentoReserva();
+    }
+
 
     // public function excluirOrcamentosAntesDaAtualizacao($recebe_nome_unidade_construtiva, $recebe_codigo_obra)
     // {

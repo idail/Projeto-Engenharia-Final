@@ -777,6 +777,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $retorno_busca_servicos_orcamento = $orcamento_controladora->buscar_servicos_orcamento_reserva($recebe_booleano_controle_registro_reserva,$recebe_codigo_obra,$recebe_nome_unidade_construtiva);
 
         echo json_encode($retorno_busca_servicos_orcamento);
+    }else if($processo_orcamento === "buscar_orcamento_reserva_checagem_repopular_orcamento_reserva")
+    {
+        // Recupera parâmetros
+        $codigoObra = isset($_GET['valor_codigo_obra_orcamento_reserva'])
+            ? $_GET['valor_codigo_obra_orcamento_reserva']
+            : null;
+
+        $nomesUnidades = isset($_GET['valor_nome_unidade_construtiva_reserva'])
+            ? $_GET['valor_nome_unidade_construtiva_reserva']
+            : null;
+
+        // Chama a function da controladora
+        $retorno = $orcamento_controladora->getOrcamentosReservaPorUnidadeChecagemRepopularOrcamentoReserva(
+            $nomesUnidades,
+            $codigoObra
+        );
+
+        // Retorna para o front
+        echo json_encode($retorno);
     }
 } else if ($_SERVER["REQUEST_METHOD"] === "DELETE") {
     parse_str(file_get_contents("php://input"), $_DELETE);
