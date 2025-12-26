@@ -6870,295 +6870,6 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
                       },
                     });
                   } else if (recebeNivelOrcamento === "etapa") {
-                    // debugger;
-
-                    // await executaBuscaNivelOrcamento();
-
-                    // await executarBuscaEtapa();
-
-                    // await executaBuscaNivelOrcamentoReserva();
-
-                    // await executaBuscaNivelEtapaOrcamentoReserva();
-
-                    // await executaBuscaNivelInicialEtapaOrcamentoReserva();
-
-
-                    // // console.log(retorno_referencia_orcamento.referencia_orcamento);
-
-                    // // Pegamos o nível da célula construtiva mais recente
-                    // // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
-                    // let nivelAtual = referencia_orcamento;
-
-                    // // Se ainda não tiver o nível da célula construtiva, usamos o do orçamento
-                    // if (!nivelAtual) {
-                    //   nivelAtual = recebe_referencia_nivel_orcamento || referencia_orcamento; // Ex: "01"
-                    // }
-
-                    // // Pegamos as etapas relacionadas ao nível atual
-                    // let etapa1 = recebe_etapa_servico_orcamento;                  // Ex: "01.001"
-                    // let etapa2 = recebe_referencia_nivel_etapa_orcamento_reserva; // Ex: "02.002"
-
-                    // // Função para extrair número da etapa (somente se for do mesmo nível)
-                    // function pegarNumero(etapa, nivel) {
-                    //   if (etapa && etapa.startsWith(nivel)) {
-                    //     let partes = etapa.split(".");
-                    //     return parseInt(partes[1]);
-                    //   }
-                    //   return 0;
-                    // }
-
-                    // // Pegamos o maior número de etapa baseado no nível atual
-                    // let numero1 = pegarNumero(etapa1, nivelAtual);
-                    // let numero2 = pegarNumero(etapa2, nivelAtual);
-
-                    // let maiorNumero = Math.max(numero1, numero2);
-                    // let novoNumero = (maiorNumero + 1).toString().padStart(3, "0");
-                    // let novaEtapa = `${nivelAtual}.${novoNumero}`;
-
-                    // // Salvamos os novos valores
-                    // recebe_referencia_orcamento_novo_valor = novaEtapa;
-                    // recebe_referencia_orcamento_valor_total = novaEtapa;
-
-                    // informacoes_orcamento_niveis.push(2, novaEtapa);
-
-                    // // Logs para debug
-                    // console.log("Nível atual:", nivelAtual);
-                    // console.log("Nova etapa:", novaEtapa);
-
-                    // let registro_gerado_apos_selacao = Array();
-
-                    // registro_gerado_apos_selacao.push({
-                    //   nivel: 2,
-                    //   referencia: recebe_referencia_orcamento_valor_total,
-                    //   descricao: recebe_descricao_nivel_orcamento,
-                    //   codigo_obra: recebe_codigo_obra,
-                    //   nome_unidade_construtiva: recebe_nome_unidade_construtiva_geral_parametro,
-                    //   registro_selecionado: 1,
-                    //   pai_selecionado: recebe_codigo_orcamento_registro_selecionado
-                    // });
-
-                    // $.ajax({
-                    //   url: "../../API/OrcamentoAPI.php",
-                    //   type: "post",
-                    //   dataType: "json",
-                    //   data: {
-                    //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-                    //     valor_gravacao_registros_reserva:
-                    //       recebe_controle_reserva,
-                    //     processo_orcamento: "inserir_orcamento_apos_selecionado",
-                    //     valor_orcamento_apos_selecionado: registro_gerado_apos_selacao
-                    //   },
-                    //   success: function (retorno_orcamento) {
-                    //     debugger;
-
-                    //     console.log(retorno_orcamento);
-
-                    //     informacoes_orcamento_niveis.length = 0;
-
-                    //     let select_nivel_orcamento = document.querySelector(
-                    //       "#nivel-orcamento"
-                    //     );
-
-                    //     select_nivel_orcamento.selectedIndex = 0;
-
-                    //     $("#descricao-nivel-orcamento").val("");
-
-                    //     busca_orcamentos();
-
-
-                    //     $("#corpo-mensagem-orcamento-cadastrado").html("Etapa gravada com sucesso");
-
-                    //     const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
-
-                    //     mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                    //     mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
-
-                    //     linhaSelecionada = 0;
-
-                    //     houveCliqueNaTabela = false;
-
-                    //     resolve();
-                    //   },
-                    //   error: function (xhr, status, error) {
-                    //     $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
-                    //       "Falha ao gravar etapa:" + error
-                    //     );
-                    //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
-                    //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
-                    //     reject();
-                    //   },
-                    // });
-
-
-                    debugger;
-
-
-                    // await executaBuscaNivelOrcamento();
-
-                    // await executarBuscaEtapa();
-
-                    // await executaBuscaNivelOrcamentoReserva();
-
-                    // await executaBuscaNivelEtapaOrcamentoReserva();
-
-                    // await executaBuscaNivelInicialEtapaOrcamentoReserva();
-
-
-
-                    // console.log(referencia_orcamento);
-
-                    // // Pegamos o nível da célula construtiva mais recente
-                    // // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
-                    // // let nivelAtual = referencia_orcamento;
-
-                    // // // Se ainda não tiver o nível da célula construtiva, usamos o do orçamento
-                    // // if (!nivelAtual) {
-                    // //   nivelAtual = recebe_referencia_nivel_orcamento || retorno_referencia_orcamento.referencia_orcamento; // Ex: "01"
-                    // // }
-
-                    // // // Pegamos as etapas relacionadas ao nível atual
-                    // // let etapa1 = recebe_etapa_servico_orcamento;                  // Ex: "01.001"
-                    // // let etapa2 = recebe_referencia_nivel_etapa_orcamento_reserva; // Ex: "02.002"
-
-                    // // // Função para extrair número da etapa (somente se for do mesmo nível)
-                    // // function pegarNumero(etapa, nivel) {
-                    // //   if (etapa && etapa.startsWith(nivel)) {
-                    // //     let partes = etapa.split(".");
-                    // //     return parseInt(partes[1]);
-                    // //   }
-                    // //   return 0;
-                    // // }
-
-                    // // // Pegamos o maior número de etapa baseado no nível atual
-                    // // let numero1 = pegarNumero(etapa1, nivelAtual);
-                    // // let numero2 = pegarNumero(etapa2, nivelAtual);
-
-                    // // let maiorNumero = Math.max(numero1, numero2);
-                    // // let novoNumero = (maiorNumero + 1).toString().padStart(3, "0");
-                    // // let novaEtapa = `${nivelAtual}.${novoNumero}`;
-
-                    // // // Salvamos os novos valores
-                    // // recebe_referencia_orcamento_novo_valor = novaEtapa;
-                    // // recebe_referencia_orcamento_valor_total = novaEtapa;
-
-
-                    // await executaBuscaNivelOrcamento();
-
-                    // await executarBuscaEtapa();
-
-                    // await executaBuscaNivelOrcamentoReserva();
-
-                    // await executaBuscaNivelEtapaOrcamentoReserva();
-
-                    // await executaBuscaNivelInicialEtapaOrcamentoReserva();
-
-
-
-                    // console.log(referencia_orcamento);
-
-                    // // Pegamos o nível da célula construtiva mais recente
-                    // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
-
-                    // // Se ainda não tiver o nível da célula construtiva, usamos o do orçamento
-                    // if (!nivelAtual) {
-                    //   nivelAtual = recebe_referencia_nivel_orcamento || referencia_orcamento; // Ex: "01"
-                    // }
-
-                    // // Pegamos as etapas relacionadas ao nível atual
-                    // let etapa1 = recebe_etapa_servico_orcamento;                  // Ex: "01.001"
-                    // let etapa2 = recebe_referencia_nivel_etapa_orcamento_reserva; // Ex: "02.002"
-
-                    // // Função para extrair número da etapa (somente se for do mesmo nível)
-                    // function pegarNumero(etapa, nivel) {
-                    //   if (etapa && etapa.startsWith(nivel)) {
-                    //     let partes = etapa.split(".");
-                    //     return parseInt(partes[1]);
-                    //   }
-                    //   return 0;
-                    // }
-
-                    // // Pegamos o maior número de etapa baseado no nível atual
-                    // let numero1 = pegarNumero(etapa1, nivelAtual);
-                    // let numero2 = pegarNumero(etapa2, nivelAtual);
-
-                    // let maiorNumero = Math.max(numero1, numero2);
-                    // let novoNumero = (maiorNumero + 1).toString().padStart(3, "0");
-                    // let novaEtapa = `${nivelAtual}.${novoNumero}`;
-
-                    // // Salvamos os novos valores
-                    // recebe_referencia_orcamento_novo_valor = novaEtapa;
-                    // recebe_referencia_orcamento_valor_total = novaEtapa;
-
-                    // informacoes_orcamento_niveis.push(2, novaEtapa);
-
-                    // // Logs para debug
-                    // console.log("Nível atual:", nivelAtual);
-                    // console.log("Nova etapa:", novaEtapa);
-
-                    // let registro_gerado_apos_selacao = Array();
-
-                    // registro_gerado_apos_selacao.push({
-                    //   nivel: 2,
-                    //   referencia: recebe_referencia_orcamento_valor_total,
-                    //   descricao: recebe_descricao_nivel_orcamento,
-                    //   codigo_obra: recebe_codigo_obra,
-                    //   nome_unidade_construtiva: recebe_nome_unidade_construtiva_geral,
-                    //   registro_selecionado: 1,
-                    //   pai_selecionado: recebe_codigo_orcamento_registro_selecionado
-                    // });
-
-                    // // console.log(registro_gerado_apos_selacao);
-
-                    // $.ajax({
-                    //   url: "../../API/OrcamentoAPI.php",
-                    //   type: "post",
-                    //   dataType: "json",
-                    //   data: {
-                    //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-                    //     valor_gravacao_registros_reserva:
-                    //       recebe_controle_reserva,
-                    //     processo_orcamento: "inserir_orcamento_apos_selecionado",
-                    //     valor_orcamento_apos_selecionado: registro_gerado_apos_selacao
-                    //   },
-                    //   success: function (retorno_orcamento) {
-                    //     debugger;
-
-                    //     console.log(retorno_orcamento);
-
-                    //     let select_nivel_orcamento = document.querySelector(
-                    //       "#nivel-orcamento"
-                    //     );
-
-                    //     select_nivel_orcamento.selectedIndex = 0;
-
-                    //     $("#descricao-nivel-orcamento").val("");
-
-                    //     busca_orcamentos();
-
-                    //     $("#corpo-mensagem-orcamento-cadastrado").html("Etapa gravada com sucesso");
-
-                    //     const mensagem = $("#exibi-mensagem-orcamento-cadastrado");
-
-                    //     mensagem.stop(true, true).show().css("opacity", 1); // Para animações pendentes
-                    //     mensagem.delay(50).fadeOut(4000); // Pequeno delay para garantir exibição antes do fade
-
-                    //     houveCliqueNaTabela = false;
-
-                    //     linhaSelecionada = 0;
-
-                    //     informacoes_orcamento_niveis.length = 0;
-
-                    //     resolve();
-                    //   },
-                    //   error: function (xhr, status, error) {
-                    //     $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
-                    //       "Falha ao gravar etapa:" + error
-                    //     );
-                    //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
-                    //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
-                    //   },
-                    // });
-
 
                     debugger;
 
@@ -7461,6 +7172,8 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                     console.log(recebe_maior_referencia_orcamento);
 
+                    await executaBuscarNivelServicoAnteriorEtapaSelecionado(referencia_orcamento);
+
                     if (recebe_referencia_servico_orcamento_reserva !== "") {
                       if (
                         recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva === 1 ||
@@ -7478,300 +7191,649 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
                         //   recebe_nivel_referencia_incrementado = recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva + 1;
                         // }
 
-                        await executaBuscaNivelOrcamento();
-                        await executaBuscaNivelOrcamentoReserva();
-                        await executarBuscaEtapa();
-                        await executaBuscaNivelEtapaOrcamentoReserva();
-                        await executarBuscaSubEtapa();
-                        await executarBuscaSubEtapaOrcamentoReserva();
+                        if (recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva >= 4) {
 
-                        console.log(recebe_referencia_nivel_orcamento);
+                          await executaBuscaNivelOrcamento();
+                          await executaBuscaNivelOrcamentoReserva();
+                          await executarBuscaEtapa();
+                          await executaBuscaNivelEtapaOrcamentoReserva();
+                          await executarBuscaSubEtapa();
+                          await executarBuscaSubEtapaOrcamentoReserva();
 
-                        console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
+                          console.log(recebe_referencia_nivel_orcamento);
 
-                        console.log(recebe_etapa_servico_orcamento);
+                          console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
 
-                        console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
+                          console.log(recebe_etapa_servico_orcamento);
 
-                        console.log(recebe_subetapa_servico_orcamento);
+                          console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
 
-                        console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
+                          console.log(recebe_subetapa_servico_orcamento);
 
-                        function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
-                          if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
+                          console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
 
-                          const partesBase = referenciaBase.split('.');
+                          function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
+                            if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
 
-                          const servicosFiltrados = arrayServicos.filter(item => {
-                            if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+                            const partesBase = referenciaBase.split('.');
 
-                            const partes = item.referencia_orcamento_reserva.split('.');
+                            const servicosFiltrados = arrayServicos.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
 
-                            if (partes.length !== 4) return false;
+                              const partes = item.referencia_orcamento_reserva.split('.');
 
-                            // 🔹 CÉLULA CONSTRUTIVA → "01"
-                            if (partesBase.length === 1) {
-                              return (
-                                partes[0] === partesBase[0] &&
-                                partes[1] === '000' &&
-                                partes[2] === '000'
-                              );
-                            }
+                              if (partes.length !== 4) return false;
 
-                            // 🔹 ETAPA → "01.001"
-                            if (partesBase.length === 2) {
-                              return (
-                                partes[0] === partesBase[0] &&
-                                partes[1] === partesBase[1] &&
-                                partes[2] === '000'
-                              );
-                            }
+                              // 🔹 CÉLULA CONSTRUTIVA → "01"
+                              if (partesBase.length === 1) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === '000' &&
+                                  partes[2] === '000'
+                                );
+                              }
 
-                            return false;
-                          });
+                              // 🔹 ETAPA → "01.001"
+                              if (partesBase.length === 2) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === partesBase[1] &&
+                                  partes[2] === '000'
+                                );
+                              }
 
-                          if (servicosFiltrados.length === 0) return null;
+                              return false;
+                            });
 
-                          // 🔹 Ordena pelo último nível (xxx)
-                          servicosFiltrados.sort((a, b) => {
-                            const numA = parseInt(a.referencia_orcamento_reserva.split('.')[3], 10);
-                            const numB = parseInt(b.referencia_orcamento_reserva.split('.')[3], 10);
-                            return numA - numB;
-                          });
+                            if (servicosFiltrados.length === 0) return null;
 
-                          const ultimoServico = servicosFiltrados[servicosFiltrados.length - 1];
+                            // 🔹 Ordena pelo último nível (xxx)
+                            servicosFiltrados.sort((a, b) => {
+                              const numA = parseInt(a.referencia_orcamento_reserva.split('.')[3], 10);
+                              const numB = parseInt(b.referencia_orcamento_reserva.split('.')[3], 10);
+                              return numA - numB;
+                            });
 
-                          return {
-                            nivel_orcamento_reserva: ultimoServico.nivel_orcamento_reserva,
-                            referencia_orcamento_reserva: ultimoServico.referencia_orcamento_reserva
-                          };
-                        }
+                            const ultimoServico = servicosFiltrados[servicosFiltrados.length - 1];
 
-
-                        // ----------------------------------------------
-                        // Função: encontra serviços posteriores (ou do mesmo ramo) para possível reajuste
-                        // ----------------------------------------------
-                        function encontrarServicosPosteriores(lista, ramoSelecionado) {
-                          function normalizarRamo(ramo) {
-                            let partes = ramo.split('.');
-                            while (partes.length < 3) partes.push('000');
-                            return partes.slice(0, 3).join('.');
+                            return {
+                              nivel_orcamento_reserva: ultimoServico.nivel_orcamento_reserva,
+                              referencia_orcamento_reserva: ultimoServico.referencia_orcamento_reserva
+                            };
                           }
 
-                          function referenciaParaNumero(ref) {
-                            // converte "02.001.001" -> "002001001" -> número para comparar
-                            return parseInt(ref.split('.').map(x => x.padStart(3, '0')).join(''), 10);
+
+                          // ----------------------------------------------
+                          // Função: encontra serviços posteriores (ou do mesmo ramo) para possível reajuste
+                          // ----------------------------------------------
+                          function encontrarServicosPosteriores(lista, ramoSelecionado) {
+                            function normalizarRamo(ramo) {
+                              let partes = ramo.split('.');
+                              while (partes.length < 3) partes.push('000');
+                              return partes.slice(0, 3).join('.');
+                            }
+
+                            function referenciaParaNumero(ref) {
+                              // converte "02.001.001" -> "002001001" -> número para comparar
+                              return parseInt(ref.split('.').map(x => x.padStart(3, '0')).join(''), 10);
+                            }
+
+                            const ramoBase = normalizarRamo(ramoSelecionado);
+                            const baseNum = referenciaParaNumero(ramoBase);
+
+                            return lista.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+                              const partes = item.referencia_orcamento_reserva.split('.');
+                              if (partes.length !== 4) return false; // queremos só serviços (4 blocos)
+                              const ref3Blocos = partes.slice(0, 3).join('.');
+                              const refNum = referenciaParaNumero(ref3Blocos);
+                              return refNum >= baseNum; // mesmo ramo ou posteriores
+                            });
                           }
 
-                          const ramoBase = normalizarRamo(ramoSelecionado);
-                          const baseNum = referenciaParaNumero(ramoBase);
+                          // usa as funções acima
+                          let resultado = obterInfoPorPrefixo(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+                          servicosPosteriores = encontrarServicosPosteriores(recebe_servicos_abaixo_selecionado, referencia_orcamento);
 
-                          return lista.filter(item => {
-                            if (typeof item.referencia_orcamento_reserva !== 'string') return false;
-                            const partes = item.referencia_orcamento_reserva.split('.');
-                            if (partes.length !== 4) return false; // queremos só serviços (4 blocos)
-                            const ref3Blocos = partes.slice(0, 3).join('.');
-                            const refNum = referenciaParaNumero(ref3Blocos);
-                            return refNum >= baseNum; // mesmo ramo ou posteriores
-                          });
-                        }
+                          ordenar_por_referencia_servicos_abaixo =
+                            servicosPosteriores.sort((a, b) => {
+                              const partesA = a.referencia_orcamento_reserva.split('.').map(Number);
+                              const partesB = b.referencia_orcamento_reserva.split('.').map(Number);
 
-                        // usa as funções acima
-                        let resultado = obterInfoPorPrefixo(recebe_servicos_abaixo_selecionado, referencia_orcamento);
-                        servicosPosteriores = encontrarServicosPosteriores(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+                              for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
+                                const valA = partesA[i] || 0;
+                                const valB = partesB[i] || 0;
+                                if (valA !== valB) return valA - valB;
+                              }
+                              return 0;
+                            });
 
-                        ordenar_por_referencia_servicos_abaixo =
-                          servicosPosteriores.sort((a, b) => {
-                            const partesA = a.referencia_orcamento_reserva.split('.').map(Number);
-                            const partesB = b.referencia_orcamento_reserva.split('.').map(Number);
+                          console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
 
-                            for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
-                              const valA = partesA[i] || 0;
-                              const valB = partesB[i] || 0;
-                              if (valA !== valB) return valA - valB;
+                          // console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
+
+                          let ultimoServicoNivel;
+
+
+                          // CASO ESPECIAL:
+                          // primeiro serviço da célula construtiva 01
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // // 🔒 CASO ESPECIAL:
+                          // // primeiro serviço da célula construtiva 01
+                          // if (
+                          //   referenciaNormalizada === '01' &&
+                          //   resultado === null
+                          // ) {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   // REGRA GERAL: continua nível global
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          // } else {
+                          //   // fallback: nenhum serviço existe ainda no sistema
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          // recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // /**
+                          //  * 1️⃣ PRIORIDADE ABSOLUTA
+                          //  * Já existe serviço no mesmo ramo (célula / etapa / subetapa)
+                          //  */
+                          // if (
+                          //   resultado &&
+                          //   Number.isFinite(Number(resultado.nivel_orcamento_reserva))
+                          // ) {
+                          //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          //   /**
+                          //    * 2️⃣ PRIMEIRO SERVIÇO DA CÉLULA 01
+                          //    */
+                          // } else if (referenciaNormalizada === '01') {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          //   /**
+                          //    * 3️⃣ NÃO existe serviço nesse ramo
+                          //    * continua pelo último serviço global
+                          //    */
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          //   /**
+                          //    * 4️⃣ FALLBACK
+                          //    */
+                          // } else {
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          if (resultado) {
+                            // existe serviço(s) na subetapa: usa o nível do último
+                            ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          } else {
+                            // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                            if (
+                              recebe_nivel_anterior_servico_etapa_selecionado &&
+                              Number.isFinite(
+                                Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                              )
+                            ) {
+                              // usa o nível da própria etapa selecionada
+                              ultimoServicoNivel = Number(
+                                recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                              );
+                            } else {
+                              // fallback mínimo e seguro (não deveria ocorrer)
+                              ultimoServicoNivel = 3; // para gerar o 4
                             }
-                            return 0;
-                          });
+                          }
 
-                        console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
-
-                        console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
-
-                        let ultimoServicoNivel;
+                          recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
 
 
-                        // CASO ESPECIAL:
-                        // primeiro serviço da célula construtiva 01
-                        // normaliza referência
-                        // const referenciaNormalizada =
-                        //   typeof referencia_orcamento === 'string'
-                        //     ? referencia_orcamento.trim().padStart(2, '0')
-                        //     : null;
 
-                        // // 🔒 CASO ESPECIAL:
-                        // // primeiro serviço da célula construtiva 01
-                        // if (
-                        //   referenciaNormalizada === '01' &&
-                        //   resultado === null
-                        // ) {
-                        //   ultimoServicoNivel = 3; // gera nível 4
+                          // let recebe_nivel_referencia_incrementado;
+                          // nível do novo serviço
+                          // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
 
-                        // } else if (
-                        //   recebe_referencia_servico_orcamento_reserva &&
-                        //   Number.isFinite(
-                        //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
-                        //   )
-                        // ) {
-                        //   // REGRA GERAL: continua nível global
-                        //   ultimoServicoNivel = Number(
-                        //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
-                        //   );
+                          console.log("Último serviço (subetapa):", resultado);
+                          console.log("Último serviço nível usado para cálculo:", ultimoServicoNivel);
+                          console.log("Novo nível incrementado:", recebe_nivel_orcamento_incrementado);
 
-                        // } else {
-                        //   // fallback: nenhum serviço existe ainda no sistema
-                        //   ultimoServicoNivel = 3;
-                        // }
+                          // -------------------------------
+                          // MONTA A NOVA REFERÊNCIA (CÉLULA CONSTRUTIVA)
+                          // -------------------------------
 
-                        // recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+                          prefixoAtual = referencia_orcamento;
 
-                        // normaliza referência
-                        const referenciaNormalizada =
-                          typeof referencia_orcamento === 'string'
-                            ? referencia_orcamento.trim().padStart(2, '0')
-                            : null;
+                          const referenciaAtual = referencia_orcamento || null; // ex: "01"
 
-                        /**
-                         * 1️⃣ PRIORIDADE ABSOLUTA
-                         * Já existe serviço no mesmo ramo (célula / etapa / subetapa)
-                         */
-                        if (
-                          resultado &&
-                          Number.isFinite(Number(resultado.nivel_orcamento_reserva))
-                        ) {
-                          ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+                          const grupoAtual = referenciaAtual;
 
-                          /**
-                           * 2️⃣ PRIMEIRO SERVIÇO DA CÉLULA 01
-                           */
-                        } else if (referenciaNormalizada === '01') {
-                          ultimoServicoNivel = 3; // gera nível 4
+                          let numeroServico = 1;
 
-                          /**
-                           * 3️⃣ NÃO existe serviço nesse ramo
-                           * continua pelo último serviço global
-                           */
-                        } else if (
-                          recebe_referencia_servico_orcamento_reserva &&
-                          Number.isFinite(
-                            Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
-                          )
-                        ) {
-                          ultimoServicoNivel = Number(
-                            recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
-                          );
+                          // Deve conter o ÚLTIMO SERVIÇO DIRETO DA CÉLULA (xx.000.000.xxx)
+                          const ultimaReferenciaServico = resultado?.referencia_orcamento_reserva ?? null;
 
-                          /**
-                           * 4️⃣ FALLBACK
-                           */
+                          if (ultimaReferenciaServico) {
+                            const partes = ultimaReferenciaServico.split('.');
+
+                            const pertenceCelulaConstrutiva =
+                              partes.length === 4 &&
+                              partes[0] === grupoAtual &&
+                              partes[1] === '000' &&
+                              partes[2] === '000'; // 🔥 serviço direto da célula
+
+                            if (pertenceCelulaConstrutiva) {
+                              const ultimoNumero = parseInt(partes[3], 10);
+                              if (!isNaN(ultimoNumero)) {
+                                numeroServico = ultimoNumero + 1;
+                              }
+                            }
+                          }
+
+                          // Não precisa de else:
+                          // se não existir serviço ainda → começa em 001
+
+                          codigoServico = `${grupoAtual}.000.000.${numeroServico
+                            .toString()
+                            .padStart(3, '0')}`;
+
+                          console.log("Nova referência do serviço:", codigoServico);
+
+
+                          // console.log("Nova referência gerada:", codigoServico);
+
+                          // Define o nível atual com base na célula construtiva
+                          // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
+                          // if (!nivelAtual) nivelAtual = "01";
+
+                          // // Pega a maior referência anterior (último serviço lançado)
+                          // let referenciaAnterior = recebe_maior_referencia_orcamento?.referencia_orcamento_reserva;
+                          // let nivelAnterior = null;
+                          // let referenciaAnteriorMesmaCelula = false;
+
+                          // if (referenciaAnterior) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4) {
+                          //     nivelAnterior = partes[0]; // extrai o nível
+                          //     referenciaAnteriorMesmaCelula = (nivelAnterior === nivelAtual);
+                          //   }
+                          // }
+
+                          // // Sempre fixos já que não tem etapa nem subetapa
+                          // let etapaAtual = '000';
+                          // let subetapaAtual = '000';
+
+                          // // Define o número do serviço
+                          // let numeroServico = 1;
+
+                          // if (referenciaAnteriorMesmaCelula) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4 && partes[0] === nivelAtual) {
+                          //     const ultimoNumero = parseInt(partes[3]);
+                          //     if (!isNaN(ultimoNumero)) {
+                          //       numeroServico = ultimoNumero + 1;
+                          //     }
+                          //   }
+                          // }
+
+                          // // Monta o código final do serviço
+                          // codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
+
+                          // Armazena o valor gerado (se necessário)
+                          // recebe_referencia_orcamento_valor_total = codigoServico;
+
                         } else {
-                          ultimoServicoNivel = 3;
-                        }
-
-                        recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
 
 
+                          await executaBuscaNivelOrcamento();
+                          await executaBuscaNivelOrcamentoReserva();
+                          await executarBuscaEtapa();
+                          await executaBuscaNivelEtapaOrcamentoReserva();
+                          await executarBuscaSubEtapa();
+                          await executarBuscaSubEtapaOrcamentoReserva();
 
-                        // let recebe_nivel_referencia_incrementado;
-                        // nível do novo serviço
-                        // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+                          console.log(recebe_referencia_nivel_orcamento);
 
-                        console.log("Último serviço (subetapa):", resultado);
-                        console.log("Último serviço nível usado para cálculo:", ultimoServicoNivel);
-                        console.log("Novo nível incrementado:", recebe_nivel_orcamento_incrementado);
+                          console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
 
-                        // -------------------------------
-                        // MONTA A NOVA REFERÊNCIA (CÉLULA CONSTRUTIVA)
-                        // -------------------------------
+                          console.log(recebe_etapa_servico_orcamento);
 
-                        prefixoAtual = referencia_orcamento;
+                          console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
 
-                        const referenciaAtual = referencia_orcamento || null; // ex: "01"
+                          console.log(recebe_subetapa_servico_orcamento);
 
-                        const grupoAtual = referenciaAtual;
+                          console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
 
-                        let numeroServico = 1;
+                          function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
+                            if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
 
-                        // Deve conter o ÚLTIMO SERVIÇO DIRETO DA CÉLULA (xx.000.000.xxx)
-                        const ultimaReferenciaServico = resultado?.referencia_orcamento_reserva ?? null;
+                            const partesBase = referenciaBase.split('.');
 
-                        if (ultimaReferenciaServico) {
-                          const partes = ultimaReferenciaServico.split('.');
+                            const servicosFiltrados = arrayServicos.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
 
-                          const pertenceCelulaConstrutiva =
-                            partes.length === 4 &&
-                            partes[0] === grupoAtual &&
-                            partes[1] === '000' &&
-                            partes[2] === '000'; // 🔥 serviço direto da célula
+                              const partes = item.referencia_orcamento_reserva.split('.');
 
-                          if (pertenceCelulaConstrutiva) {
-                            const ultimoNumero = parseInt(partes[3], 10);
-                            if (!isNaN(ultimoNumero)) {
-                              numeroServico = ultimoNumero + 1;
+                              if (partes.length !== 4) return false;
+
+                              // 🔹 CÉLULA CONSTRUTIVA → "01"
+                              if (partesBase.length === 1) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === '000' &&
+                                  partes[2] === '000'
+                                );
+                              }
+
+                              // 🔹 ETAPA → "01.001"
+                              if (partesBase.length === 2) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === partesBase[1] &&
+                                  partes[2] === '000'
+                                );
+                              }
+
+                              return false;
+                            });
+
+                            if (servicosFiltrados.length === 0) return null;
+
+                            // 🔹 Ordena pelo último nível (xxx)
+                            servicosFiltrados.sort((a, b) => {
+                              const numA = parseInt(a.referencia_orcamento_reserva.split('.')[3], 10);
+                              const numB = parseInt(b.referencia_orcamento_reserva.split('.')[3], 10);
+                              return numA - numB;
+                            });
+
+                            const ultimoServico = servicosFiltrados[servicosFiltrados.length - 1];
+
+                            return {
+                              nivel_orcamento_reserva: ultimoServico.nivel_orcamento_reserva,
+                              referencia_orcamento_reserva: ultimoServico.referencia_orcamento_reserva
+                            };
+                          }
+
+
+                          // ----------------------------------------------
+                          // Função: encontra serviços posteriores (ou do mesmo ramo) para possível reajuste
+                          // ----------------------------------------------
+                          function encontrarServicosPosteriores(lista, ramoSelecionado) {
+                            function normalizarRamo(ramo) {
+                              let partes = ramo.split('.');
+                              while (partes.length < 3) partes.push('000');
+                              return partes.slice(0, 3).join('.');
+                            }
+
+                            function referenciaParaNumero(ref) {
+                              // converte "02.001.001" -> "002001001" -> número para comparar
+                              return parseInt(ref.split('.').map(x => x.padStart(3, '0')).join(''), 10);
+                            }
+
+                            const ramoBase = normalizarRamo(ramoSelecionado);
+                            const baseNum = referenciaParaNumero(ramoBase);
+
+                            return lista.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+                              const partes = item.referencia_orcamento_reserva.split('.');
+                              if (partes.length !== 4) return false; // queremos só serviços (4 blocos)
+                              const ref3Blocos = partes.slice(0, 3).join('.');
+                              const refNum = referenciaParaNumero(ref3Blocos);
+                              return refNum >= baseNum; // mesmo ramo ou posteriores
+                            });
+                          }
+
+                          // usa as funções acima
+                          let resultado = obterInfoPorPrefixo(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+                          servicosPosteriores = encontrarServicosPosteriores(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+
+                          ordenar_por_referencia_servicos_abaixo =
+                            servicosPosteriores.sort((a, b) => {
+                              const partesA = a.referencia_orcamento_reserva.split('.').map(Number);
+                              const partesB = b.referencia_orcamento_reserva.split('.').map(Number);
+
+                              for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
+                                const valA = partesA[i] || 0;
+                                const valB = partesB[i] || 0;
+                                if (valA !== valB) return valA - valB;
+                              }
+                              return 0;
+                            });
+
+                          console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
+
+                          // console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
+
+                          let ultimoServicoNivel;
+
+
+                          // CASO ESPECIAL:
+                          // primeiro serviço da célula construtiva 01
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // // 🔒 CASO ESPECIAL:
+                          // // primeiro serviço da célula construtiva 01
+                          // if (
+                          //   referenciaNormalizada === '01' &&
+                          //   resultado === null
+                          // ) {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   // REGRA GERAL: continua nível global
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          // } else {
+                          //   // fallback: nenhum serviço existe ainda no sistema
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          // recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // /**
+                          //  * 1️⃣ PRIORIDADE ABSOLUTA
+                          //  * Já existe serviço no mesmo ramo (célula / etapa / subetapa)
+                          //  */
+                          // if (
+                          //   resultado &&
+                          //   Number.isFinite(Number(resultado.nivel_orcamento_reserva))
+                          // ) {
+                          //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          //   /**
+                          //    * 2️⃣ PRIMEIRO SERVIÇO DA CÉLULA 01
+                          //    */
+                          // } else if (referenciaNormalizada === '01') {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          //   /**
+                          //    * 3️⃣ NÃO existe serviço nesse ramo
+                          //    * continua pelo último serviço global
+                          //    */
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          //   /**
+                          //    * 4️⃣ FALLBACK
+                          //    */
+                          // } else {
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          if (resultado) {
+                            // existe serviço(s) na subetapa: usa o nível do último
+                            ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          } else {
+                            // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                            if (
+                              recebe_nivel_anterior_servico_etapa_selecionado &&
+                              Number.isFinite(
+                                Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                              )
+                            ) {
+                              // usa o nível da própria etapa selecionada
+                              ultimoServicoNivel = Number(
+                                recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                              );
+                            } else {
+                              // fallback mínimo e seguro (não deveria ocorrer)
+                              ultimoServicoNivel = 3; // para gerar o 4
                             }
                           }
+
+                          recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
+
+
+                          // let recebe_nivel_referencia_incrementado;
+                          // nível do novo serviço
+                          // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+
+                          console.log("Último serviço (subetapa):", resultado);
+                          console.log("Último serviço nível usado para cálculo:", ultimoServicoNivel);
+                          console.log("Novo nível incrementado:", recebe_nivel_orcamento_incrementado);
+
+                          // -------------------------------
+                          // MONTA A NOVA REFERÊNCIA (CÉLULA CONSTRUTIVA)
+                          // -------------------------------
+
+                          prefixoAtual = referencia_orcamento;
+
+                          const referenciaAtual = referencia_orcamento || null; // ex: "01"
+
+                          const grupoAtual = referenciaAtual;
+
+                          let numeroServico = 1;
+
+                          // Deve conter o ÚLTIMO SERVIÇO DIRETO DA CÉLULA (xx.000.000.xxx)
+                          const ultimaReferenciaServico = resultado?.referencia_orcamento_reserva ?? null;
+
+                          if (ultimaReferenciaServico) {
+                            const partes = ultimaReferenciaServico.split('.');
+
+                            const pertenceCelulaConstrutiva =
+                              partes.length === 4 &&
+                              partes[0] === grupoAtual &&
+                              partes[1] === '000' &&
+                              partes[2] === '000'; // 🔥 serviço direto da célula
+
+                            if (pertenceCelulaConstrutiva) {
+                              const ultimoNumero = parseInt(partes[3], 10);
+                              if (!isNaN(ultimoNumero)) {
+                                numeroServico = ultimoNumero + 1;
+                              }
+                            }
+                          }
+
+                          // Não precisa de else:
+                          // se não existir serviço ainda → começa em 001
+
+                          codigoServico = `${grupoAtual}.000.000.${numeroServico
+                            .toString()
+                            .padStart(3, '0')}`;
+
+                          console.log("Nova referência do serviço:", codigoServico);
+
+
+                          // console.log("Nova referência gerada:", codigoServico);
+
+                          // Define o nível atual com base na célula construtiva
+                          // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
+                          // if (!nivelAtual) nivelAtual = "01";
+
+                          // // Pega a maior referência anterior (último serviço lançado)
+                          // let referenciaAnterior = recebe_maior_referencia_orcamento?.referencia_orcamento_reserva;
+                          // let nivelAnterior = null;
+                          // let referenciaAnteriorMesmaCelula = false;
+
+                          // if (referenciaAnterior) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4) {
+                          //     nivelAnterior = partes[0]; // extrai o nível
+                          //     referenciaAnteriorMesmaCelula = (nivelAnterior === nivelAtual);
+                          //   }
+                          // }
+
+                          // // Sempre fixos já que não tem etapa nem subetapa
+                          // let etapaAtual = '000';
+                          // let subetapaAtual = '000';
+
+                          // // Define o número do serviço
+                          // let numeroServico = 1;
+
+                          // if (referenciaAnteriorMesmaCelula) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4 && partes[0] === nivelAtual) {
+                          //     const ultimoNumero = parseInt(partes[3]);
+                          //     if (!isNaN(ultimoNumero)) {
+                          //       numeroServico = ultimoNumero + 1;
+                          //     }
+                          //   }
+                          // }
+
+                          // // Monta o código final do serviço
+                          // codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
+
+                          // Armazena o valor gerado (se necessário)
+                          // recebe_referencia_orcamento_valor_total = codigoServico;
+
+
                         }
-
-                        // Não precisa de else:
-                        // se não existir serviço ainda → começa em 001
-
-                        codigoServico = `${grupoAtual}.000.000.${numeroServico
-                          .toString()
-                          .padStart(3, '0')}`;
-
-                        console.log("Nova referência do serviço:", codigoServico);
-
-
-                        // console.log("Nova referência gerada:", codigoServico);
-
-                        // Define o nível atual com base na célula construtiva
-                        // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
-                        // if (!nivelAtual) nivelAtual = "01";
-
-                        // // Pega a maior referência anterior (último serviço lançado)
-                        // let referenciaAnterior = recebe_maior_referencia_orcamento?.referencia_orcamento_reserva;
-                        // let nivelAnterior = null;
-                        // let referenciaAnteriorMesmaCelula = false;
-
-                        // if (referenciaAnterior) {
-                        //   const partes = referenciaAnterior.split('.');
-                        //   if (partes.length === 4) {
-                        //     nivelAnterior = partes[0]; // extrai o nível
-                        //     referenciaAnteriorMesmaCelula = (nivelAnterior === nivelAtual);
-                        //   }
-                        // }
-
-                        // // Sempre fixos já que não tem etapa nem subetapa
-                        // let etapaAtual = '000';
-                        // let subetapaAtual = '000';
-
-                        // // Define o número do serviço
-                        // let numeroServico = 1;
-
-                        // if (referenciaAnteriorMesmaCelula) {
-                        //   const partes = referenciaAnterior.split('.');
-                        //   if (partes.length === 4 && partes[0] === nivelAtual) {
-                        //     const ultimoNumero = parseInt(partes[3]);
-                        //     if (!isNaN(ultimoNumero)) {
-                        //       numeroServico = ultimoNumero + 1;
-                        //     }
-                        //   }
-                        // }
-
-                        // // Monta o código final do serviço
-                        // codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
-
-                        // Armazena o valor gerado (se necessário)
-                        // recebe_referencia_orcamento_valor_total = codigoServico;
                       }
                     }
 
@@ -8537,6 +8599,8 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                     console.log(recebe_maior_referencia_orcamento);
 
+                    await executaBuscarNivelServicoAnteriorEtapaSelecionado(referencia_orcamento);
+
                     if (recebe_referencia_servico_orcamento_reserva !== "") {
                       if (
                         recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva === 1 ||
@@ -8554,300 +8618,644 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
                         //   recebe_nivel_referencia_incrementado = recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva + 1;
                         // }
 
-                        await executaBuscaNivelOrcamento();
-                        await executaBuscaNivelOrcamentoReserva();
-                        await executarBuscaEtapa();
-                        await executaBuscaNivelEtapaOrcamentoReserva();
-                        await executarBuscaSubEtapa();
-                        await executarBuscaSubEtapaOrcamentoReserva();
+                        if (recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva >= 4) {
+                          await executaBuscaNivelOrcamento();
+                          await executaBuscaNivelOrcamentoReserva();
+                          await executarBuscaEtapa();
+                          await executaBuscaNivelEtapaOrcamentoReserva();
+                          await executarBuscaSubEtapa();
+                          await executarBuscaSubEtapaOrcamentoReserva();
 
-                        console.log(recebe_referencia_nivel_orcamento);
+                          console.log(recebe_referencia_nivel_orcamento);
 
-                        console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
+                          console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
 
-                        console.log(recebe_etapa_servico_orcamento);
+                          console.log(recebe_etapa_servico_orcamento);
 
-                        console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
+                          console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
 
-                        console.log(recebe_subetapa_servico_orcamento);
+                          console.log(recebe_subetapa_servico_orcamento);
 
-                        console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
+                          console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
 
-                        function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
-                          if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
+                          function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
+                            if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
 
-                          const partesBase = referenciaBase.split('.');
+                            const partesBase = referenciaBase.split('.');
 
-                          const servicosFiltrados = arrayServicos.filter(item => {
-                            if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+                            const servicosFiltrados = arrayServicos.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
 
-                            const partes = item.referencia_orcamento_reserva.split('.');
+                              const partes = item.referencia_orcamento_reserva.split('.');
 
-                            if (partes.length !== 4) return false;
+                              if (partes.length !== 4) return false;
 
-                            // 🔹 CÉLULA CONSTRUTIVA → "01"
-                            if (partesBase.length === 1) {
-                              return (
-                                partes[0] === partesBase[0] &&
-                                partes[1] === '000' &&
-                                partes[2] === '000'
-                              );
-                            }
+                              // 🔹 CÉLULA CONSTRUTIVA → "01"
+                              if (partesBase.length === 1) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === '000' &&
+                                  partes[2] === '000'
+                                );
+                              }
 
-                            // 🔹 ETAPA → "01.001"
-                            if (partesBase.length === 2) {
-                              return (
-                                partes[0] === partesBase[0] &&
-                                partes[1] === partesBase[1] &&
-                                partes[2] === '000'
-                              );
-                            }
+                              // 🔹 ETAPA → "01.001"
+                              if (partesBase.length === 2) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === partesBase[1] &&
+                                  partes[2] === '000'
+                                );
+                              }
 
-                            return false;
-                          });
+                              return false;
+                            });
 
-                          if (servicosFiltrados.length === 0) return null;
+                            if (servicosFiltrados.length === 0) return null;
 
-                          // 🔹 Ordena pelo último nível (xxx)
-                          servicosFiltrados.sort((a, b) => {
-                            const numA = parseInt(a.referencia_orcamento_reserva.split('.')[3], 10);
-                            const numB = parseInt(b.referencia_orcamento_reserva.split('.')[3], 10);
-                            return numA - numB;
-                          });
+                            // 🔹 Ordena pelo último nível (xxx)
+                            servicosFiltrados.sort((a, b) => {
+                              const numA = parseInt(a.referencia_orcamento_reserva.split('.')[3], 10);
+                              const numB = parseInt(b.referencia_orcamento_reserva.split('.')[3], 10);
+                              return numA - numB;
+                            });
 
-                          const ultimoServico = servicosFiltrados[servicosFiltrados.length - 1];
+                            const ultimoServico = servicosFiltrados[servicosFiltrados.length - 1];
 
-                          return {
-                            nivel_orcamento_reserva: ultimoServico.nivel_orcamento_reserva,
-                            referencia_orcamento_reserva: ultimoServico.referencia_orcamento_reserva
-                          };
-                        }
-
-
-                        // ----------------------------------------------
-                        // Função: encontra serviços posteriores (ou do mesmo ramo) para possível reajuste
-                        // ----------------------------------------------
-                        function encontrarServicosPosteriores(lista, ramoSelecionado) {
-                          function normalizarRamo(ramo) {
-                            let partes = ramo.split('.');
-                            while (partes.length < 3) partes.push('000');
-                            return partes.slice(0, 3).join('.');
+                            return {
+                              nivel_orcamento_reserva: ultimoServico.nivel_orcamento_reserva,
+                              referencia_orcamento_reserva: ultimoServico.referencia_orcamento_reserva
+                            };
                           }
 
-                          function referenciaParaNumero(ref) {
-                            // converte "02.001.001" -> "002001001" -> número para comparar
-                            return parseInt(ref.split('.').map(x => x.padStart(3, '0')).join(''), 10);
+
+                          // ----------------------------------------------
+                          // Função: encontra serviços posteriores (ou do mesmo ramo) para possível reajuste
+                          // ----------------------------------------------
+                          function encontrarServicosPosteriores(lista, ramoSelecionado) {
+                            function normalizarRamo(ramo) {
+                              let partes = ramo.split('.');
+                              while (partes.length < 3) partes.push('000');
+                              return partes.slice(0, 3).join('.');
+                            }
+
+                            function referenciaParaNumero(ref) {
+                              // converte "02.001.001" -> "002001001" -> número para comparar
+                              return parseInt(ref.split('.').map(x => x.padStart(3, '0')).join(''), 10);
+                            }
+
+                            const ramoBase = normalizarRamo(ramoSelecionado);
+                            const baseNum = referenciaParaNumero(ramoBase);
+
+                            return lista.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+                              const partes = item.referencia_orcamento_reserva.split('.');
+                              if (partes.length !== 4) return false; // queremos só serviços (4 blocos)
+                              const ref3Blocos = partes.slice(0, 3).join('.');
+                              const refNum = referenciaParaNumero(ref3Blocos);
+                              return refNum >= baseNum; // mesmo ramo ou posteriores
+                            });
                           }
 
-                          const ramoBase = normalizarRamo(ramoSelecionado);
-                          const baseNum = referenciaParaNumero(ramoBase);
+                          // usa as funções acima
+                          let resultado = obterInfoPorPrefixo(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+                          servicosPosteriores = encontrarServicosPosteriores(recebe_servicos_abaixo_selecionado, referencia_orcamento);
 
-                          return lista.filter(item => {
-                            if (typeof item.referencia_orcamento_reserva !== 'string') return false;
-                            const partes = item.referencia_orcamento_reserva.split('.');
-                            if (partes.length !== 4) return false; // queremos só serviços (4 blocos)
-                            const ref3Blocos = partes.slice(0, 3).join('.');
-                            const refNum = referenciaParaNumero(ref3Blocos);
-                            return refNum >= baseNum; // mesmo ramo ou posteriores
-                          });
-                        }
+                          ordenar_por_referencia_servicos_abaixo =
+                            servicosPosteriores.sort((a, b) => {
+                              const partesA = a.referencia_orcamento_reserva.split('.').map(Number);
+                              const partesB = b.referencia_orcamento_reserva.split('.').map(Number);
 
-                        // usa as funções acima
-                        let resultado = obterInfoPorPrefixo(recebe_servicos_abaixo_selecionado, referencia_orcamento);
-                        servicosPosteriores = encontrarServicosPosteriores(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+                              for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
+                                const valA = partesA[i] || 0;
+                                const valB = partesB[i] || 0;
+                                if (valA !== valB) return valA - valB;
+                              }
+                              return 0;
+                            });
 
-                        ordenar_por_referencia_servicos_abaixo =
-                          servicosPosteriores.sort((a, b) => {
-                            const partesA = a.referencia_orcamento_reserva.split('.').map(Number);
-                            const partesB = b.referencia_orcamento_reserva.split('.').map(Number);
+                          console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
 
-                            for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
-                              const valA = partesA[i] || 0;
-                              const valB = partesB[i] || 0;
-                              if (valA !== valB) return valA - valB;
+                          console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
+
+                          let ultimoServicoNivel;
+
+
+                          // CASO ESPECIAL:
+                          // primeiro serviço da célula construtiva 01
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // // 🔒 CASO ESPECIAL:
+                          // // primeiro serviço da célula construtiva 01
+                          // if (
+                          //   referenciaNormalizada === '01' &&
+                          //   resultado === null
+                          // ) {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   // REGRA GERAL: continua nível global
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          // } else {
+                          //   // fallback: nenhum serviço existe ainda no sistema
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          // recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // /**
+                          //  * 1️⃣ PRIORIDADE ABSOLUTA
+                          //  * Já existe serviço no mesmo ramo (célula / etapa / subetapa)
+                          //  */
+                          // if (
+                          //   resultado &&
+                          //   Number.isFinite(Number(resultado.nivel_orcamento_reserva))
+                          // ) {
+                          //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          //   /**
+                          //    * 2️⃣ PRIMEIRO SERVIÇO DA CÉLULA 01
+                          //    */
+                          // } else if (referenciaNormalizada === '01') {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          //   /**
+                          //    * 3️⃣ NÃO existe serviço nesse ramo
+                          //    * continua pelo último serviço global
+                          //    */
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          //   /**
+                          //    * 4️⃣ FALLBACK
+                          //    */
+                          // } else {
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          if (resultado) {
+                            // existe serviço(s) na subetapa: usa o nível do último
+                            ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          } else {
+                            // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                            if (
+                              recebe_nivel_anterior_servico_etapa_selecionado &&
+                              Number.isFinite(
+                                Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                              )
+                            ) {
+                              // usa o nível da própria etapa selecionada
+                              ultimoServicoNivel = Number(
+                                recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                              );
+                            } else {
+                              // fallback mínimo e seguro (não deveria ocorrer)
+                              ultimoServicoNivel = 3; // para gerar o 4
                             }
-                            return 0;
-                          });
+                          }
 
-                        console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
-
-                        console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
-
-                        let ultimoServicoNivel;
+                          recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
 
 
-                        // CASO ESPECIAL:
-                        // primeiro serviço da célula construtiva 01
-                        // normaliza referência
-                        // const referenciaNormalizada =
-                        //   typeof referencia_orcamento === 'string'
-                        //     ? referencia_orcamento.trim().padStart(2, '0')
-                        //     : null;
 
-                        // // 🔒 CASO ESPECIAL:
-                        // // primeiro serviço da célula construtiva 01
-                        // if (
-                        //   referenciaNormalizada === '01' &&
-                        //   resultado === null
-                        // ) {
-                        //   ultimoServicoNivel = 3; // gera nível 4
+                          // let recebe_nivel_referencia_incrementado;
+                          // nível do novo serviço
+                          // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
 
-                        // } else if (
-                        //   recebe_referencia_servico_orcamento_reserva &&
-                        //   Number.isFinite(
-                        //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
-                        //   )
-                        // ) {
-                        //   // REGRA GERAL: continua nível global
-                        //   ultimoServicoNivel = Number(
-                        //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
-                        //   );
+                          console.log("Último serviço (subetapa):", resultado);
+                          console.log("Último serviço nível usado para cálculo:", ultimoServicoNivel);
+                          console.log("Novo nível incrementado:", recebe_nivel_orcamento_incrementado);
 
-                        // } else {
-                        //   // fallback: nenhum serviço existe ainda no sistema
-                        //   ultimoServicoNivel = 3;
-                        // }
+                          // -------------------------------
+                          // MONTA A NOVA REFERÊNCIA (CÉLULA CONSTRUTIVA)
+                          // -------------------------------
 
-                        // recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+                          prefixoAtual = referencia_orcamento;
 
-                        // normaliza referência
-                        const referenciaNormalizada =
-                          typeof referencia_orcamento === 'string'
-                            ? referencia_orcamento.trim().padStart(2, '0')
-                            : null;
+                          const referenciaAtual = referencia_orcamento || null; // ex: "01"
 
-                        /**
-                         * 1️⃣ PRIORIDADE ABSOLUTA
-                         * Já existe serviço no mesmo ramo (célula / etapa / subetapa)
-                         */
-                        if (
-                          resultado &&
-                          Number.isFinite(Number(resultado.nivel_orcamento_reserva))
-                        ) {
-                          ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+                          const grupoAtual = referenciaAtual;
 
-                          /**
-                           * 2️⃣ PRIMEIRO SERVIÇO DA CÉLULA 01
-                           */
-                        } else if (referenciaNormalizada === '01') {
-                          ultimoServicoNivel = 3; // gera nível 4
+                          let numeroServico = 1;
 
-                          /**
-                           * 3️⃣ NÃO existe serviço nesse ramo
-                           * continua pelo último serviço global
-                           */
-                        } else if (
-                          recebe_referencia_servico_orcamento_reserva &&
-                          Number.isFinite(
-                            Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
-                          )
-                        ) {
-                          ultimoServicoNivel = Number(
-                            recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
-                          );
+                          // Deve conter o ÚLTIMO SERVIÇO DIRETO DA CÉLULA (xx.000.000.xxx)
+                          const ultimaReferenciaServico = resultado?.referencia_orcamento_reserva ?? null;
 
-                          /**
-                           * 4️⃣ FALLBACK
-                           */
+                          if (ultimaReferenciaServico) {
+                            const partes = ultimaReferenciaServico.split('.');
+
+                            const pertenceCelulaConstrutiva =
+                              partes.length === 4 &&
+                              partes[0] === grupoAtual &&
+                              partes[1] === '000' &&
+                              partes[2] === '000'; // 🔥 serviço direto da célula
+
+                            if (pertenceCelulaConstrutiva) {
+                              const ultimoNumero = parseInt(partes[3], 10);
+                              if (!isNaN(ultimoNumero)) {
+                                numeroServico = ultimoNumero + 1;
+                              }
+                            }
+                          }
+
+                          // Não precisa de else:
+                          // se não existir serviço ainda → começa em 001
+
+                          codigoServico = `${grupoAtual}.000.000.${numeroServico
+                            .toString()
+                            .padStart(3, '0')}`;
+
+                          console.log("Nova referência do serviço:", codigoServico);
+
+
+                          // console.log("Nova referência gerada:", codigoServico);
+
+                          // Define o nível atual com base na célula construtiva
+                          // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
+                          // if (!nivelAtual) nivelAtual = "01";
+
+                          // // Pega a maior referência anterior (último serviço lançado)
+                          // let referenciaAnterior = recebe_maior_referencia_orcamento?.referencia_orcamento_reserva;
+                          // let nivelAnterior = null;
+                          // let referenciaAnteriorMesmaCelula = false;
+
+                          // if (referenciaAnterior) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4) {
+                          //     nivelAnterior = partes[0]; // extrai o nível
+                          //     referenciaAnteriorMesmaCelula = (nivelAnterior === nivelAtual);
+                          //   }
+                          // }
+
+                          // // Sempre fixos já que não tem etapa nem subetapa
+                          // let etapaAtual = '000';
+                          // let subetapaAtual = '000';
+
+                          // // Define o número do serviço
+                          // let numeroServico = 1;
+
+                          // if (referenciaAnteriorMesmaCelula) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4 && partes[0] === nivelAtual) {
+                          //     const ultimoNumero = parseInt(partes[3]);
+                          //     if (!isNaN(ultimoNumero)) {
+                          //       numeroServico = ultimoNumero + 1;
+                          //     }
+                          //   }
+                          // }
+
+                          // // Monta o código final do serviço
+                          // codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
+
+                          // Armazena o valor gerado (se necessário)
+                          // recebe_referencia_orcamento_valor_total = codigoServico;
                         } else {
-                          ultimoServicoNivel = 3;
-                        }
+                          await executaBuscaNivelOrcamento();
+                          await executaBuscaNivelOrcamentoReserva();
+                          await executarBuscaEtapa();
+                          await executaBuscaNivelEtapaOrcamentoReserva();
+                          await executarBuscaSubEtapa();
+                          await executarBuscaSubEtapaOrcamentoReserva();
 
-                        recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+                          console.log(recebe_referencia_nivel_orcamento);
+
+                          console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
+
+                          console.log(recebe_etapa_servico_orcamento);
+
+                          console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
+
+                          console.log(recebe_subetapa_servico_orcamento);
+
+                          console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
+
+                          function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
+                            if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
+
+                            const partesBase = referenciaBase.split('.');
+
+                            const servicosFiltrados = arrayServicos.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+
+                              const partes = item.referencia_orcamento_reserva.split('.');
+
+                              if (partes.length !== 4) return false;
+
+                              // 🔹 CÉLULA CONSTRUTIVA → "01"
+                              if (partesBase.length === 1) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === '000' &&
+                                  partes[2] === '000'
+                                );
+                              }
+
+                              // 🔹 ETAPA → "01.001"
+                              if (partesBase.length === 2) {
+                                return (
+                                  partes[0] === partesBase[0] &&
+                                  partes[1] === partesBase[1] &&
+                                  partes[2] === '000'
+                                );
+                              }
+
+                              return false;
+                            });
+
+                            if (servicosFiltrados.length === 0) return null;
+
+                            // 🔹 Ordena pelo último nível (xxx)
+                            servicosFiltrados.sort((a, b) => {
+                              const numA = parseInt(a.referencia_orcamento_reserva.split('.')[3], 10);
+                              const numB = parseInt(b.referencia_orcamento_reserva.split('.')[3], 10);
+                              return numA - numB;
+                            });
+
+                            const ultimoServico = servicosFiltrados[servicosFiltrados.length - 1];
+
+                            return {
+                              nivel_orcamento_reserva: ultimoServico.nivel_orcamento_reserva,
+                              referencia_orcamento_reserva: ultimoServico.referencia_orcamento_reserva
+                            };
+                          }
 
 
+                          // ----------------------------------------------
+                          // Função: encontra serviços posteriores (ou do mesmo ramo) para possível reajuste
+                          // ----------------------------------------------
+                          function encontrarServicosPosteriores(lista, ramoSelecionado) {
+                            function normalizarRamo(ramo) {
+                              let partes = ramo.split('.');
+                              while (partes.length < 3) partes.push('000');
+                              return partes.slice(0, 3).join('.');
+                            }
 
-                        // let recebe_nivel_referencia_incrementado;
-                        // nível do novo serviço
-                        // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+                            function referenciaParaNumero(ref) {
+                              // converte "02.001.001" -> "002001001" -> número para comparar
+                              return parseInt(ref.split('.').map(x => x.padStart(3, '0')).join(''), 10);
+                            }
 
-                        console.log("Último serviço (subetapa):", resultado);
-                        console.log("Último serviço nível usado para cálculo:", ultimoServicoNivel);
-                        console.log("Novo nível incrementado:", recebe_nivel_orcamento_incrementado);
+                            const ramoBase = normalizarRamo(ramoSelecionado);
+                            const baseNum = referenciaParaNumero(ramoBase);
 
-                        // -------------------------------
-                        // MONTA A NOVA REFERÊNCIA (CÉLULA CONSTRUTIVA)
-                        // -------------------------------
+                            return lista.filter(item => {
+                              if (typeof item.referencia_orcamento_reserva !== 'string') return false;
+                              const partes = item.referencia_orcamento_reserva.split('.');
+                              if (partes.length !== 4) return false; // queremos só serviços (4 blocos)
+                              const ref3Blocos = partes.slice(0, 3).join('.');
+                              const refNum = referenciaParaNumero(ref3Blocos);
+                              return refNum >= baseNum; // mesmo ramo ou posteriores
+                            });
+                          }
 
-                        prefixoAtual = referencia_orcamento;
+                          // usa as funções acima
+                          let resultado = obterInfoPorPrefixo(recebe_servicos_abaixo_selecionado, referencia_orcamento);
+                          servicosPosteriores = encontrarServicosPosteriores(recebe_servicos_abaixo_selecionado, referencia_orcamento);
 
-                        const referenciaAtual = referencia_orcamento || null; // ex: "01"
+                          ordenar_por_referencia_servicos_abaixo =
+                            servicosPosteriores.sort((a, b) => {
+                              const partesA = a.referencia_orcamento_reserva.split('.').map(Number);
+                              const partesB = b.referencia_orcamento_reserva.split('.').map(Number);
 
-                        const grupoAtual = referenciaAtual;
+                              for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
+                                const valA = partesA[i] || 0;
+                                const valB = partesB[i] || 0;
+                                if (valA !== valB) return valA - valB;
+                              }
+                              return 0;
+                            });
 
-                        let numeroServico = 1;
+                          console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
 
-                        // Deve conter o ÚLTIMO SERVIÇO DIRETO DA CÉLULA (xx.000.000.xxx)
-                        const ultimaReferenciaServico = resultado?.referencia_orcamento_reserva ?? null;
+                          console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
 
-                        if (ultimaReferenciaServico) {
-                          const partes = ultimaReferenciaServico.split('.');
+                          let ultimoServicoNivel;
 
-                          const pertenceCelulaConstrutiva =
-                            partes.length === 4 &&
-                            partes[0] === grupoAtual &&
-                            partes[1] === '000' &&
-                            partes[2] === '000'; // 🔥 serviço direto da célula
 
-                          if (pertenceCelulaConstrutiva) {
-                            const ultimoNumero = parseInt(partes[3], 10);
-                            if (!isNaN(ultimoNumero)) {
-                              numeroServico = ultimoNumero + 1;
+                          // CASO ESPECIAL:
+                          // primeiro serviço da célula construtiva 01
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // // 🔒 CASO ESPECIAL:
+                          // // primeiro serviço da célula construtiva 01
+                          // if (
+                          //   referenciaNormalizada === '01' &&
+                          //   resultado === null
+                          // ) {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   // REGRA GERAL: continua nível global
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          // } else {
+                          //   // fallback: nenhum serviço existe ainda no sistema
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          // recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
+                          // normaliza referência
+                          // const referenciaNormalizada =
+                          //   typeof referencia_orcamento === 'string'
+                          //     ? referencia_orcamento.trim().padStart(2, '0')
+                          //     : null;
+
+                          // /**
+                          //  * 1️⃣ PRIORIDADE ABSOLUTA
+                          //  * Já existe serviço no mesmo ramo (célula / etapa / subetapa)
+                          //  */
+                          // if (
+                          //   resultado &&
+                          //   Number.isFinite(Number(resultado.nivel_orcamento_reserva))
+                          // ) {
+                          //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          //   /**
+                          //    * 2️⃣ PRIMEIRO SERVIÇO DA CÉLULA 01
+                          //    */
+                          // } else if (referenciaNormalizada === '01') {
+                          //   ultimoServicoNivel = 3; // gera nível 4
+
+                          //   /**
+                          //    * 3️⃣ NÃO existe serviço nesse ramo
+                          //    * continua pelo último serviço global
+                          //    */
+                          // } else if (
+                          //   recebe_referencia_servico_orcamento_reserva &&
+                          //   Number.isFinite(
+                          //     Number(recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva)
+                          //   )
+                          // ) {
+                          //   ultimoServicoNivel = Number(
+                          //     recebe_referencia_servico_orcamento_reserva.nivel_orcamento_reserva
+                          //   );
+
+                          //   /**
+                          //    * 4️⃣ FALLBACK
+                          //    */
+                          // } else {
+                          //   ultimoServicoNivel = 3;
+                          // }
+
+                          if (resultado) {
+                            // existe serviço(s) na subetapa: usa o nível do último
+                            ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                          } else {
+                            // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                            if (
+                              recebe_nivel_anterior_servico_etapa_selecionado &&
+                              Number.isFinite(
+                                Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                              )
+                            ) {
+                              // usa o nível da própria etapa selecionada
+                              ultimoServicoNivel = Number(
+                                recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                              );
+                            } else {
+                              // fallback mínimo e seguro (não deveria ocorrer)
+                              ultimoServicoNivel = 3; // para gerar o 4
                             }
                           }
+
+                          recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
+
+
+                          // let recebe_nivel_referencia_incrementado;
+                          // nível do novo serviço
+                          // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+
+                          console.log("Último serviço (subetapa):", resultado);
+                          console.log("Último serviço nível usado para cálculo:", ultimoServicoNivel);
+                          console.log("Novo nível incrementado:", recebe_nivel_orcamento_incrementado);
+
+                          // -------------------------------
+                          // MONTA A NOVA REFERÊNCIA (CÉLULA CONSTRUTIVA)
+                          // -------------------------------
+
+                          prefixoAtual = referencia_orcamento;
+
+                          const referenciaAtual = referencia_orcamento || null; // ex: "01"
+
+                          const grupoAtual = referenciaAtual;
+
+                          let numeroServico = 1;
+
+                          // Deve conter o ÚLTIMO SERVIÇO DIRETO DA CÉLULA (xx.000.000.xxx)
+                          const ultimaReferenciaServico = resultado?.referencia_orcamento_reserva ?? null;
+
+                          if (ultimaReferenciaServico) {
+                            const partes = ultimaReferenciaServico.split('.');
+
+                            const pertenceCelulaConstrutiva =
+                              partes.length === 4 &&
+                              partes[0] === grupoAtual &&
+                              partes[1] === '000' &&
+                              partes[2] === '000'; // 🔥 serviço direto da célula
+
+                            if (pertenceCelulaConstrutiva) {
+                              const ultimoNumero = parseInt(partes[3], 10);
+                              if (!isNaN(ultimoNumero)) {
+                                numeroServico = ultimoNumero + 1;
+                              }
+                            }
+                          }
+
+                          // Não precisa de else:
+                          // se não existir serviço ainda → começa em 001
+
+                          codigoServico = `${grupoAtual}.000.000.${numeroServico
+                            .toString()
+                            .padStart(3, '0')}`;
+
+                          console.log("Nova referência do serviço:", codigoServico);
+
+
+                          // console.log("Nova referência gerada:", codigoServico);
+
+                          // Define o nível atual com base na célula construtiva
+                          // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
+                          // if (!nivelAtual) nivelAtual = "01";
+
+                          // // Pega a maior referência anterior (último serviço lançado)
+                          // let referenciaAnterior = recebe_maior_referencia_orcamento?.referencia_orcamento_reserva;
+                          // let nivelAnterior = null;
+                          // let referenciaAnteriorMesmaCelula = false;
+
+                          // if (referenciaAnterior) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4) {
+                          //     nivelAnterior = partes[0]; // extrai o nível
+                          //     referenciaAnteriorMesmaCelula = (nivelAnterior === nivelAtual);
+                          //   }
+                          // }
+
+                          // // Sempre fixos já que não tem etapa nem subetapa
+                          // let etapaAtual = '000';
+                          // let subetapaAtual = '000';
+
+                          // // Define o número do serviço
+                          // let numeroServico = 1;
+
+                          // if (referenciaAnteriorMesmaCelula) {
+                          //   const partes = referenciaAnterior.split('.');
+                          //   if (partes.length === 4 && partes[0] === nivelAtual) {
+                          //     const ultimoNumero = parseInt(partes[3]);
+                          //     if (!isNaN(ultimoNumero)) {
+                          //       numeroServico = ultimoNumero + 1;
+                          //     }
+                          //   }
+                          // }
+
+                          // // Monta o código final do serviço
+                          // codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
+
+                          // Armazena o valor gerado (se necessário)
+                          // recebe_referencia_orcamento_valor_total = codigoServico;
                         }
 
-                        // Não precisa de else:
-                        // se não existir serviço ainda → começa em 001
-
-                        codigoServico = `${grupoAtual}.000.000.${numeroServico
-                          .toString()
-                          .padStart(3, '0')}`;
-
-                        console.log("Nova referência do serviço:", codigoServico);
-
-
-                        // console.log("Nova referência gerada:", codigoServico);
-
-                        // Define o nível atual com base na célula construtiva
-                        // let nivelAtual = recebe_referencia_nivel_celula_construtiva_orcamento_reserva;
-                        // if (!nivelAtual) nivelAtual = "01";
-
-                        // // Pega a maior referência anterior (último serviço lançado)
-                        // let referenciaAnterior = recebe_maior_referencia_orcamento?.referencia_orcamento_reserva;
-                        // let nivelAnterior = null;
-                        // let referenciaAnteriorMesmaCelula = false;
-
-                        // if (referenciaAnterior) {
-                        //   const partes = referenciaAnterior.split('.');
-                        //   if (partes.length === 4) {
-                        //     nivelAnterior = partes[0]; // extrai o nível
-                        //     referenciaAnteriorMesmaCelula = (nivelAnterior === nivelAtual);
-                        //   }
-                        // }
-
-                        // // Sempre fixos já que não tem etapa nem subetapa
-                        // let etapaAtual = '000';
-                        // let subetapaAtual = '000';
-
-                        // // Define o número do serviço
-                        // let numeroServico = 1;
-
-                        // if (referenciaAnteriorMesmaCelula) {
-                        //   const partes = referenciaAnterior.split('.');
-                        //   if (partes.length === 4 && partes[0] === nivelAtual) {
-                        //     const ultimoNumero = parseInt(partes[3]);
-                        //     if (!isNaN(ultimoNumero)) {
-                        //       numeroServico = ultimoNumero + 1;
-                        //     }
-                        //   }
-                        // }
-
-                        // // Monta o código final do serviço
-                        // codigoServico = `${nivelAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico.toString().padStart(3, '0')}`;
-
-                        // Armazena o valor gerado (se necessário)
-                        // recebe_referencia_orcamento_valor_total = codigoServico;
                       }
                     }
                     else {
