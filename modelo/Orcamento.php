@@ -2545,10 +2545,10 @@ ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva;
             // $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             // return $resultado;
-
             $recebe_registro_selecionado = $this->getRegistros_Copiados_Recortados();
+            if ($this->getGravacao_Registros_Reserva()) {
 
-            $sql = "
+                $sql = "
 SELECT *
 FROM orcamento_reserva AS o
 WHERE 
@@ -2560,13 +2560,38 @@ WHERE
 ORDER BY o.codigo_orcamento_reserva ASC
 ";
 
-            $stmt = Conexao::Obtem()->prepare($sql);
-            $stmt->bindValue(":recebe_codigo_obra", $recebe_registro_selecionado["codigo_obra"]);
-            $stmt->bindValue(":recebe_nome_unidade", $recebe_registro_selecionado["nome_unidade_construtiva"]);
-            $stmt->bindValue(":referencia_base", $recebe_registro_selecionado["referencia_orcamento"]);
-            $stmt->execute();
+                $stmt = Conexao::Obtem()->prepare($sql);
+                $stmt->bindValue(":recebe_codigo_obra", $recebe_registro_selecionado["codigo_obra"]);
+                $stmt->bindValue(":recebe_nome_unidade", $recebe_registro_selecionado["nome_unidade_construtiva"]);
+                $stmt->bindValue(":referencia_base", $recebe_registro_selecionado["referencia_orcamento"]);
+                $stmt->execute();
 
-            $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            } else {
+
+                $sql = "
+SELECT *
+FROM orcamento AS o
+WHERE 
+    o.codigo_obra = :recebe_codigo_obra
+    AND o.nome_unidade_construtiva_orcamento = :recebe_nome_unidade
+    AND o.nivel_orcamento >= 4
+    AND o.referencia_orcamento > :referencia_base
+    AND o.referencia_orcamento < '20.'
+ORDER BY o.codigo_orcamento ASC
+";
+
+
+                $stmt = Conexao::Obtem()->prepare($sql);
+                $stmt->bindValue(":recebe_codigo_obra", $recebe_registro_selecionado["codigo_obra"]);
+                $stmt->bindValue(":recebe_nome_unidade", $recebe_registro_selecionado["nome_unidade_construtiva"]);
+                $stmt->bindValue(":referencia_base", $recebe_registro_selecionado["referencia_orcamento"]);
+                $stmt->execute();
+
+                $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            }
+
+
 
             return $resultado;
         } catch (PDOException $e) {

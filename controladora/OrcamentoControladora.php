@@ -312,8 +312,9 @@ class OrcamentoControladora
         return $this->orcamento->cadastrarOrcamentosRecortados();
     }
 
-    public function buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado($recebe_valores_recortados_orcamento)
+    public function buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado(bool $recebe_controle_registro_reserva,  $recebe_valores_recortados_orcamento)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_controle_registro_reserva);
         $this->orcamento->setRegistros_Copiados_Recortados($recebe_valores_recortados_orcamento);
         return $this->orcamento->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado();
     }

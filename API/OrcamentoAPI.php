@@ -354,8 +354,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else if ($processo_orcamento === "buscar_apenas_servicos_abaixo_do_registro_selecionado") {
         $valores_busca_apenas_servicos_abaixo_do_registro_selecionado = $_POST["valores_registros_filhos_abaixo_do_selecioando_reorganizar_orcamento"];
 
+        $recebe_controle_registro_reserva = $_POST["valor_controle_registro_reserva"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
         $resultado_busca_apenas_servicos_abaixo_do_registro_selecionado =
-            $orcamento_controladora->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado($valores_busca_apenas_servicos_abaixo_do_registro_selecionado);
+            $orcamento_controladora->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado($recebe_booleano_controle_registro_reserva,
+            $valores_busca_apenas_servicos_abaixo_do_registro_selecionado);
         echo json_encode($resultado_busca_apenas_servicos_abaixo_do_registro_selecionado);
     } else if ($processo_orcamento === "inserir_orcamentos_colados") {
         $valores_orcamentos_colados = $_POST["valores_copiados_para_salvar"];
