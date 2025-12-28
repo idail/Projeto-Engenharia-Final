@@ -638,8 +638,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else if ($processo_orcamento === "buscar_nivel_servico_anterior_etapa_selecionado") {
         $recebe_referencia_orcamento = $_GET["valor_referencia_orcamento"];
         $recebe_nome_unidade_construtiva_orcamento = $_GET["valor_nome_unidade_construtiva_orcamento"];
+
+        $recebe_controle_registro_reserva = $_GET["valor_controle_registro_reserva"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
         $resultado_busca_nivel_servico_anterior_etapa_selecionado =
-            $orcamento_controladora->buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento);
+            $orcamento_controladora->buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_booleano_controle_registro_reserva,$recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento);
         echo json_encode($resultado_busca_nivel_servico_anterior_etapa_selecionado);
     } else if ($processo_orcamento === "buscar_maior_servico_apos_etapa_selecionado") {
         $recebe_referencia_orcamento = $_GET["valor_referencia_orcamento"];

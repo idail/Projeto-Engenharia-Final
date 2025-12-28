@@ -2668,15 +2668,53 @@ ORDER BY o.codigo_orcamento ASC
     public function buscarNivelServicoAnteriorEtapaSelecionadoOrcamento()
     {
         try {
-            $instrucao_busca_nivel_servico_anterior_etapa_selecionado_orcamento =
-                "SELECT nivel_orcamento_reserva FROM orcamento_reserva WHERE referencia_orcamento_reserva < :recebe_referencia_orcamento 
+            if ($this->getGravacao_Registros_Reserva()) {
+                $instrucao_busca_nivel_servico_anterior_etapa_selecionado_orcamento =
+                    "SELECT nivel_orcamento_reserva FROM orcamento_reserva WHERE referencia_orcamento_reserva < :recebe_referencia_orcamento 
             AND LENGTH(referencia_orcamento_reserva) - LENGTH(REPLACE(referencia_orcamento_reserva, '.', '')) = 3 and 
             nome_unidade_construtiva_orcamento_reserva = :recebe_nome_unidade_construtiva_orcamento_reserva ORDER BY referencia_orcamento_reserva DESC LIMIT 1";
-            $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento = Conexao::Obtem()->prepare($instrucao_busca_nivel_servico_anterior_etapa_selecionado_orcamento);
-            $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->bindValue(":recebe_referencia_orcamento", $this->getReferencia_Orcamento());
-            $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->bindValue(":recebe_nome_unidade_construtiva_orcamento_reserva", $this->getNome_Unidade_Construtiva_Orcamento());
-            $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->execute();
-            $resultado_busca_nivel_servico_anterior_etapa_selecionado_orcamento = $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->fetch(PDO::FETCH_ASSOC);
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento = Conexao::Obtem()->prepare($instrucao_busca_nivel_servico_anterior_etapa_selecionado_orcamento);
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->bindValue(":recebe_referencia_orcamento", $this->getReferencia_Orcamento());
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->bindValue(":recebe_nome_unidade_construtiva_orcamento_reserva", $this->getNome_Unidade_Construtiva_Orcamento());
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->execute();
+                $resultado_busca_nivel_servico_anterior_etapa_selecionado_orcamento = $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->fetch(PDO::FETCH_ASSOC);
+            } else {
+                $instrucao_busca_nivel_servico_anterior_etapa_selecionado_orcamento = "
+    SELECT nivel_orcamento
+    FROM orcamento
+    WHERE referencia_orcamento < :recebe_referencia_orcamento
+      AND (
+            LENGTH(referencia_orcamento) 
+            - LENGTH(REPLACE(referencia_orcamento, '.', ''))
+          ) = 3
+      AND nome_unidade_construtiva_orcamento = :recebe_nome_unidade_construtiva_orcamento
+    ORDER BY referencia_orcamento DESC
+    LIMIT 1
+";
+
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento =
+                    Conexao::Obtem()->prepare(
+                        $instrucao_busca_nivel_servico_anterior_etapa_selecionado_orcamento
+                    );
+
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento
+                    ->bindValue(
+                        ":recebe_referencia_orcamento",
+                        $this->getReferencia_Orcamento()
+                    );
+
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento
+                    ->bindValue(
+                        ":recebe_nome_unidade_construtiva_orcamento",
+                        $this->getNome_Unidade_Construtiva_Orcamento()
+                    );
+
+                $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento->execute();
+
+                $resultado_busca_nivel_servico_anterior_etapa_selecionado_orcamento =
+                    $comando_busca_nivel_servico_anterior_etapa_selecionado_orcamento
+                    ->fetch(PDO::FETCH_ASSOC);
+            }
             return $resultado_busca_nivel_servico_anterior_etapa_selecionado_orcamento;
         } catch (PDOException $e) {
             return $e->getMessage();
@@ -3262,16 +3300,43 @@ ORDER BY o.codigo_orcamento ASC
     public function buscarRegistrosFilhosSubEtapaOrcamentoSelecionado()
     {
         try {
-            $instrucao_busca_registros_filhos_orcamento_selecionado =
-                "SELECT *, 'orcamento' AS origem
-                FROM orcamento
-                WHERE nivel_orcamento = 3
-                AND nome_unidade_construtiva_orcamento = :recebe_nome_unidade_construtiva_orcamento
-                AND referencia_orcamento LIKE CONCAT(
-                        SUBSTRING_INDEX(:recebe_referencia_orcamento, '.', 2), '.%'
-                    )
-                AND referencia_orcamento != :recebe_referencia_orcamento;
-                ";
+            // $instrucao_busca_registros_filhos_orcamento_selecionado =
+            //     "SELECT *, 'orcamento' AS origem
+            //     FROM orcamento
+            //     WHERE nivel_orcamento = 3
+            //     AND nome_unidade_construtiva_orcamento = :recebe_nome_unidade_construtiva_orcamento
+            //     AND referencia_orcamento LIKE CONCAT(
+            //             SUBSTRING_INDEX(:recebe_referencia_orcamento, '.', 2), '.%'
+            //         )
+            //     AND referencia_orcamento != :recebe_referencia_orcamento;
+            //     ";
+            // $comando_busca_registros_filhos_orcamento_selecionado = Conexao::Obtem()->prepare($instrucao_busca_registros_filhos_orcamento_selecionado);
+            // $comando_busca_registros_filhos_orcamento_selecionado->bindValue(":recebe_referencia_orcamento", $this->getReferencia_Orcamento());
+            // $comando_busca_registros_filhos_orcamento_selecionado->bindValue(":recebe_nome_unidade_construtiva_orcamento", $this->getNome_Unidade_Construtiva_Orcamento());
+            // $comando_busca_registros_filhos_orcamento_selecionado->execute();
+            // $resultado_busca_registros_filhos_orcamento_selecionado = $comando_busca_registros_filhos_orcamento_selecionado->fetchAll(PDO::FETCH_ASSOC);
+            // return $resultado_busca_registros_filhos_orcamento_selecionado;
+
+            $instrucao_busca_registros_filhos_orcamento_selecionado = "
+    SELECT *, 'orcamento' AS origem
+    FROM orcamento
+    WHERE nivel_orcamento = 3
+    AND nome_unidade_construtiva_orcamento = :recebe_nome_unidade_construtiva_orcamento
+
+    -- mesmo pai (etapa)
+    AND referencia_orcamento LIKE CONCAT(
+        SUBSTRING_INDEX(:recebe_referencia_orcamento, '.', 2), '.%'
+    )
+
+    -- somente irmãs posteriores
+    AND referencia_orcamento > :recebe_referencia_orcamento
+
+    -- garante que é subetapa (3 blocos)
+    AND referencia_orcamento NOT LIKE '%.%.%.%'
+
+    ORDER BY referencia_orcamento ASC
+";
+
             $comando_busca_registros_filhos_orcamento_selecionado = Conexao::Obtem()->prepare($instrucao_busca_registros_filhos_orcamento_selecionado);
             $comando_busca_registros_filhos_orcamento_selecionado->bindValue(":recebe_referencia_orcamento", $this->getReferencia_Orcamento());
             $comando_busca_registros_filhos_orcamento_selecionado->bindValue(":recebe_nome_unidade_construtiva_orcamento", $this->getNome_Unidade_Construtiva_Orcamento());

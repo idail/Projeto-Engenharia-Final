@@ -319,8 +319,9 @@ class OrcamentoControladora
         return $this->orcamento->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado();
     }
 
-    public function buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento)
+    public function buscarNivelServicoAnteriorEtapaSelecionadoOrcamento(bool $recebe_controle_registro_reserva, $recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_controle_registro_reserva);
         $this->orcamento->setReferencia_Orcamento($recebe_referencia_orcamento);
         $this->orcamento->setNome_Unidade_Construtiva_Orcamento($recebe_nome_unidade_construtiva_orcamento);
         return $this->orcamento->buscarNivelServicoAnteriorEtapaSelecionadoOrcamento();
