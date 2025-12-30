@@ -346,8 +346,9 @@ class OrcamentoControladora
         return $this->orcamento->atualizarOrcamentosReorganizadosColados();
     }
 
-    public function atualizarRegistrosServicosOrcamentosAbaixoRegistroSelecionado($recebe_registro_atualizar_orcamento)
+    public function atualizarRegistrosServicosOrcamentosAbaixoRegistroSelecionado(bool $recebe_booleano_controle_registro_reserva,$recebe_registro_atualizar_orcamento)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setRegistros_Copiados_Recortados($recebe_registro_atualizar_orcamento);
         return $this->orcamento->atualizarRegistrosServicosOrcamentosAbaixoRegistroSelecionado();
     }

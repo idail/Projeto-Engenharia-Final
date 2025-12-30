@@ -172,6 +172,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $recebe_registros_orcamento_principal = $_POST["valor_registros_orcamento_principal"];
                 $resultado_cadatrar_registros_orcamento_principal = $orcamento_controladora->cadastrarOrcamentoReservaNoOrcamentoPrincipal($recebe_registros_orcamento_principal);
                 echo json_encode($resultado_cadatrar_registros_orcamento_principal);
+            } else if ($processo_orcamento === "cadastrar_orcamento_vindos_do_orcamento_principal_para_reserva") {
+                $recebe_dados_gravar_orcamento_para_orcamento_reserva = $_POST["valor_dados_gravar_orcamento_para_orcamento_reserva"];
+                $resultado_gravar_orcamento_para_orcamento_reserva =
+                    $orcamento_controladora->cadastrarOrcamentoVindosDoOrcamentoPrincipalParaReserva($recebe_dados_gravar_orcamento_para_orcamento_reserva);
+                echo json_encode($resultado_gravar_orcamento_para_orcamento_reserva);
             }
         } else if ($recebe_gravacao_registros_reserva_convertido_booleana === false) {
             if ($processo_orcamento === "inserir_orcamento") {
@@ -359,8 +364,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
         $resultado_busca_apenas_servicos_abaixo_do_registro_selecionado =
-            $orcamento_controladora->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado($recebe_booleano_controle_registro_reserva,
-            $valores_busca_apenas_servicos_abaixo_do_registro_selecionado);
+            $orcamento_controladora->buscarApenasServicosOrcamentosAbaixoDoRegistroSelecionado(
+                $recebe_booleano_controle_registro_reserva,
+                $valores_busca_apenas_servicos_abaixo_do_registro_selecionado
+            );
         echo json_encode($resultado_busca_apenas_servicos_abaixo_do_registro_selecionado);
     } else if ($processo_orcamento === "inserir_orcamentos_colados") {
         $valores_orcamentos_colados = $_POST["valores_copiados_para_salvar"];
@@ -375,8 +382,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else if ($processo_orcamento === "atualizar_registros_servicos_abaixo_selecionado") {
         $valores_registros_servicos_abaixo_selecionado = $_POST["valores_registros_servicos_abaixo_selecionado"];
 
+        $recebe_controle_registro_reserva = $_POST["valor_controle_registro_reserva"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
         $resultado_atualizar_registros_servicos_abaixo_selecionado =
-            $orcamento_controladora->atualizarRegistrosServicosOrcamentosAbaixoRegistroSelecionado($valores_registros_servicos_abaixo_selecionado);
+            $orcamento_controladora->atualizarRegistrosServicosOrcamentosAbaixoRegistroSelecionado($recebe_booleano_controle_registro_reserva, $valores_registros_servicos_abaixo_selecionado);
         echo json_encode($resultado_atualizar_registros_servicos_abaixo_selecionado);
     } else if ($processo_orcamento === "atualizar_registros_filhos_reorganizar") {
         $valores_registros_filhos_reorganizar = $_POST["valores_registros_filhos_reorganizar_orcamento"];
@@ -644,7 +655,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
         $resultado_busca_nivel_servico_anterior_etapa_selecionado =
-            $orcamento_controladora->buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_booleano_controle_registro_reserva,$recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento);
+            $orcamento_controladora->buscarNivelServicoAnteriorEtapaSelecionadoOrcamento($recebe_booleano_controle_registro_reserva, $recebe_referencia_orcamento, $recebe_nome_unidade_construtiva_orcamento);
         echo json_encode($resultado_busca_nivel_servico_anterior_etapa_selecionado);
     } else if ($processo_orcamento === "buscar_maior_servico_apos_etapa_selecionado") {
         $recebe_referencia_orcamento = $_GET["valor_referencia_orcamento"];
@@ -689,8 +700,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
-        $resultado_busca_descendentes_celula_selecionada = 
-        $orcamento_controladora->buscarTodosDescendentesCelulaSelecionadaReserva($recebe_booleano_controle_registro_reserva,$recebe_codigo_obra_orcamento, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento);
+        $resultado_busca_descendentes_celula_selecionada =
+            $orcamento_controladora->buscarTodosDescendentesCelulaSelecionadaReserva($recebe_booleano_controle_registro_reserva, $recebe_codigo_obra_orcamento, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento);
 
         echo json_encode($resultado_busca_descendentes_celula_selecionada);
     } else if ($processo_orcamento === "buscar_todos_descendentes_etapa_selecionada_reserva") {
@@ -704,9 +715,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
-        $resultado_busca_descendentes_celula_selecionada = 
-        $orcamento_controladora->buscarTodosDescendentesEtapaSelecionadaReserva
-        ($recebe_booleano_controle_registro_reserva,$recebe_codigo_obra_orcamento, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento);
+        $resultado_busca_descendentes_celula_selecionada =
+            $orcamento_controladora->buscarTodosDescendentesEtapaSelecionadaReserva($recebe_booleano_controle_registro_reserva, $recebe_codigo_obra_orcamento, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento);
 
         echo json_encode($resultado_busca_descendentes_celula_selecionada);
     } else if ($processo_orcamento === "buscar_todos_descendentes_subetapa_selecionada_reserva") {
@@ -720,8 +730,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
-        $resultado_busca_descendentes_celula_selecionada = 
-        $orcamento_controladora->buscarTodosDescendentesSubetapaSelecionadaReserva($recebe_booleano_controle_registro_reserva,$recebe_codigo_obra_orcamento, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento);
+        $resultado_busca_descendentes_celula_selecionada =
+            $orcamento_controladora->buscarTodosDescendentesSubetapaSelecionadaReserva($recebe_booleano_controle_registro_reserva, $recebe_codigo_obra_orcamento, $recebe_nome_unidade_construtiva, $recebe_referencia_orcamento);
         echo json_encode($resultado_busca_descendentes_celula_selecionada);
     } else if ($processo_orcamento === "buscar_orcamento_atualizar_orcamento") {
         $recebe_controle_registro_reserva_atualizar_orcamento = $_GET["valor_controle_registro_reserva_atualiza_orcamento"];
@@ -774,8 +784,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Retorna para o front
         echo json_encode($retorno);
-    }else if($processo_orcamento === "buscar_servicos_orcamento_reserva")
-    {
+    } else if ($processo_orcamento === "buscar_servicos_orcamento_reserva") {
         $recebe_controle_registro_reserva = $_GET["valor_booleano_controle_registro_reserva"];
 
         $recebe_codigo_obra = $_GET["valor_codigo_obra_busca_servicos_orcamento"];
@@ -784,11 +793,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
-        $retorno_busca_servicos_orcamento = $orcamento_controladora->buscar_servicos_orcamento_reserva($recebe_booleano_controle_registro_reserva,$recebe_codigo_obra,$recebe_nome_unidade_construtiva);
+        $retorno_busca_servicos_orcamento = $orcamento_controladora->buscar_servicos_orcamento_reserva($recebe_booleano_controle_registro_reserva, $recebe_codigo_obra, $recebe_nome_unidade_construtiva);
 
         echo json_encode($retorno_busca_servicos_orcamento);
-    }else if($processo_orcamento === "buscar_orcamento_reserva_checagem_repopular_orcamento_reserva")
-    {
+    } else if ($processo_orcamento === "buscar_orcamento_reserva_checagem_repopular_orcamento_reserva") {
         // Recupera parâmetros
         $codigoObra = isset($_GET['valor_codigo_obra_orcamento_reserva'])
             ? $_GET['valor_codigo_obra_orcamento_reserva']
@@ -858,16 +866,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         //$retorno = "entrou para excluir registros orcamento reserva";
 
         echo json_encode($resultado);
-    }else if($_DELETE["codigo_orcamento_reserva_exclusao"])
-    {
+    } else if ($_DELETE["codigo_orcamento_reserva_exclusao"]) {
         $recebe_controle_registro_reserva = $_DELETE["recebe_controle_registro_reserva"];
 
         $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
 
-        $resultado_exclui_registro_orcamento_reserva = 
-        $orcamento_controladora->excluirRegistroEspecificoOrcamento($recebe_booleano_controle_registro_reserva,$_DELETE["codigo_orcamento_reserva_exclusao"]);
+        $resultado_exclui_registro_orcamento_reserva =
+            $orcamento_controladora->excluirRegistroEspecificoOrcamento($recebe_booleano_controle_registro_reserva, $_DELETE["codigo_orcamento_reserva_exclusao"]);
 
         echo json_encode($resultado_exclui_registro_orcamento_reserva);
     }
 }
-?>

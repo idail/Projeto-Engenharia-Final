@@ -2818,18 +2818,32 @@ ORDER BY o.codigo_orcamento ASC
 
     public function atualizarRegistrosServicosOrcamentosAbaixoRegistroSelecionado()
     {
-        if ($this->getVerifica_Nome_Tabela_Orcamento() === "orcamento") {
-            $tabela = "orcamento";
-            $nivel = "nivel_orcamento";
-            $referencia = "referencia_orcamento";
-            $codigo = "codigo_orcamento";
-            $codigo_pai = "codigo_pai_colado_orcamento";
-        } else {
+        // if ($this->getVerifica_Nome_Tabela_Orcamento() === "orcamento") {
+        //     $tabela = "orcamento";
+        //     $nivel = "nivel_orcamento";
+        //     $referencia = "referencia_orcamento";
+        //     $codigo = "codigo_orcamento";
+        //     $codigo_pai = "codigo_pai_colado_orcamento";
+        // } else {
+        //     $tabela = "orcamento_reserva";
+        //     $nivel = "nivel_orcamento_reserva";
+        //     $referencia = "referencia_orcamento_reserva";
+        //     $codigo = "codigo_orcamento_reserva";
+        //     $codigo_pai = "codigo_pai_colado_orcamento_reserva";
+        // }
+
+        if ($this->getGravacao_Registros_Reserva()) {
             $tabela = "orcamento_reserva";
             $nivel = "nivel_orcamento_reserva";
             $referencia = "referencia_orcamento_reserva";
             $codigo = "codigo_orcamento_reserva";
             $codigo_pai = "codigo_pai_colado_orcamento_reserva";
+        } else {
+            $tabela = "orcamento";
+            $nivel = "nivel_orcamento";
+            $referencia = "referencia_orcamento";
+            $codigo = "codigo_orcamento";
+            $codigo_pai = "codigo_pai_colado_orcamento";
         }
 
         try {
@@ -3669,6 +3683,66 @@ ORDER BY o.codigo_orcamento ASC
 
     public function cadastrarOrcamentoGeradoAposSelecionado()
     {
+        // if ($this->getGravacao_Registros_Reserva()) {
+        //     $tabela = "orcamento_reserva";
+        //     $codigo = "codigo_orcamento_reserva";
+        //     $nivel = "nivel_orcamento_reserva";
+        //     $referencia = "referencia_orcamento_reserva";
+        //     $descricao = "descricao_orcamento_reserva";
+        //     $quantidade = "quantidade_orcada_orcamento_reserva";
+        //     $unidade = "unidade_orcamento_reserva";
+        //     $preco_unitario = "preco_unitario_orcamento_reserva";
+        //     $preco_total = "preco_total_orcamento_reserva";
+        //     $codigo_servico = "codigo_servicos_composicao_orcamento_reserva";
+        //     $codigo_obra = "codigo_obra_orcamento_reserva";
+        //     $nome_unidade_construtiva = "nome_unidade_construtiva_orcamento_reserva";
+        //     $registro_colado = "registro_colado_orcamento_reserva";
+        //     $codigo_pai_colado = "codigo_pai_colado_orcamento_reserva";
+        //     $registro_selecionado = "registro_selecionado_orcamento_reserva";
+        //     $codigo_pai_selecionado = "codigo_pai_registro_selecionado_orcamento_reserva";
+        //     $codigo_usuario = "codigo_usuario_orcamento_reserva";
+        //     // $this->setVerifica_Nome_Tabela_Orcamento("orcamento_reserva");
+        //     $verifica = "entrou aqui pois e para gravar reserva 1";
+        // } else if ($this->getGravacao_Registros_Reserva() === false && $this->getNivel_Grupo() !== "servico") {
+        //     $tabela = "orcamento";
+        //     $codigo = "codigo_orcamento";
+        //     $nivel = "nivel_orcamento";
+        //     $referencia = "referencia_orcamento";
+        //     $descricao = "descricao_orcamento";
+        //     $quantidade = "quantidade_orcamento";
+        //     $preco_unitario = "preco_unitario_orcamento";
+        //     $preco_total = "preco_total_orcamento";
+        //     $codigo_servico = "codigo_servicos_composicao_orcamento";
+        //     $codigo_obra = "codigo_obra";
+        //     $nome_unidade_construtiva = "nome_unidade_construtiva_orcamento";
+        //     $registro_colado = "registro_colado_orcamento";
+        //     $codigo_pai_colado = "codigo_pai_colado_orcamento";
+        //     $registro_selecionado = "registro_selecionado_orcamento";
+        //     $codigo_pai_selecionado = "codigo_pai_registro_selecionado_orcamento";
+        //     $codigo_usuario = "codigo_usuario_orcamento";
+        //     // $this->setVerifica_Nome_Tabela_Orcamento("orcamento");
+        //     $verifica = "entrou aqui pois e para gravar principal";
+        // } else if ($this->getGravacao_Registros_Reserva() === false && $this->getNivel_Grupo() === "servico") {
+        //     $tabela = "orcamento_reserva";
+        //     $codigo = "codigo_orcamento_reserva";
+        //     $nivel = "nivel_orcamento_reserva";
+        //     $referencia = "referencia_orcamento_reserva";
+        //     $descricao = "descricao_orcamento_reserva";
+        //     $quantidade = "quantidade_orcada_orcamento_reserva";
+        //     $unidade = "unidade_orcamento_reserva";
+        //     $preco_unitario = "preco_unitario_orcamento_reserva";
+        //     $preco_total = "preco_total_orcamento_reserva";
+        //     $codigo_servico = "codigo_servicos_composicao_orcamento_reserva";
+        //     $codigo_obra = "codigo_obra_orcamento_reserva";
+        //     $nome_unidade_construtiva = "nome_unidade_construtiva_orcamento_reserva";
+        //     $registro_colado = "registro_colado_orcamento_reserva";
+        //     $codigo_pai_colado = "codigo_pai_colado_orcamento_reserva";
+        //     $registro_selecionado = "registro_selecionado_orcamento_reserva";
+        //     $codigo_pai_selecionado = "codigo_pai_registro_selecionado_orcamento_reserva";
+        //     $codigo_usuario = "codigo_usuario_orcamento_reserva";
+        //     $verifica = "entrou aqui pois e para gravar reserva 2";
+        // }
+
         if ($this->getGravacao_Registros_Reserva()) {
             $tabela = "orcamento_reserva";
             $codigo = "codigo_orcamento_reserva";
@@ -3689,13 +3763,14 @@ ORDER BY o.codigo_orcamento ASC
             $codigo_usuario = "codigo_usuario_orcamento_reserva";
             // $this->setVerifica_Nome_Tabela_Orcamento("orcamento_reserva");
             $verifica = "entrou aqui pois e para gravar reserva 1";
-        } else if ($this->getGravacao_Registros_Reserva() === false && $this->getNivel_Grupo() !== "servico") {
+        } else if ($this->getGravacao_Registros_Reserva() === false) {
             $tabela = "orcamento";
             $codigo = "codigo_orcamento";
             $nivel = "nivel_orcamento";
             $referencia = "referencia_orcamento";
             $descricao = "descricao_orcamento";
-            $quantidade = "quantidade_orcamento";
+            $quantidade = "quantidade_orcada_orcamento";
+            $unidade = "unidade_orcamento";
             $preco_unitario = "preco_unitario_orcamento";
             $preco_total = "preco_total_orcamento";
             $codigo_servico = "codigo_servicos_composicao_orcamento";
@@ -3708,26 +3783,27 @@ ORDER BY o.codigo_orcamento ASC
             $codigo_usuario = "codigo_usuario_orcamento";
             // $this->setVerifica_Nome_Tabela_Orcamento("orcamento");
             $verifica = "entrou aqui pois e para gravar principal";
-        } else if ($this->getGravacao_Registros_Reserva() === false && $this->getNivel_Grupo() === "servico") {
-            $tabela = "orcamento_reserva";
-            $codigo = "codigo_orcamento_reserva";
-            $nivel = "nivel_orcamento_reserva";
-            $referencia = "referencia_orcamento_reserva";
-            $descricao = "descricao_orcamento_reserva";
-            $quantidade = "quantidade_orcada_orcamento_reserva";
-            $unidade = "unidade_orcamento_reserva";
-            $preco_unitario = "preco_unitario_orcamento_reserva";
-            $preco_total = "preco_total_orcamento_reserva";
-            $codigo_servico = "codigo_servicos_composicao_orcamento_reserva";
-            $codigo_obra = "codigo_obra_orcamento_reserva";
-            $nome_unidade_construtiva = "nome_unidade_construtiva_orcamento_reserva";
-            $registro_colado = "registro_colado_orcamento_reserva";
-            $codigo_pai_colado = "codigo_pai_colado_orcamento_reserva";
-            $registro_selecionado = "registro_selecionado_orcamento_reserva";
-            $codigo_pai_selecionado = "codigo_pai_registro_selecionado_orcamento_reserva";
-            $codigo_usuario = "codigo_usuario_orcamento_reserva";
-            $verifica = "entrou aqui pois e para gravar reserva 2";
         }
+        // else if ($this->getGravacao_Registros_Reserva() === false && $this->getNivel_Grupo() === "servico") {
+        //     $tabela = "orcamento_reserva";
+        //     $codigo = "codigo_orcamento_reserva";
+        //     $nivel = "nivel_orcamento_reserva";
+        //     $referencia = "referencia_orcamento_reserva";
+        //     $descricao = "descricao_orcamento_reserva";
+        //     $quantidade = "quantidade_orcada_orcamento_reserva";
+        //     $unidade = "unidade_orcamento_reserva";
+        //     $preco_unitario = "preco_unitario_orcamento_reserva";
+        //     $preco_total = "preco_total_orcamento_reserva";
+        //     $codigo_servico = "codigo_servicos_composicao_orcamento_reserva";
+        //     $codigo_obra = "codigo_obra_orcamento_reserva";
+        //     $nome_unidade_construtiva = "nome_unidade_construtiva_orcamento_reserva";
+        //     $registro_colado = "registro_colado_orcamento_reserva";
+        //     $codigo_pai_colado = "codigo_pai_colado_orcamento_reserva";
+        //     $registro_selecionado = "registro_selecionado_orcamento_reserva";
+        //     $codigo_pai_selecionado = "codigo_pai_registro_selecionado_orcamento_reserva";
+        //     $codigo_usuario = "codigo_usuario_orcamento_reserva";
+        //     $verifica = "entrou aqui pois e para gravar reserva 2";
+        // }
 
         if ($this->getNivel_Grupo() === "celula_construtiva") {
             for ($i = 0; $i < count($this->registros_reorganizar_orcamento_selecionado); $i++) {
