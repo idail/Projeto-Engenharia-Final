@@ -1985,27 +1985,133 @@ GROUP BY
         }
     }
 
+    // public function cadastrarOrcamentoVindosDoOrcamentoPrincipalParaReserva()
+    // {
+    //     try {
+    //         for ($i = 0; $i < count($this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()); $i++) {
+    //             $instrucaoCadastrarOrcamento = "insert into orcamento_reserva(nivel_orcamento_reserva,referencia_orcamento_reserva,descricao_orcamento_reserva,quantidade_orcada_orcamento_reserva,
+    //             unidade_orcamento_reserva,preco_unitario_orcamento_reserva,preco_total_orcamento_reserva,codigo_servicos_composicao_orcamento_reserva,
+    //             codigo_obra_orcamento_reserva,nome_unidade_construtiva_orcamento_reserva,registro_colado_orcamento_reserva,codigo_pai_colado_orcamento_reserva,
+    //             registro_selecionado_orcamento_reserva,codigo_pai_registro_selecionado_orcamento_reserva,codigo_usuario_orcamento_reserva)values(:recebe_nivel_orcamento,:recebe_referencia_orcamento,
+    //             :recebe_descricao_orcamento,:recebe_quantidade_orcamento,:recebe_unidade_orcamento,:recebe_preco_unitario_orcamento,:recebe_preto_total_orcamento_reserva,:recebe_codigo_servicos_composicao_orcamento,
+    //             :recebe_codigo_obra_orcamento,:recebe_nome_unidade_construtiva_orcamento,:recebe_registro_colado_orcamento,:recebe_codigo_pai_orcamento_reserva,
+    //             :recebe_registro_selecionado_orcamento_reserva,:recebe_codigo_pai_registro_selecionado_orcamento_reserva,:recebe_codigo_usuario_orcamento_reserva)";
+    //             $comandoCadastrarOrcamento = Conexao::Obtem()->prepare($instrucaoCadastrarOrcamento);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_nivel_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["nivel_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_referencia_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["referencia_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_descricao_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["descricao_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_quantidade_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["quantidade_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_unidade_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["unidade_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_preco_unitario_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["preco_unitario_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_preto_total_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["preco_total_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_codigo_servicos_composicao_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_servicos_composicao_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_codigo_obra_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_obra_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_nome_unidade_construtiva_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["nome_unidade_construtiva_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_registro_colado_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["registro_colado_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_codigo_pai_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_pai_colado_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_registro_selecionado_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["registro_selecionado_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_codigo_pai_registro_selecionado_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_pai_registro_selecionado_orcamento"]);
+    //             $comandoCadastrarOrcamento->bindValue(":recebe_codigo_usuario_orcamento_reserva", $_SESSION["codigo_usuario"]);
+    //             $comandoCadastrarOrcamento->execute();
+    //             $ultimoCodigoCadastradoOrcamento = Conexao::Obtem()->lastInsertId();
+    //         }
+
+    //         return $ultimoCodigoCadastradoOrcamento;
+    //     } catch (PDOException $exception) {
+    //         return $exception->getMessage();
+    //     } catch (Exception $excecao) {
+    //         return $excecao->getMessage();
+    //     } finally {
+    //         Conexao::$conexao = null;
+    //     }
+    // }
+
     public function cadastrarOrcamentoVindosDoOrcamentoPrincipalParaReserva()
     {
         try {
-            for ($i = 0; $i < count($this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()); $i++) {
-                $instrucaoCadastrarOrcamento = "insert into orcamento_reserva(nivel_orcamento_reserva,referencia_orcamento_reserva,descricao_orcamento_reserva,
-                codigo_obra_orcamento_reserva,nome_unidade_construtiva_orcamento_reserva,registro_colado_orcamento_reserva,codigo_pai_colado_orcamento_reserva,
-                registro_selecionado_orcamento_reserva,codigo_pai_registro_selecionado_orcamento_reserva,codigo_usuario_orcamento_reserva)values(:recebe_nivel_orcamento,:recebe_referencia_orcamento,
-                :recebe_descricao_orcamento,:recebe_codigo_obra_orcamento,:recebe_nome_unidade_construtiva_orcamento,:recebe_registro_colado_orcamento,:recebe_codigo_pai_orcamento_reserva,
-                :recebe_registro_selecionado_orcamento_reserva,:recebe_codigo_pai_registro_selecionado_orcamento_reserva,:recebe_codigo_usuario_orcamento_reserva)";
-                $comandoCadastrarOrcamento = Conexao::Obtem()->prepare($instrucaoCadastrarOrcamento);
-                $comandoCadastrarOrcamento->bindValue(":recebe_nivel_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["nivel_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_referencia_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["referencia_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_descricao_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["descricao_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_codigo_obra_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_obra_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_nome_unidade_construtiva_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["nome_unidade_construtiva_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_registro_colado_orcamento", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["registro_colado_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_codigo_pai_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_pai_colado_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_registro_selecionado_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["registro_selecionado_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_codigo_pai_registro_selecionado_orcamento_reserva", $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva()[$i]["codigo_pai_registro_selecionado_orcamento"]);
-                $comandoCadastrarOrcamento->bindValue(":recebe_codigo_usuario_orcamento_reserva", $_SESSION["codigo_usuario"]);
-                $comandoCadastrarOrcamento->execute();
+
+            $registros = $this->getRegistros_Orcamento_Gravar_Orcamento_Reserva();
+
+            for ($i = 0; $i < count($registros); $i++) {
+
+                $nivelOrcamento = (int) $registros[$i]["nivel_orcamento"];
+
+                /**
+                 * REGRA DE NEGÓCIO:
+                 * Somente nível >= 4 é serviço
+                 * Níveis menores NÃO possuem código de composição
+                 */
+                $codigoServicoComposicao = null;
+
+                if ($nivelOrcamento >= 4) {
+                    $codigoServicoComposicao = !empty($registros[$i]["codigo_servicos_composicao_orcamento"])
+                        ? (int) $registros[$i]["codigo_servicos_composicao_orcamento"]
+                        : null;
+                }
+
+                $sql = "
+                INSERT INTO orcamento_reserva (
+                    nivel_orcamento_reserva,
+                    referencia_orcamento_reserva,
+                    descricao_orcamento_reserva,
+                    quantidade_orcada_orcamento_reserva,
+                    unidade_orcamento_reserva,
+                    preco_unitario_orcamento_reserva,
+                    preco_total_orcamento_reserva,
+                    codigo_servicos_composicao_orcamento_reserva,
+                    codigo_obra_orcamento_reserva,
+                    nome_unidade_construtiva_orcamento_reserva,
+                    registro_colado_orcamento_reserva,
+                    codigo_pai_colado_orcamento_reserva,
+                    registro_selecionado_orcamento_reserva,
+                    codigo_pai_registro_selecionado_orcamento_reserva,
+                    codigo_usuario_orcamento_reserva
+                ) VALUES (
+                    :nivel,
+                    :referencia,
+                    :descricao,
+                    :quantidade,
+                    :unidade,
+                    :preco_unitario,
+                    :preco_total,
+                    :codigo_servico,
+                    :codigo_obra,
+                    :nome_unidade,
+                    :registro_colado,
+                    :codigo_pai_colado,
+                    :registro_selecionado,
+                    :codigo_pai_selecionado,
+                    :codigo_usuario
+                )
+            ";
+
+                $stmt = Conexao::Obtem()->prepare($sql);
+
+                $stmt->bindValue(":nivel", $nivelOrcamento, PDO::PARAM_INT);
+                $stmt->bindValue(":referencia", $registros[$i]["referencia_orcamento"]);
+                $stmt->bindValue(":descricao", $registros[$i]["descricao_orcamento"]);
+                $stmt->bindValue(":quantidade", $registros[$i]["quantidade_orcamento"]);
+                $stmt->bindValue(":unidade", $registros[$i]["unidade_orcamento"]);
+                $stmt->bindValue(":preco_unitario", $registros[$i]["preco_unitario_orcamento"]);
+                $stmt->bindValue(":preco_total", $registros[$i]["preco_total_orcamento"]);
+
+                // FK: NULL para níveis < 4
+                if ($codigoServicoComposicao === null) {
+                    $stmt->bindValue(":codigo_servico", null, PDO::PARAM_NULL);
+                } else {
+                    $stmt->bindValue(":codigo_servico", $codigoServicoComposicao, PDO::PARAM_INT);
+                }
+
+                $stmt->bindValue(":codigo_obra", $registros[$i]["codigo_obra_orcamento"], PDO::PARAM_INT);
+                $stmt->bindValue(":nome_unidade", $registros[$i]["nome_unidade_construtiva_orcamento"]);
+                $stmt->bindValue(":registro_colado", $registros[$i]["registro_colado_orcamento"]);
+                $stmt->bindValue(":codigo_pai_colado", $registros[$i]["codigo_pai_colado_orcamento"]);
+                $stmt->bindValue(":registro_selecionado", $registros[$i]["registro_selecionado_orcamento"]);
+                $stmt->bindValue(":codigo_pai_selecionado", $registros[$i]["codigo_pai_registro_selecionado_orcamento"]);
+                $stmt->bindValue(":codigo_usuario", $_SESSION["codigo_usuario"], PDO::PARAM_INT);
+
+                $stmt->execute();
+
                 $ultimoCodigoCadastradoOrcamento = Conexao::Obtem()->lastInsertId();
             }
 
@@ -2018,6 +2124,7 @@ GROUP BY
             Conexao::$conexao = null;
         }
     }
+
 
     // public function cadastrarOrcamentoCopiadoRecortado()
     // {
