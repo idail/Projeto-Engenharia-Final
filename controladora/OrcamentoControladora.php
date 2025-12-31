@@ -463,8 +463,9 @@ class OrcamentoControladora
         return $this->orcamento->buscarMaiorServicoAposSelecionadoEtapa();
     }
 
-    public function buscarOrcamentosAbaixoAposSelecionado($recebe_registro_pai)
+    public function buscarOrcamentosAbaixoAposSelecionado(bool $recebe_booleano_controle_registro_reserva,$recebe_registro_pai)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setRegistros_Copiados_Recortados($recebe_registro_pai);
         return $this->orcamento->buscarOrcamentosAbaixoAposSelecionado();
     }
@@ -475,8 +476,9 @@ class OrcamentoControladora
         return $this->orcamento->buscarApenasServicosAbaixoDoServicoSelecionadoSemRetornarOutros();
     }
 
-    public function buscarOrcamentosServicosAbaixoDoSelecionadoOrcamentoReserva($recebe_registro_pai)
+    public function buscarOrcamentosServicosAbaixoDoSelecionadoOrcamentoReserva(bool $recebe_booleano_controle_registro_reserva,$recebe_registro_pai)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setRegistros_Copiados_Recortados($recebe_registro_pai);
         return $this->orcamento->buscarOrcamentosServicosAbaixoDoSelecionadoOrcamentoReserva();
     }

@@ -2088,10 +2088,13 @@ GROUP BY
             $recebe_nivel_orcamento_pai = (int) $registro_pai["nivel_orcamento"];
 
             // 1️⃣ Verificar se existe na tabela controle_registro_reserva
-            $sqlControle = "SELECT COUNT(*) AS total
-            FROM controle_registro_reserva
-            WHERE codigo_obra_registro_reserva = :codigo_obra
-              AND nome_unidade_construtiva_registro_reserva = :nome_unidade_construtiva";
+            // $sqlControle = "SELECT COUNT(*) AS total
+            // FROM controle_registro_reserva
+            // WHERE codigo_obra_registro_reserva = :codigo_obra
+            //   AND nome_unidade_construtiva_registro_reserva = :nome_unidade_construtiva";
+
+            $sqlControle = "select controle_registro_reserva from controle_registro_reserva WHERE codigo_obra_registro_reserva = :codigo_obra
+              AND nome_unidade_construtiva_registro_reserva = :nome_unidade_construtiva ";
             $stmtControle = Conexao::Obtem()->prepare($sqlControle);
             $stmtControle->bindValue(':codigo_obra', $registro_pai['codigo_obra']);
             $stmtControle->bindValue(':nome_unidade_construtiva', $registro_pai['nome_unidade_construtiva']);
@@ -2099,7 +2102,8 @@ GROUP BY
             $resultadoControle = $stmtControle->fetch(PDO::FETCH_ASSOC);
 
             // 2️⃣ Definir tabela e colunas dinamicamente
-            if ($resultadoControle['total'] > 0) {
+            // if ($resultadoControle['total'] > 0) {
+            if ($resultadoControle["controle_registro_reserva"] > 0) {
                 $tabela = 'orcamento_reserva';
                 $coluna = [
                     'nivel' => 'nivel_orcamento_reserva',
@@ -2156,10 +2160,15 @@ GROUP BY
             // "select * from {$tabela} where {$coluna['codigo_obra']} = :codigo_obra and {$coluna['nome_unidade']} = :nome_unidade
             // and {$coluna['nivel']} > 4 and {$coluna['codigo_orcamento']} > :codigo_orcamento order by {$coluna['nivel']},{$coluna['referencia_orcamento']}";
 
+            // $busca_registros_reorganizar =
+            //     "SELECT * FROM {$tabela} WHERE {$coluna['codigo_obra']} = :codigo_obra AND {$coluna['nome_unidade']} = :nome_unidade AND nivel_orcamento_reserva >= 4
+            // AND CAST(REPLACE(referencia_orcamento_reserva, '.', '') AS UNSIGNED) >= ( SELECT CAST(REPLACE(referencia_orcamento_reserva, '.', '') AS UNSIGNED) FROM orcamento_reserva 
+            // WHERE {$coluna['codigo_orcamento']} = :codigo_orcamento ) ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva; ";
+
             $busca_registros_reorganizar =
-                "SELECT * FROM {$tabela} WHERE {$coluna['codigo_obra']} = :codigo_obra AND {$coluna['nome_unidade']} = :nome_unidade AND nivel_orcamento_reserva >= 4
-            AND CAST(REPLACE(referencia_orcamento_reserva, '.', '') AS UNSIGNED) >= ( SELECT CAST(REPLACE(referencia_orcamento_reserva, '.', '') AS UNSIGNED) FROM orcamento_reserva 
-            WHERE {$coluna['codigo_orcamento']} = :codigo_orcamento ) ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva; ";
+                "SELECT * FROM {$tabela} WHERE {$coluna['codigo_obra']} = :codigo_obra AND {$coluna['nome_unidade']} = :nome_unidade AND {$coluna['nivel']} >= 4
+            AND CAST(REPLACE({$coluna['referencia_orcamento']}, '.', '') AS UNSIGNED) >= ( SELECT CAST(REPLACE({$coluna['referencia_orcamento']}, '.', '') AS UNSIGNED) FROM {$tabela} 
+            WHERE {$coluna['codigo_orcamento']} = :codigo_orcamento ) ORDER BY {$coluna['nivel']}, {$coluna['referencia_orcamento']}; ";
 
             // "SELECT * FROM orcamento_reserva WHERE codigo_obra_orcamento_reserva = 1 AND nome_unidade_construtiva_orcamento_reserva = 'primeira' 
             // AND nivel_orcamento_reserva > 4 AND codigo_orcamento_reserva > 472 ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva; ";
@@ -2171,63 +2180,6 @@ GROUP BY
             // $comando_busca_registros_reorganizar->bindValue(":referencia_pai", $resultado_pai["referencia_pai"]);
             $comando_busca_registros_reorganizar->execute();
             $resultado_busca_registros_reorganizar = $comando_busca_registros_reorganizar->fetchAll(PDO::FETCH_ASSOC);
-
-            // if($recebe_nivel_orcamento_pai >= 4)
-            // {
-            //     $busca_registros_reorganizar =
-            //         "SELECT 
-            //     {$coluna['codigo_obra']}, 
-            //     {$coluna['referencia_orcamento']}, 
-            //     {$coluna['nivel']}, 
-            //     {$coluna['codigo_orcamento']}, 
-            //     {$coluna['descricao_orcamento']},
-            //     {$coluna['quantidade_orcamento']},
-            //     {$coluna['unidade_orcamento']},
-            //     {$coluna['preco_unitario_orcamento']},
-            //     {$coluna['preco_total_orcamento']},
-            //     {$coluna['codigo_servicos']}
-            //     FROM {$tabela} where {$coluna['codigo_obra']} = :codigo_obra
-            //     and {$coluna['nome_unidade']} = :nome_unidade and {$coluna['nivel']} = :nivel_pai
-            //     and {$coluna['codigo_orcamento']} > :codigo_orcamento_pai order by {$coluna['nivel']},{$coluna['referencia_orcamento']}";
-            //     $comando_busca_registros_reorganizar = Conexao::Obtem()->prepare($busca_registros_reorganizar);
-            //     $comando_busca_registros_reorganizar->bindValue(":codigo_obra", $resultado_pai["codigo_obra_pai"]);
-            //     $comando_busca_registros_reorganizar->bindValue(":nome_unidade", $resultado_pai["nome_unidade_pai"]);
-            //     $comando_busca_registros_reorganizar->bindValue(":nivel_pai", $resultado_pai["nivel_pai"]);
-            //     $comando_busca_registros_reorganizar->bindValue(":codigo_orcamento_pai", $resultado_pai["codigo_orcamento_pai"]);
-            //     // $comando_busca_registros_reorganizar->bindValue(":referencia_pai", $resultado_pai["referencia_pai"]);
-            //     $comando_busca_registros_reorganizar->execute();
-            //     $resultado_busca_registros_reorganizar = $comando_busca_registros_reorganizar->fetchAll(PDO::FETCH_ASSOC);
-            // }else{
-            // $busca_registros_reorganizar =
-            //         "SELECT 
-            //     {$coluna['codigo_obra']}, 
-            //     {$coluna['referencia_orcamento']}, 
-            //     {$coluna['nivel']}, 
-            //     {$coluna['codigo_orcamento']}, 
-            //     {$coluna['descricao_orcamento']},
-            //     {$coluna['quantidade_orcamento']},
-            //     {$coluna['unidade_orcamento']},
-            //     {$coluna['preco_unitario_orcamento']},
-            //     {$coluna['preco_total_orcamento']},
-            //     {$coluna['codigo_servicos']}
-            //     FROM {$tabela}
-            //     WHERE {$coluna['codigo_obra']} = :codigo_obra
-            //     AND {$coluna['nome_unidade']} = :nome_unidade
-            //     AND (
-            //             {$coluna['nivel']} > :nivel_pai
-            //             OR 
-            //             ({$coluna['nivel']} > :nivel_pai AND {$coluna['referencia_orcamento']} >= :referencia_pai)
-            //         )
-            //     ORDER BY {$coluna['nivel']}, {$coluna['referencia_orcamento']}";
-            //     $comando_busca_registros_reorganizar = Conexao::Obtem()->prepare($busca_registros_reorganizar);
-            //     $comando_busca_registros_reorganizar->bindValue(":codigo_obra", $resultado_pai["codigo_obra_pai"]);
-            //     $comando_busca_registros_reorganizar->bindValue(":nome_unidade", $resultado_pai["nome_unidade_pai"]);
-            //     $comando_busca_registros_reorganizar->bindValue(":nivel_pai", $resultado_pai["nivel_pai"]);
-            //     $comando_busca_registros_reorganizar->bindValue(":referencia_pai", $resultado_pai["referencia_pai"]);
-            //     $comando_busca_registros_reorganizar->execute();
-            //     $resultado_busca_registros_reorganizar = $comando_busca_registros_reorganizar->fetchAll(PDO::FETCH_ASSOC);
-            // }
-
 
             return $resultado_busca_registros_reorganizar;
         } catch (PDOException $e) {
@@ -2258,12 +2210,15 @@ GROUP BY
 
             $dados_pai = $this->getRegistros_Copiados_Recortados();
 
-            // 🔍 Ajuste da instrução SQL:
-            // - Permite nível >= 4 (para incluir serviços de nível 4, como 01.001.001.001)
-            // - Mantém a obra atual como contexto
-            // - Remove filtro de nome_unidade_construtiva para não restringir demais
-            // - Ordena pelo nível e pela referência (mantendo sequência lógica)
-            $instrucao_busca_servicos_abaixo_apos_selecionado = "
+            if ($this->getGravacao_Registros_Reserva()) {
+
+
+                // 🔍 Ajuste da instrução SQL:
+                // - Permite nível >= 4 (para incluir serviços de nível 4, como 01.001.001.001)
+                // - Mantém a obra atual como contexto
+                // - Remove filtro de nome_unidade_construtiva para não restringir demais
+                // - Ordena pelo nível e pela referência (mantendo sequência lógica)
+                $instrucao_busca_servicos_abaixo_apos_selecionado = "
     SELECT *
 FROM orcamento_reserva
 WHERE codigo_obra_orcamento_reserva = :codigo_obra
@@ -2280,15 +2235,61 @@ ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva;
 
 ";
 
-            // 🔧 Prepara e executa
-            $comando_busca_servicos_abaixo_apos_selecionado = Conexao::Obtem()->prepare($instrucao_busca_servicos_abaixo_apos_selecionado);
-            $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":nome_unidade_construtiva", $dados_pai["nome_unidade_construtiva"]);
-            $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":codigo_obra", $dados_pai["codigo_obra"]);
-            $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":codigo_orcamento_reserva", $dados_pai["codigo_orcamento_pai"]);
-            $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":codigo_orcamento_reserva_excluir_registro_da_busca", $dados_pai["codigo_orcamento_pai"]);
-            $comando_busca_servicos_abaixo_apos_selecionado->execute();
+                // 🔧 Prepara e executa
+                $comando_busca_servicos_abaixo_apos_selecionado = Conexao::Obtem()->prepare($instrucao_busca_servicos_abaixo_apos_selecionado);
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":nome_unidade_construtiva", $dados_pai["nome_unidade_construtiva"]);
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":codigo_obra", $dados_pai["codigo_obra"]);
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":codigo_orcamento_reserva", $dados_pai["codigo_orcamento_pai"]);
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(":codigo_orcamento_reserva_excluir_registro_da_busca", $dados_pai["codigo_orcamento_pai"]);
+                $comando_busca_servicos_abaixo_apos_selecionado->execute();
 
-            $resultado_busca_servicos_abaixo_apos_selecionado = $comando_busca_servicos_abaixo_apos_selecionado->fetchAll(PDO::FETCH_ASSOC);
+                $resultado_busca_servicos_abaixo_apos_selecionado = $comando_busca_servicos_abaixo_apos_selecionado->fetchAll(PDO::FETCH_ASSOC);
+            } else {
+
+                $instrucao_busca_servicos_abaixo_apos_selecionado = "
+    SELECT *
+    FROM orcamento
+    WHERE codigo_obra = :codigo_obra
+      AND nome_unidade_construtiva_orcamento = :nome_unidade_construtiva
+      AND nivel_orcamento >= 4
+      AND CAST(REPLACE(referencia_orcamento, '.', '') AS UNSIGNED) >= (
+            SELECT CAST(REPLACE(referencia_orcamento, '.', '') AS UNSIGNED)
+            FROM orcamento
+            WHERE codigo_orcamento = :codigo_orcamento
+              AND nome_unidade_construtiva_orcamento = :nome_unidade_construtiva
+      )
+      AND codigo_orcamento <> :codigo_orcamento_excluir
+    ORDER BY nivel_orcamento, referencia_orcamento
+";
+
+                $comando_busca_servicos_abaixo_apos_selecionado =
+                    Conexao::Obtem()->prepare($instrucao_busca_servicos_abaixo_apos_selecionado);
+
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(
+                    ":nome_unidade_construtiva",
+                    $dados_pai["nome_unidade_construtiva"]
+                );
+
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(
+                    ":codigo_obra",
+                    $dados_pai["codigo_obra"]
+                );
+
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(
+                    ":codigo_orcamento",
+                    $dados_pai["codigo_orcamento_pai"]
+                );
+
+                $comando_busca_servicos_abaixo_apos_selecionado->bindValue(
+                    ":codigo_orcamento_excluir",
+                    $dados_pai["codigo_orcamento_pai"]
+                );
+
+                $comando_busca_servicos_abaixo_apos_selecionado->execute();
+
+                $resultado_busca_servicos_abaixo_apos_selecionado =
+                    $comando_busca_servicos_abaixo_apos_selecionado->fetchAll(PDO::FETCH_ASSOC);
+            }
 
             return $resultado_busca_servicos_abaixo_apos_selecionado;
         } catch (PDOException $e) {
@@ -2643,16 +2644,37 @@ ORDER BY o.codigo_orcamento ASC
     {
         try {
             $recebe_registro_selecionado = $this->getRegistros_Copiados_Recortados();
-            $sql =
-                "SELECT * FROM orcamento_reserva WHERE codigo_obra_orcamento_reserva = :codigo_obra AND nome_unidade_construtiva_orcamento_reserva = :nome_unidade AND referencia_orcamento_reserva > :referencia_orcamento 
+
+            if ($this->getGravacao_Registros_Reserva()) {
+                $sql =
+                    "SELECT * FROM orcamento_reserva WHERE codigo_obra_orcamento_reserva = :codigo_obra AND nome_unidade_construtiva_orcamento_reserva = :nome_unidade AND referencia_orcamento_reserva > :referencia_orcamento 
             AND codigo_servicos_composicao_orcamento_reserva IS NOT NULL AND nivel_orcamento_reserva >= :nivel_orcamento ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva";
 
-            $stmt = Conexao::Obtem()->prepare($sql);
-            $stmt->bindValue(":codigo_obra", $recebe_registro_selecionado["codigo_obra"]);
-            $stmt->bindValue(":nome_unidade", $recebe_registro_selecionado["nome_unidade_construtiva"]);
-            $stmt->bindValue(":referencia_orcamento", $recebe_registro_selecionado["referencia_orcamento"]);
-            $stmt->bindValue(":nivel_orcamento", $recebe_registro_selecionado["nivel_orcamento"]);
-            $stmt->execute();
+                $stmt = Conexao::Obtem()->prepare($sql);
+                $stmt->bindValue(":codigo_obra", $recebe_registro_selecionado["codigo_obra"]);
+                $stmt->bindValue(":nome_unidade", $recebe_registro_selecionado["nome_unidade_construtiva"]);
+                $stmt->bindValue(":referencia_orcamento", $recebe_registro_selecionado["referencia_orcamento"]);
+                $stmt->bindValue(":nivel_orcamento", $recebe_registro_selecionado["nivel_orcamento"]);
+                $stmt->execute();
+            } else {
+                $sql = "
+    SELECT *
+    FROM orcamento
+    WHERE codigo_obra = :codigo_obra
+      AND nome_unidade_construtiva_orcamento = :nome_unidade
+      AND referencia_orcamento > :referencia_orcamento
+      AND codigo_servicos_composicao_orcamento IS NOT NULL
+      AND nivel_orcamento >= :nivel_orcamento
+    ORDER BY nivel_orcamento, referencia_orcamento
+";
+
+                $stmt = Conexao::Obtem()->prepare($sql);
+                $stmt->bindValue(":codigo_obra", $recebe_registro_selecionado["codigo_obra"], PDO::PARAM_INT);
+                $stmt->bindValue(":nome_unidade", $recebe_registro_selecionado["nome_unidade_construtiva"]);
+                $stmt->bindValue(":referencia_orcamento", $recebe_registro_selecionado["referencia_orcamento"]);
+                $stmt->bindValue(":nivel_orcamento", $recebe_registro_selecionado["nivel_orcamento"], PDO::PARAM_INT);
+                $stmt->execute();
+            }
             $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             return $resultado;
