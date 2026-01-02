@@ -376,8 +376,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo json_encode($resultado_grava_orcamentos_colados);
     } else if ($processo_orcamento === "atualizar_registros_colados_reorganizar") {
         $valores_registros_colados_reorganizados = $_POST["valores_registros_colados_reorganizados_orcamentos"];
+
+        $recebe_controle_registro_reserva = $_POST["controle_registro_reserva"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
         $resultado_atualizar_registros_colados_reorganizados =
-            $orcamento_controladora->atualizarOrcamentosReorganizadosColados($valores_registros_colados_reorganizados);
+            $orcamento_controladora->atualizarOrcamentosReorganizadosColados($recebe_booleano_controle_registro_reserva,$valores_registros_colados_reorganizados);
         echo json_encode($resultado_atualizar_registros_colados_reorganizados);
     } else if ($processo_orcamento === "atualizar_registros_servicos_abaixo_selecionado") {
         $valores_registros_servicos_abaixo_selecionado = $_POST["valores_registros_servicos_abaixo_selecionado"];
