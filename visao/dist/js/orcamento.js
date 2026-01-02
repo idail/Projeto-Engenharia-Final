@@ -10007,39 +10007,140 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                       if (recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva >= 4) {
 
-
                         //console.log(retorno_referencia_orcamento.referencia);
 
                         let recebe_inicial_etapa_servico_orcamento = recebe_subetapa_servico_orcamento + ".001";
 
-                        // let recebe_nivel_orcamento_incrementado =
-                        //   retorno_referencia_orcamento.nivel + 1;
+                        const referenciaAtual = referencia_orcamento || null;
 
+                        // Agora referencia_orcamento é só "01"
+                        const grupoAtual = referenciaAtual ?? null;
+
+                        // Fixos conforme nova regra
+                        const etapaAtual = '000';
+                        const subetapaAtual = '000';
+
+                        let numeroServico = 1;
+
+                        // Último serviço encontrado
+                        const ultimaReferenciaServico =
+                          resultado?.referencia_orcamento_reserva ?? null;
+
+                        if (ultimaReferenciaServico) {
+                          const partes = ultimaReferenciaServico.split('.');
+
+                          const pertenceMesmoGrupo =
+                            partes[0] === grupoAtual &&
+                            partes[1] === etapaAtual &&
+                            partes[2] === subetapaAtual;
+
+                          if (pertenceMesmoGrupo) {
+                            const ultimoNumero = parseInt(partes[3], 10);
+                            if (!isNaN(ultimoNumero)) {
+                              numeroServico = ultimoNumero + 1;
+                            }
+                          }
+                        }
+
+                        const codigoServico = `${grupoAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
+                          .toString()
+                          .padStart(3, '0')}`;
+
+
+
+                        console.log("Nova referência do serviço:", codigoServico);
+
+                        // ordenar_por_referencia_servicos_abaixo =
+                        //   servicosPosteriores.sort((a, b) => {
+
+                        //     function obterReferencia(obj) {
+                        //       return obj.referencia_orcamento_reserva
+                        //         ?? obj.referencia_orcamento
+                        //         ?? '';
+                        //     }
+
+                        //     const referenciaA = obterReferencia(a);
+                        //     const referenciaB = obterReferencia(b);
+
+                        //     const partesA = referenciaA.split('.').map(Number);
+                        //     const partesB = referenciaB.split('.').map(Number);
+
+                        //     for (let i = 0; i < Math.max(partesA.length, partesB.length); i++) {
+                        //       const valA = partesA[i] || 0;
+                        //       const valB = partesB[i] || 0;
+
+                        //       if (valA !== valB) {
+                        //         return valA - valB;
+                        //       }
+                        //     }
+
+                        //     return 0;
+                        //   });
+
+
+                        // armazena resultado para ser enviado
+                        recebe_referencia_orcamento_valor_total = codigoServico;
+
+                        // if (resultado) {
+                        //   // existe serviço(s) na subetapa: usa o nível do último
+                        //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                        // } else {
+                        //   // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                        //   if (
+                        //     recebe_nivel_anterior_servico_etapa_selecionado &&
+                        //     Number.isFinite(
+                        //       Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                        //     )
+                        //   ) {
+                        //     // usa o nível da própria etapa selecionada
+                        //     ultimoServicoNivel = Number(
+                        //       recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                        //     );
+                        //   } else {
+                        //     // fallback mínimo e seguro (não deveria ocorrer)
+                        //     ultimoServicoNivel = 3; // para gerar o 4
+                        //   }
+                        // }
+
+                        // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+
+                        let ultimoServicoNivel = null;
 
                         if (resultado) {
                           // existe serviço(s) na subetapa: usa o nível do último
-                          ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+                          const nivelResultado =
+                            resultado.nivel_orcamento_reserva ??
+                            resultado.nivel_orcamento ??
+                            null;
+
+                          if (Number.isFinite(Number(nivelResultado))) {
+                            ultimoServicoNivel = Number(nivelResultado);
+                          }
 
                         } else {
                           // 🔹 estamos tratando ETAPA (ex: 01.002)
 
-                          if (
-                            recebe_nivel_anterior_servico_etapa_selecionado &&
-                            Number.isFinite(
-                              Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
-                            )
-                          ) {
-                            // usa o nível da própria etapa selecionada
-                            ultimoServicoNivel = Number(
-                              recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
-                            );
-                          } else {
-                            // fallback mínimo e seguro (não deveria ocorrer)
+                          if (recebe_nivel_anterior_servico_etapa_selecionado) {
+                            const nivelEtapa =
+                              recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva ??
+                              recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento ??
+                              null;
+
+                            if (Number.isFinite(Number(nivelEtapa))) {
+                              ultimoServicoNivel = Number(nivelEtapa);
+                            }
+                          }
+
+                          // fallback mínimo e seguro (não deveria ocorrer)
+                          if (ultimoServicoNivel === null) {
                             ultimoServicoNivel = 3; // para gerar o 4
                           }
                         }
 
-                        recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+                        recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
 
 
                         // let recebe_nivel_orcamento_incrementado = nivel + 1;
@@ -10051,174 +10152,331 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                         // let recebe_referencia_orcamento_novo_valor = "001";
 
-                        let recebe_referencia_orcamento_valor_total = recebe_inicial_etapa_servico_orcamento;
+                        // let recebe_referencia_orcamento_valor_total = recebe_inicial_etapa_servico_orcamento;
 
-                        let codigoServico = recebe_referencia_orcamento_valor_total;
+                        // let codigoServico = recebe_referencia_orcamento_valor_total;
 
                         // Armazena o resultado
                         recebe_referencia_orcamento_valor_total = codigoServico;
 
-                        let registro_gerado_apos_selacao = Array();
 
-                        let recebe_descricao_orcamento_servico = $("#nome-servico-orcamento").val();
-                        let recebe_quantidade_orcamento = $("#quantidade-orcada-servico-orcamento").val();
-                        let recebe_sigla_unidade_orcamento = $("#sigla-um-servico-orcamento").val();
-                        let recebe_preco_unitario_orcamento = $("#pu-servico-orcamento").val();
 
-                        const apenasNumeros = recebe_preco_unitario_orcamento.replace(/\D/g, ''); // Remove tudo que não for número
-                        console.log(apenasNumeros); // Saída: 2222222222
+                        // let recebe_descricao_orcamento_servico = $("#nome-servico-orcamento").val();
+                        // let recebe_quantidade_orcamento = $("#quantidade-orcada-servico-orcamento").val();
+                        // let recebe_sigla_unidade_orcamento = $("#sigla-um-servico-orcamento").val();
+                        // let recebe_preco_unitario_orcamento = $("#pu-servico-orcamento").val();
 
-                        const preco_unitario_orcamento_com_decimal = parseFloat(apenasNumeros.replace(',', '.'));
-                        console.log(preco_unitario_orcamento_com_decimal); // Saída: 222222.2222 (número tipo float)
+                        // const apenasNumeros = recebe_preco_unitario_orcamento.replace(/\D/g, ''); // Remove tudo que não for número
+                        // console.log(apenasNumeros); // Saída: 2222222222
 
-                        let recebe_preco_total_orcamento_servico = recebe_quantidade_orcamento * preco_unitario_orcamento_com_decimal;
+                        // const preco_unitario_orcamento_com_decimal = parseFloat(apenasNumeros.replace(',', '.'));
+                        // console.log(preco_unitario_orcamento_com_decimal); // Saída: 222222.2222 (número tipo float)
 
-                        // let recebe_preco_total_orcamento = recebe_preco_total_orcamento_servico;
-                        let recebe_codigo_servico_orcamento = $("#codigo-servico-orcamento-obra").val();
+                        // let recebe_preco_total_orcamento_servico = recebe_quantidade_orcamento * preco_unitario_orcamento_com_decimal;
 
-                        recebe_codigo_obra_controla_registro_reserva = $("#numero-obra").val();
+                        // // let recebe_preco_total_orcamento = recebe_preco_total_orcamento_servico;
+                        // let recebe_codigo_servico_orcamento = $("#codigo-servico-orcamento-obra").val();
 
-                        // await trata_busca_cadastramento_orcamentos_reserva(recebe_codigo_obra_orcamento_geral, recebe_nome_unidade_construtiva_geral);
+                        // recebe_codigo_obra_controla_registro_reserva = $("#numero-obra").val();
 
-                        registro_gerado_apos_selacao.push({
-                          nivel: recebe_nivel_orcamento_incrementado,
-                          referencia: recebe_referencia_orcamento_valor_total,
-                          descricao: recebe_descricao_orcamento_servico,
-                          quantidade: recebe_quantidade_orcamento,
-                          unidade: recebe_sigla_unidade_orcamento,
-                          preco_unitario: apenasNumeros,
-                          preco_total: recebe_preco_total_orcamento_servico,
-                          codigo_servico: recebe_codigo_servico_orcamento,
-                          codigo_obra: recebe_codigo_obra,
-                          nome_unidade_construtiva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro),
-                          // registro_colado: "",
-                          // registro_pai_colado:"",
-                          registro_selecionado: 1,
-                          pai_selecionado: recebe_codigo_orcamento_registro_selecionado
-                        });
+                        // registro_gerado_apos_selacao.push({
+                        //   nivel: recebe_nivel_orcamento_incrementado,
+                        //   referencia: recebe_referencia_orcamento_valor_total,
+                        //   descricao: recebe_descricao_orcamento_servico,
+                        //   quantidade: recebe_quantidade_orcamento,
+                        //   unidade: recebe_sigla_unidade_orcamento,
+                        //   preco_unitario: apenasNumeros,
+                        //   preco_total: recebe_preco_total_orcamento_servico,
+                        //   codigo_servico: recebe_codigo_servico_orcamento,
+                        //   codigo_obra: recebe_codigo_obra,
+                        //   nome_unidade_construtiva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro),
+                        //   // registro_colado: "",
+                        //   // registro_pai_colado:"",
+                        //   registro_selecionado: 1,
+                        //   pai_selecionado: recebe_codigo_orcamento_registro_selecionado
+                        // });
 
-                        $.ajax({
-                          url: "../../API/OrcamentoAPI.php",
-                          type: "post",
-                          dataType: "json",
-                          data: {
-                            valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-                            valor_gravacao_registros_reserva:
-                              recebe_controle_reserva,
-                            processo_orcamento: "inserir_orcamento_apos_selecionado",
-                            valor_orcamento_apos_selecionado: registro_gerado_apos_selacao
-                          },
-                          success: async function (retorno_orcamento) {
+
+                        console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
+
+                        if (ordenar_por_referencia_servicos_abaixo !== undefined && ordenar_por_referencia_servicos_abaixo.length > 0) {
+                          let registros_servicos_abaixo_selecionado_reorganizados = [];
+
+                          const celulaAtual = referenciaAtual; // "01"
+
+                          // Prefixo do serviço recém-criado → 01.000.000
+                          const prefixoNovoServico = recebe_referencia_orcamento_valor_total
+                            .split('.')
+                            .slice(0, 3)
+                            .join('.');
+
+                          ordenar_por_referencia_servicos_abaixo.forEach(servico => {
                             debugger;
+                            const referencia =
+                              servico.referencia_orcamento_reserva ??
+                              servico.referencia_orcamento ??
+                              '';
 
-                            console.log(retorno_orcamento);
+                            const partes = referencia.split('.');
+                            if (partes.length !== 4) return;
 
-                            // 👉 Totais (Preço Total, Unidade, Obra): 2 casas decimais
-                            function formatarTotais(valor) {
-                              if (isNaN(valor)) return "";
-                              let numero = parseFloat(valor).toFixed(2); // 2 casas
-                              let partes = numero.split(".");
-                              partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-                              return "R$ " + partes.join(",");
-                            }
+                            // pertence à mesma célula construtiva
+                            if (partes[0] !== celulaAtual) return;
 
-                            let recebe_total_orcado_novo_servico = apenasNumeros * recebe_quantidade_orcamento * numeroRepeticoes;
+                            const prefixoServicoAtual = `${partes[0]}.${partes[1]}.${partes[2]}`;
 
-                            let recebe_total_orcado_unidade_construtiva_atualizado = totalOrcadoUnidade + recebe_total_orcado_novo_servico;
+                            // 🔥 IGNORA serviços do MESMO prefixo (01.000.000)
+                            if (prefixoServicoAtual === prefixoNovoServico) return;
 
-                            $("#total-orcado-planilha-orcamento-atual-obra").val(formatarTotais(recebe_total_orcado_unidade_construtiva_atualizado));
+                            // só reajusta serviços "abaixo" na hierarquia
+                            if (referencia > recebe_referencia_orcamento_valor_total) {
+                              registros_servicos_abaixo_selecionado_reorganizados.push({
+                                novo_nivel_servico_atualizado_abaixo_selecionado:
+                                  Number(servico.nivel_orcamento) + 1,
 
-                            informacoes_orcamento_niveis.length = 0;
+                                referencia_servico_atualizado_abaixo_selecionado:
+                                  referencia,
 
-                            let select_nivel_orcamento = document.querySelector(
-                              "#nivel-orcamento"
-                            );
-
-                            select_nivel_orcamento.selectedIndex = 0;
-
-                            $("#descricao-nivel-orcamento").val("");
-
-                            houveCliqueNaTabela = false;
-
-                            linhaSelecionada = 0;
-
-                            if (retorno_orcamento > 0) {
-
-                              // await trata_busca_cadastramento_obra_reserva(recebe_codigo_obra_controla_registro_reserva);
-
-                              await trata_busca_cadastramento_unidade_construtiva_reserva(recebe_codigo_unidade_construtiva_controla_registro_reserva);
-
-                              await trata_busca_cadastramento_insumo_reserva();
-
-                              await trata_busca_cadastramento_tabela_reserva();
-
-                              await trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva();
-
-                              await trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva();
-
-                              await trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva();
-
-                              await trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva();
-
-                              await trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva();
-
-                              await trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva();
-
-                              await trata_busca_cadastramento_tabela_detalhes_reserva();
-
-                              await trata_busca_cadastramento_tabela_servico_reserva();
-
-                              await trata_busca_cadastramento_tabela_composicao_reserva();
-
-                              informacoes_orcamento_niveis.length = 0;
-
-                              $.ajax({
-                                url: "../../API/ControleRegistroReservaAPI.php",
-                                type: "post",
-                                dataType: "json",
-                                data: {
-                                  //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
-                                  valor_codigo_obra_orcamento: recebe_codigo_obra,
-                                  valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
-                                  valor_gravacao_registros_reserva:
-                                    recebe_controle_reserva,
-                                  valor_codigo_unidade_construtiva_registro_reserva:
-                                    recebe_codigo_unidade_construtiva_controle_registro_reserva,
-                                  processo_controle_registro_reserva:
-                                    "inserir_controle_registro_reserva",
-                                  valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
-                                },
-                                success: function (retorno_controla_registro_reserva) {
-                                  debugger;
-
-                                  if (retorno_controla_registro_reserva != "") {
-                                    $("#corpo-mensagem-servico-orcamento-cadastrado").html(
-                                      "Serviço gravado com sucesso"
-                                    );
-                                    $("#exibi-mensagem-servico-orcamento-cadastrado").show();
-                                    $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
-
-                                    busca_orcamentos();
-                                  }
-                                },
-                                error: function (xhr, status, error) {
-                                  $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
-                                    "Falha ao gravar controle reserva:" + error
-                                  );
-                                  $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
-                                  $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
-                                },
+                                codigo_servico_atualizado_abaixo_selecionado:
+                                  servico.codigo_orcamento
                               });
                             }
-                          },
-                          error: function (xhr, status, error) {
-                            $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
-                              "Falha ao gravar serviço:" + error
-                            );
-                            $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
-                            $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
-                          },
-                        });
+                          });
+
+                          if (registros_servicos_abaixo_selecionado_reorganizados.length > 0) {
+                            $.ajax({
+                              url: "../../API/OrcamentoAPI.php",
+                              type: 'POST',
+                              dataType: "json",
+                              data: {
+                                processo_orcamento: "atualizar_registros_servicos_abaixo_selecionado",
+                                valores_registros_servicos_abaixo_selecionado:
+                                  registros_servicos_abaixo_selecionado_reorganizados,
+                                valor_controle_registro_reserva:
+                                  recebe_controle_registro_reserva_geral
+                              },
+                              success: function (retorno) {
+                                console.log(retorno);
+                              },
+                              error: function (xhr, status, error) {
+                                console.log("Falha ao atualizar registros:" + error);
+                              }
+                            });
+                          }
+                        }
+
+
+                        //console.log(retorno_referencia_orcamento.referencia);
+
+                        // let recebe_inicial_etapa_servico_orcamento = recebe_subetapa_servico_orcamento + ".001";
+
+                        // // let recebe_nivel_orcamento_incrementado =
+                        // //   retorno_referencia_orcamento.nivel + 1;
+
+
+                        // if (resultado) {
+                        //   // existe serviço(s) na subetapa: usa o nível do último
+                        //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                        // } else {
+                        //   // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                        //   if (
+                        //     recebe_nivel_anterior_servico_etapa_selecionado &&
+                        //     Number.isFinite(
+                        //       Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                        //     )
+                        //   ) {
+                        //     // usa o nível da própria etapa selecionada
+                        //     ultimoServicoNivel = Number(
+                        //       recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                        //     );
+                        //   } else {
+                        //     // fallback mínimo e seguro (não deveria ocorrer)
+                        //     ultimoServicoNivel = 3; // para gerar o 4
+                        //   }
+                        // }
+
+                        // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+
+
+                        // // let recebe_nivel_orcamento_incrementado = nivel + 1;
+
+                        // // let recebe_ultimos_numeros_referencia_orcamento =
+                        // //   retorno_referencia_orcamento.referencia.substring(0, 10);
+
+                        // //let recebe_referencia_orcamento_incrementado = "001";
+
+                        // // let recebe_referencia_orcamento_novo_valor = "001";
+
+                        // let recebe_referencia_orcamento_valor_total = recebe_inicial_etapa_servico_orcamento;
+
+                        // let codigoServico = recebe_referencia_orcamento_valor_total;
+
+                        // // Armazena o resultado
+                        // recebe_referencia_orcamento_valor_total = codigoServico;
+
+                        // let registro_gerado_apos_selacao = Array();
+
+                        // let recebe_descricao_orcamento_servico = $("#nome-servico-orcamento").val();
+                        // let recebe_quantidade_orcamento = $("#quantidade-orcada-servico-orcamento").val();
+                        // let recebe_sigla_unidade_orcamento = $("#sigla-um-servico-orcamento").val();
+                        // let recebe_preco_unitario_orcamento = $("#pu-servico-orcamento").val();
+
+                        // const apenasNumeros = recebe_preco_unitario_orcamento.replace(/\D/g, ''); // Remove tudo que não for número
+                        // console.log(apenasNumeros); // Saída: 2222222222
+
+                        // const preco_unitario_orcamento_com_decimal = parseFloat(apenasNumeros.replace(',', '.'));
+                        // console.log(preco_unitario_orcamento_com_decimal); // Saída: 222222.2222 (número tipo float)
+
+                        // let recebe_preco_total_orcamento_servico = recebe_quantidade_orcamento * preco_unitario_orcamento_com_decimal;
+
+                        // // let recebe_preco_total_orcamento = recebe_preco_total_orcamento_servico;
+                        // let recebe_codigo_servico_orcamento = $("#codigo-servico-orcamento-obra").val();
+
+                        // recebe_codigo_obra_controla_registro_reserva = $("#numero-obra").val();
+
+                        // // await trata_busca_cadastramento_orcamentos_reserva(recebe_codigo_obra_orcamento_geral, recebe_nome_unidade_construtiva_geral);
+
+                        // registro_gerado_apos_selacao.push({
+                        //   nivel: recebe_nivel_orcamento_incrementado,
+                        //   referencia: recebe_referencia_orcamento_valor_total,
+                        //   descricao: recebe_descricao_orcamento_servico,
+                        //   quantidade: recebe_quantidade_orcamento,
+                        //   unidade: recebe_sigla_unidade_orcamento,
+                        //   preco_unitario: apenasNumeros,
+                        //   preco_total: recebe_preco_total_orcamento_servico,
+                        //   codigo_servico: recebe_codigo_servico_orcamento,
+                        //   codigo_obra: recebe_codigo_obra,
+                        //   nome_unidade_construtiva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro),
+                        //   // registro_colado: "",
+                        //   // registro_pai_colado:"",
+                        //   registro_selecionado: 1,
+                        //   pai_selecionado: recebe_codigo_orcamento_registro_selecionado
+                        // });
+
+                        // $.ajax({
+                        //   url: "../../API/OrcamentoAPI.php",
+                        //   type: "post",
+                        //   dataType: "json",
+                        //   data: {
+                        //     valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                        //     valor_gravacao_registros_reserva:
+                        //       recebe_controle_reserva,
+                        //     processo_orcamento: "inserir_orcamento_apos_selecionado",
+                        //     valor_orcamento_apos_selecionado: registro_gerado_apos_selacao
+                        //   },
+                        //   success: async function (retorno_orcamento) {
+                        //     debugger;
+
+                        //     console.log(retorno_orcamento);
+
+                        //     // 👉 Totais (Preço Total, Unidade, Obra): 2 casas decimais
+                        //     function formatarTotais(valor) {
+                        //       if (isNaN(valor)) return "";
+                        //       let numero = parseFloat(valor).toFixed(2); // 2 casas
+                        //       let partes = numero.split(".");
+                        //       partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                        //       return "R$ " + partes.join(",");
+                        //     }
+
+                        //     let recebe_total_orcado_novo_servico = apenasNumeros * recebe_quantidade_orcamento * numeroRepeticoes;
+
+                        //     let recebe_total_orcado_unidade_construtiva_atualizado = totalOrcadoUnidade + recebe_total_orcado_novo_servico;
+
+                        //     $("#total-orcado-planilha-orcamento-atual-obra").val(formatarTotais(recebe_total_orcado_unidade_construtiva_atualizado));
+
+                        //     informacoes_orcamento_niveis.length = 0;
+
+                        //     let select_nivel_orcamento = document.querySelector(
+                        //       "#nivel-orcamento"
+                        //     );
+
+                        //     select_nivel_orcamento.selectedIndex = 0;
+
+                        //     $("#descricao-nivel-orcamento").val("");
+
+                        //     houveCliqueNaTabela = false;
+
+                        //     linhaSelecionada = 0;
+
+                        //     if (retorno_orcamento > 0) {
+
+                        //       // await trata_busca_cadastramento_obra_reserva(recebe_codigo_obra_controla_registro_reserva);
+
+                        //       await trata_busca_cadastramento_unidade_construtiva_reserva(recebe_codigo_unidade_construtiva_controla_registro_reserva);
+
+                        //       await trata_busca_cadastramento_insumo_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_grupo_insumos_principal_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_grupo_insumos_secundarios_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_grupo_servicos_principal_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_grupos_servicos_secundarios_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_unidade_medida_insumos_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_unidade_medida_servicos_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_detalhes_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_servico_reserva();
+
+                        //       await trata_busca_cadastramento_tabela_composicao_reserva();
+
+                        //       informacoes_orcamento_niveis.length = 0;
+
+                        //       $.ajax({
+                        //         url: "../../API/ControleRegistroReservaAPI.php",
+                        //         type: "post",
+                        //         dataType: "json",
+                        //         data: {
+                        //           //valor_controle_registro_reserva:recebe_gravar_registros_tabelas_reserva,
+                        //           valor_codigo_obra_orcamento: recebe_codigo_obra,
+                        //           valor_tipo_nivel_orcamento: recebe_tipo_nivel_orcamento,
+                        //           valor_gravacao_registros_reserva:
+                        //             recebe_controle_reserva,
+                        //           valor_codigo_unidade_construtiva_registro_reserva:
+                        //             recebe_codigo_unidade_construtiva_controle_registro_reserva,
+                        //           processo_controle_registro_reserva:
+                        //             "inserir_controle_registro_reserva",
+                        //           valor_nome_unidade_construtiva_registro_reserva: decodeURIComponent(recebe_nome_unidade_construtiva_geral_parametro)
+                        //         },
+                        //         success: function (retorno_controla_registro_reserva) {
+                        //           debugger;
+
+                        //           if (retorno_controla_registro_reserva != "") {
+                        //             $("#corpo-mensagem-servico-orcamento-cadastrado").html(
+                        //               "Serviço gravado com sucesso"
+                        //             );
+                        //             $("#exibi-mensagem-servico-orcamento-cadastrado").show();
+                        //             $("#exibi-mensagem-servico-orcamento-cadastrado").fadeOut(4000);
+
+                        //             busca_orcamentos();
+                        //           }
+                        //         },
+                        //         error: function (xhr, status, error) {
+                        //           $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+                        //             "Falha ao gravar controle reserva:" + error
+                        //           );
+                        //           $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
+                        //           $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
+                        //         },
+                        //       });
+                        //     }
+                        //   },
+                        //   error: function (xhr, status, error) {
+                        //     $("#corpo-mensagem-falha-ao-cadastrar-orcamento").html(
+                        //       "Falha ao gravar serviço:" + error
+                        //     );
+                        //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").show();
+                        //     $("#exibi-mensagem-falha-ao-cadastrar-orcamento").fadeOut(4000);
+                        //   },
+                        // });
 
                       } else {
                         //console.log(retorno_referencia_orcamento.referencia);
@@ -14356,6 +14614,8 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                       console.log(recebe_registros_abaixo_etapa_selecionado);
 
+                      console.log(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento);
+
                       // function obterInfoPorPrefixo(arrayServicos, referenciaBase) {
                       //   if (!Array.isArray(arrayServicos) || !referenciaBase) return null;
 
@@ -14812,30 +15072,66 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
                         // armazena resultado para ser enviado
                         recebe_referencia_orcamento_valor_total = codigoServico;
 
+                        // if (resultado) {
+                        //   // existe serviço(s) na subetapa: usa o nível do último
+                        //   ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+
+                        // } else {
+                        //   // 🔹 estamos tratando ETAPA (ex: 01.002)
+
+                        //   if (
+                        //     recebe_nivel_anterior_servico_etapa_selecionado &&
+                        //     Number.isFinite(
+                        //       Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
+                        //     )
+                        //   ) {
+                        //     // usa o nível da própria etapa selecionada
+                        //     ultimoServicoNivel = Number(
+                        //       recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
+                        //     );
+                        //   } else {
+                        //     // fallback mínimo e seguro (não deveria ocorrer)
+                        //     ultimoServicoNivel = 3; // para gerar o 4
+                        //   }
+                        // }
+
+                        // recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+
+                        let ultimoServicoNivel = null;
+
                         if (resultado) {
                           // existe serviço(s) na subetapa: usa o nível do último
-                          ultimoServicoNivel = Number(resultado.nivel_orcamento_reserva);
+                          const nivelResultado =
+                            resultado.nivel_orcamento_reserva ??
+                            resultado.nivel_orcamento ??
+                            null;
+
+                          if (Number.isFinite(Number(nivelResultado))) {
+                            ultimoServicoNivel = Number(nivelResultado);
+                          }
 
                         } else {
                           // 🔹 estamos tratando ETAPA (ex: 01.002)
 
-                          if (
-                            recebe_nivel_anterior_servico_etapa_selecionado &&
-                            Number.isFinite(
-                              Number(recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva)
-                            )
-                          ) {
-                            // usa o nível da própria etapa selecionada
-                            ultimoServicoNivel = Number(
-                              recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva
-                            );
-                          } else {
-                            // fallback mínimo e seguro (não deveria ocorrer)
+                          if (recebe_nivel_anterior_servico_etapa_selecionado) {
+                            const nivelEtapa =
+                              recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento_reserva ??
+                              recebe_nivel_anterior_servico_etapa_selecionado.nivel_orcamento ??
+                              null;
+
+                            if (Number.isFinite(Number(nivelEtapa))) {
+                              ultimoServicoNivel = Number(nivelEtapa);
+                            }
+                          }
+
+                          // fallback mínimo e seguro (não deveria ocorrer)
+                          if (ultimoServicoNivel === null) {
                             ultimoServicoNivel = 3; // para gerar o 4
                           }
                         }
 
-                        recebe_nivel_orcamento_incrementado = Number(ultimoServicoNivel) + 1;
+                        recebe_nivel_orcamento_incrementado = ultimoServicoNivel + 1;
+
 
 
                         // let recebe_nivel_orcamento_incrementado = nivel + 1;
@@ -14894,7 +15190,7 @@ async function adicionarRegistroAposSelecionado(event, linha, recebe_controle_re
 
                         console.log("Ordenados", ordenar_por_referencia_servicos_abaixo);
 
-                        if (ordenar_por_referencia_servicos_abaixo.length > 0) {
+                        if (ordenar_por_referencia_servicos_abaixo !== undefined && ordenar_por_referencia_servicos_abaixo.length > 0) {
                           let registros_servicos_abaixo_selecionado_reorganizados = [];
 
                           const celulaAtual = referenciaAtual; // "01"
