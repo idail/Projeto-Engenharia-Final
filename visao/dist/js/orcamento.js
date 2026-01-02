@@ -48448,13 +48448,15 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
                         if (recebe_ultimo_nivel_ultimo_servico_copiar > 0) {
                           recebe_nivel_orcamento_servico = recebe_ultimo_nivel_ultimo_servico_copiar;
                         } else {
-                          recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva;
+                          recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento;
                         }
                       }
                       recebe_nivel_orcamento_servico++; // Sempre incrementa para próximo nível
 
                       // Extrai a base da referência (etapa.subetapa)
-                      let baseReferencia = retorno_referencia_orcamento.referencia.substring(0, 10);
+                      // let baseReferencia = retorno_referencia_orcamento.referencia.substring(0, 10);
+
+                      let baseReferencia = recebe_referencia_orcamento;
                       let novaNumeracaoFormatada = String(contador_incremental_servico).padStart(3, "0");
 
                       // Monta a nova referência reorganizada

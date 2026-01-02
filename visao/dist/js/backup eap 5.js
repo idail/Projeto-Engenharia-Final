@@ -982,3 +982,104 @@ async function monta_nivel_etapa() {
                       }
                     }
                     await monta_nivel_etapa();
+
+
+                    // if (verifica_registros_iguais) {
+                      //   recebe_nivel_orcamento_servico = recebe_maior_nivel_caso_registros_sejam_iguais + 1;
+                      //   console.log(recebe_nivel_orcamento_servico);
+                      // } else {
+                      //   if (retorno_referencia_orcamento.nivel < registrosCopiados[orcamento].nivel_orcamento) {
+                      //     let recebe_nivel_orcamento_copiado_inteiro = parseInt(registrosCopiados[orcamento].nivel_orcamento);
+                      //     recebe_novo_nivel_orcamento_servico = recebe_nivel_orcamento_copiado_inteiro + 1;
+                      //     recebe_nivel_orcamento_servico = recebe_novo_nivel_orcamento_servico;
+                      //     console.log(recebe_nivel_orcamento_servico);
+                      //   }
+                      // }
+
+                      // recebe_nivel_orcamento_servico = recebe_maior_nivel_caso_registros_sejam_iguais + 1;
+
+
+
+                      // let recebe_nivel_orcamento_copiado_convertido_inteiro = parseInt(registrosCopiados[orcamento].nivel_orcamento);
+
+                      // recebe_nivel_orcamento_servico = recebe_maior_nivel_registros_copiados + 1;
+
+                      // let recebe_nivel_orcamento_servico;
+                      // let recebe_subetapa_referencia_orcamento_copiado;
+                      // let recebe_nivel_etapa_subetapa_orcamento_copiado;
+                      // let recebe_nivel_etapa_orcamento_selecionado;
+                      // let recebe_nivel_orcamento_selecionado;
+                      // let recebe_nivel_orcamento_copiado;
+                      // let recebe_nivel_orcamento_selecionado_inteiro;
+                      // let recebe_nivel_orcamento_copiado_inteiro;
+                      // let novaNumeracaoFormatada;
+
+                      // // ⚠️ MOVA ESTA LINHA PARA FORA DO BLOCO if
+                      // // Pegue o número uma única vez fora do bloco de repetição
+                      // if (recebe_ultima_referencia_ultimo_servico_copiar !== undefined) {
+                      //   if (typeof contador_incremental_servico === "undefined") {
+                      //     const ultimaRefNumerica = recebe_ultima_referencia_ultimo_servico_copiar.substring(13); // ex: "003"
+                      //     recebe_ultima_numeracao_ultima_referencia_ultimo_servico_inteiro_copiar = parseInt(ultimaRefNumerica);
+                      //     var contador_incremental_servico = recebe_ultima_numeracao_ultima_referencia_ultimo_servico_inteiro_copiar;
+                      //   }
+                      // }
+
+                      // if (recebe_ultimo_nivel_ultimo_servico_copiar > 0) {
+                      //   recebe_nivel_orcamento_servico = recebe_ultimo_nivel_ultimo_servico_copiar + 1;
+                      //   contador_incremental_servico++; // 👈 incrementa a cada novo item
+                      //   recebe_etapa_subetapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 10);
+                      //   recebe_apenas_referencia_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(11, 13);
+                      //   novaNumeracaoFormatada = String(contador_incremental_servico).padStart(1, "0");
+                      //   // recebe_novo_servico_orcamento_reorganizado =
+                      //   //   recebe_etapa_subetapa_orcamento_selecionado + ".000" + recebe_apenas_referencia_orcamento_copiado + novaNumeracaoFormatada;
+                      //   recebe_novo_servico_orcamento_reorganizado =
+                      //     recebe_etapa_subetapa_orcamento_selecionado + ".000" + ".00" + novaNumeracaoFormatada;
+                      // } else {
+                      //   recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva + 1;
+
+                      //   recebe_nivel_etapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 6);
+
+                      //   recebe_subetapa_referencia_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(7, 11);
+
+                      //   recebe_novo_servico_orcamento_reorganizado =
+                      //     recebe_nivel_etapa_orcamento_selecionado + ".000" + ".00" + contador_servico_etapa_copiar;
+                      // }
+
+                      // // console.log(recebe_nivel_orcamento_servico);
+
+                      // // recebe_subetapa_referencia_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(10, 14);
+
+                      // // recebe_nivel_etapa_subetapa_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(0, 14);
+
+
+
+                      // // recebe_nivel_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(1, 2);
+
+                      // // recebe_nivel_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(13, 14);
+
+                      // // recebe_nivel_orcamento_selecionado_inteiro = parseInt(recebe_nivel_orcamento_selecionado);
+
+                      // // recebe_nivel_orcamento_copiado_inteiro = parseInt(recebe_nivel_orcamento_copiado);
+
+                      // // recebe_novo_nivel_orcamento_selecionado = recebe_nivel_orcamento_selecionado_inteiro + 1;
+
+                      // // // let recebe_novo_servico_orcamento_reorganizado =
+                      // // //   recebe_nivel_etapa_orcamento_selecionado + "." + recebe_subetapa_referencia_orcamento_copiado;
+
+                      // // let recebe_novo_servico_orcamento_reorganizado =
+                      // //   recebe_nivel_etapa_orcamento_selecionado + ".000" + recebe_subetapa_referencia_orcamento_copiado;
+
+                      // registros_colados_reorganizados.push({
+                      //   novo_nivel_colado_reorganizado: recebe_nivel_orcamento_servico,
+                      //   referencia_registro_colado_reorganizado: recebe_novo_servico_orcamento_reorganizado,
+                      //   codigo_servico_colado_gravado: recebe_codigo_servico_colado_gravado,
+                      //   tamanho_referencia_registro_reorganizar: 14
+                      // });
+
+                      // recebe_maior_nivel_caso_registros_sejam_iguais++;
+
+                      // recebe_maior_nivel_registros_copiados++;
+
+                      // recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva++;
+
+                      // contador_servico_etapa_copiar++;
