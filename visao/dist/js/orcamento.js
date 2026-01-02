@@ -48649,7 +48649,10 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
                       let recebe_novo_servico_orcamento_reorganizado;
 
                       // Pega a etapa selecionada corretamente (ex: "010.001" ou "09.001") usando split
-                      const partes = retorno_referencia_orcamento.referencia.split('.');
+                      // const partes = retorno_referencia_orcamento.referencia.split('.');
+                      
+                      const partes = recebe_referencia_orcamento.split(".");
+
                       const etapaSelecionada = partes[0] + '.' + partes[1]; // Garante pegar a etapa corretamente
 
                       // Inicializa contador_incremental_servico se ainda não existir
@@ -48675,7 +48678,7 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
                         }
                       } else {
                         if (typeof recebe_nivel_orcamento_servico === "undefined") {
-                          recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva + 1;
+                          recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento + 1;
                         } else {
                           recebe_nivel_orcamento_servico++;
                         }
