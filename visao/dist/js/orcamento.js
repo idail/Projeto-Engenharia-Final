@@ -47715,6 +47715,8 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
   let ordenar_por_referencia_servicos_abaixo;
   let recebe_niveis_orcamento_reserva = Array();
   let recebe_maior_nivel_orcamento_reserva;
+  let recebe_nivel_orcamento_servico;
+  let ehServicoSelecionado;
 
   // function encontrarUltimoAntesDaReferenciaAproximada(lista, referenciaSelecionada) {
   //   debugger;
@@ -47800,6 +47802,20 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
     );
 
     // Se a referência for um serviço (nível 4)
+    // if (ehServico) {
+    //   const indiceExato = listaOrdenada.findIndex(item =>
+    //     normalizarReferencia(
+    //       item.referencia_orcamento_reserva ?? item.referencia_orcamento
+    //     ) === referenciaNormalizada
+    //   );
+
+    //   if (indiceExato !== -1) {
+    //     return indiceExato > 0 ? listaOrdenada[indiceExato - 1] : null;
+    //   } else {
+    //     return index > 0 ? listaOrdenada[index - 1] : null;
+    //   }
+    // }
+
     if (ehServico) {
       const indiceExato = listaOrdenada.findIndex(item =>
         normalizarReferencia(
@@ -47808,11 +47824,12 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
       );
 
       if (indiceExato !== -1) {
-        return indiceExato > 0 ? listaOrdenada[indiceExato - 1] : null;
-      } else {
-        return index > 0 ? listaOrdenada[index - 1] : null;
+        return listaOrdenada[indiceExato]; // 🔥 AQUI
       }
+
+      return index > 0 ? listaOrdenada[index - 1] : null;
     }
+
 
     // Se não for serviço
     if (index === -1) {
@@ -47935,30 +47952,90 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
 
 
 
+  // function filtrarServicosPorReferencia(lista, referenciaSelecionada) {
+  //   // debugger;
+  //   const refBase = referenciaSelecionada.trim();
+  //   const partesBase = refBase.split('.');
+
+  //   return lista.filter(item => {
+  //     // debugger;
+  //     const refItem = (
+  //       item.referencia_orcamento_reserva ??
+  //       item.referencia_orcamento
+  //     )?.trim();
+
+  //     const partesItem = refItem.split('.');
+
+  //     // Serviço deve ter exatamente 4 partes (ex: 03.001.001.001)
+  //     if (partesItem.length !== 4) return false;
+
+  //     // Referência deve começar com a base + ponto
+  //     if (!refItem.startsWith(refBase + '.')) return false;
+
+  //     // A última parte precisa ser diferente de '000' (para garantir que é um serviço)
+  //     if (partesItem[3] === '000') return false;
+
+  //     // Valida o padrão conforme o nível da base
+  //     if (partesBase.length === 1) {
+  //       // Ex: 03 → exige que parte 1 e 2 sejam '000'
+  //       return partesItem[1] === '000' && partesItem[2] === '000';
+  //     } else if (partesBase.length === 2) {
+  //       // Ex: 03.001 → exige que parte 2 seja '000'
+  //       return partesItem[2] === '000';
+  //     } else if (partesBase.length === 3) {
+  //       // Ex: 03.001.001 → aceita direto (ex: 03.001.001.001)
+  //       return true;
+  //     }
+
+  //     return false;
+  //   });
+  // }
+
   function filtrarServicosPorReferencia(lista, referenciaSelecionada) {
-    // debugger;
     const refBase = referenciaSelecionada.trim();
     const partesBase = refBase.split('.');
 
     return lista.filter(item => {
-      // debugger;
       const refItem = (
         item.referencia_orcamento_reserva ??
         item.referencia_orcamento
       )?.trim();
 
+      if (!refItem) return false;
+
       const partesItem = refItem.split('.');
 
-      // Serviço deve ter exatamente 4 partes (ex: 03.001.001.001)
+      // Serviço deve ter exatamente 4 partes
       if (partesItem.length !== 4) return false;
+
+      // Última parte não pode ser 000
+      if (partesItem[3] === '000') return false;
+
+      // =====================================================
+      // 🆕 NOVO CASO: base é SERVIÇO (4 níveis)
+      // Ex: 02.001.001.006
+      // =====================================================
+      if (partesBase.length === 4) {
+        // mesmo ramo (3 primeiros níveis)
+        if (
+          partesItem[0] !== partesBase[0] ||
+          partesItem[1] !== partesBase[1] ||
+          partesItem[2] !== partesBase[2]
+        ) {
+          return false;
+        }
+
+        // somente serviços abaixo (sequência)
+        return Number(partesItem[3]) > Number(partesBase[3]);
+      }
+
+      // =====================================================
+      // 🔒 COMPORTAMENTO ANTIGO (mantido)
+      // =====================================================
 
       // Referência deve começar com a base + ponto
       if (!refItem.startsWith(refBase + '.')) return false;
 
-      // A última parte precisa ser diferente de '000' (para garantir que é um serviço)
-      if (partesItem[3] === '000') return false;
-
-      // Valida o padrão conforme o nível da base
       if (partesBase.length === 1) {
         // Ex: 03 → exige que parte 1 e 2 sejam '000'
         return partesItem[1] === '000' && partesItem[2] === '000';
@@ -47966,13 +48043,14 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
         // Ex: 03.001 → exige que parte 2 seja '000'
         return partesItem[2] === '000';
       } else if (partesBase.length === 3) {
-        // Ex: 03.001.001 → aceita direto (ex: 03.001.001.001)
+        // Ex: 03.001.001 → aceita direto
         return true;
       }
 
       return false;
     });
   }
+
 
 
   // function filtrarServicosPorReferenciaDezOuAcima(lista, referenciaSelecionada) {
@@ -48220,7 +48298,65 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
     });
   }
 
+  // function encontrarServicosPosterioresMesmoRamo(lista, referenciaSelecionada) {
 
+  //   const refBaseNums = referenciaSelecionada
+  //     .split('.')
+  //     .map(n => parseInt(n, 10));
+
+  //   return lista.filter(item => {
+
+  //     const ref =
+  //       item.referencia_orcamento_reserva ?? item.referencia_orcamento;
+
+  //     if (typeof ref !== 'string') return false;
+
+  //     const refNums = ref.split('.').map(n => parseInt(n, 10));
+
+  //     // garante que é serviço (4 blocos)
+  //     if (refNums.length !== 4) return false;
+
+  //     // mesmo ramo (3 primeiros blocos)
+  //     for (let i = 0; i < 3; i++) {
+  //       if (refNums[i] !== refBaseNums[i]) return false;
+  //     }
+
+  //     // serviço posterior
+  //     return refNums[3] > refBaseNums[3];
+  //   });
+  // }
+
+  function encontrarServicosPosterioresMesmoRamo(lista, referenciaSelecionada) {
+
+    const refBase = referenciaSelecionada
+      .split('.')
+      .map(n => parseInt(n, 10));
+
+    return lista.filter(item => {
+
+      const ref =
+        item.referencia_orcamento_reserva ?? item.referencia_orcamento;
+
+      if (typeof ref !== 'string') return false;
+
+      const partes = ref.split('.').map(n => parseInt(n, 10));
+
+      // precisa ter pelo menos 4 níveis
+      if (partes.length < 4) return false;
+
+      // comparação hierárquica completa
+      for (let i = 0; i < Math.max(refBase.length, partes.length); i++) {
+
+        const atual = partes[i] ?? 0;
+        const base = refBase[i] ?? 0;
+
+        if (atual > base) return true;
+        if (atual < base) return false;
+      }
+
+      return false;
+    });
+  }
 
 
   // Função de comparação
@@ -48258,8 +48394,27 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
       // let listaFiltrada = retorno_filhos_reorganizar.filter(item => typeof item.referencia_orcamento_reserva === 'string');
       // let servicosPosteriores = encontrarServicosPosteriores(listaFiltrada, recebe_referencia_orcamento);
 
+      ehServicoSelecionado =
+        recebe_referencia_orcamento.split('.').length === 4;
 
-      servicosPosteriores = encontrarServicosPosteriores(retorno_filhos_reorganizar, recebe_referencia_orcamento);
+      let resultado;
+
+      if (ehServicoSelecionado) {
+        // serviço → busca serviços abaixo no mesmo ramo
+        servicosPosteriores = encontrarServicosPosterioresMesmoRamo(
+          retorno_filhos_reorganizar,
+          recebe_referencia_orcamento
+        );
+      } else {
+        // etapa / subetapa → busca ramos posteriores
+        servicosPosteriores = encontrarServicosPosteriores(
+          retorno_filhos_reorganizar,
+          recebe_referencia_orcamento
+        );
+      }
+
+
+      // servicosPosteriores = encontrarServicosPosteriores(retorno_filhos_reorganizar, recebe_referencia_orcamento);
 
       console.log("Serviços após", servicosPosteriores);
 
@@ -48332,7 +48487,14 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
 
       console.log(verifica_registros_iguais);
 
-      console.log(recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento);
+      // console.log(recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento);
+
+      console.log(
+        recebe_nivel_ultimo_servico_antes_do_item_selecionado?.nivel_orcamento_reserva ??
+        recebe_nivel_ultimo_servico_antes_do_item_selecionado?.nivel_orcamento ??
+        null
+      );
+
 
       console.log(recebe_registros_servico_abaixo_selecionado);
 
@@ -48419,6 +48581,8 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
                 let recebe_novo_nivel_orcamento_selecionado;
                 let recebe_novo_nivel_orcamento_servico;
                 let recebe_etapa_reorganizada;
+                let recebe_numero_servico_referencia;
+
                 for (let orcamento = 0; orcamento < registrosCopiados.length; orcamento++) {
 
                   // let recebe_nivel = recebe_ultimo_nivel_ultimo_servico_copiar + 1;
@@ -48485,7 +48649,6 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
                     let recebe_codigo_servico_colado_gravado = retorno_codigos_colados_gravados[orcamento];
 
                     if (recebe_referencia_orcamento_copiado.length === 14) {
-                      let recebe_nivel_orcamento_servico;
 
                       // if (registrosCopiados[orcamento].nivel_orcamento < retorno_referencia_orcamento.nivel) {
                       //   recebe_novo_nivel_orcamento_servico = retorno_referencia_orcamento.nivel + 1;
@@ -48495,25 +48658,64 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
 
                       // recebe_nivel_orcamento_servico = recebe_maior_nivel_caso_registros_sejam_iguais + 1;
 
-                      recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva + 1;
+                      // recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento + 1;
+
+                      if (recebe_nivel_orcamento_servico == undefined) {
+                        recebe_nivel_orcamento_servico =
+                          (recebe_nivel_ultimo_servico_antes_do_item_selecionado?.nivel_orcamento_reserva ??
+                            recebe_nivel_ultimo_servico_antes_do_item_selecionado?.nivel_orcamento ??
+                            0) + 1;
+                      } else {
+                        recebe_nivel_orcamento_servico++;
+                      }
+
+
                       console.log(recebe_nivel_orcamento_servico);
+
+                      // recebe_nivel_orcamento_servico++;
 
                       let recebe_nivel_etapa_subetapa_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(0, 12);
 
-                      let recebe_nivel_etapa_subetapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 10);
+                      // let recebe_nivel_etapa_subetapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 10);
 
-                      let recebe_nivel_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(13, 14);
+                      let recebe_referencia = recebe_nivel_ultimo_servico_antes_do_item_selecionado?.referencia_orcamento_reserva ??
+                        recebe_nivel_ultimo_servico_antes_do_item_selecionado?.referencia_orcamento;
+
+                      let recebe_nivel_etapa_subetapa_orcamento_selecionado = recebe_referencia.substring(0, 10);
 
                       let recebe_nivel_orcamento_copiado = recebe_referencia_orcamento_copiado.substring(13, 14);
 
-                      let recebe_nivel_orcamento_selecionado_inteiro = parseInt(recebe_nivel_orcamento_selecionado);
-
                       let recebe_nivel_orcamento_copiado_inteiro = parseInt(recebe_nivel_orcamento_copiado);
 
-                      recebe_novo_nivel_orcamento_selecionado = recebe_nivel_orcamento_selecionado_inteiro + 1;
+                      // let recebe_nivel_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(13, 14);
+
+                      // let recebe_nivel_orcamento_selecionado_inteiro = parseInt(recebe_nivel_orcamento_selecionado);
+
+                      // recebe_novo_nivel_orcamento_selecionado = recebe_nivel_orcamento_selecionado_inteiro + 1;
+
+                      if (recebe_numero_servico_referencia === undefined) {
+                        // const numeroBase = parseInt(
+                        //   retorno_referencia_orcamento.referencia.substring(13, 14),
+                        //   10
+                        // );
+
+                        let recebe_ultima_numeracao_servico = recebe_nivel_ultimo_servico_antes_do_item_selecionado?.referencia_orcamento_reserva ??
+                          recebe_nivel_ultimo_servico_antes_do_item_selecionado?.referencia_orcamento;
+
+                        const numeroBase = parseInt(
+                          recebe_ultima_numeracao_servico.substring(13, 14),
+                          10
+                        );
+
+                        recebe_numero_servico_referencia = numeroBase + 1;
+                      } else {
+                        recebe_numero_servico_referencia++;
+                      }
+
 
                       let recebe_novo_servico_orcamento_reorganizado =
-                        recebe_nivel_etapa_subetapa_orcamento_selecionado + ".00" + recebe_novo_nivel_orcamento_selecionado;
+                        // recebe_nivel_etapa_subetapa_orcamento_selecionado + ".00" + recebe_novo_nivel_orcamento_selecionado;
+                        recebe_nivel_etapa_subetapa_orcamento_selecionado + ".00" + recebe_numero_servico_referencia;
 
                       // let recebe_novo_servico_orcamento_reorganizado =
                       //   recebe_nivel_etapa_subetapa_orcamento_selecionado + ".00" + recebe_novo_nivel_orcamento_selecionado; //utilizar caso precisar incrementar o servico abaixo do selecionado
@@ -48540,7 +48742,7 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
                       recebe_niveis_orcamento_reserva.push(recebe_nivel_orcamento_servico);
 
 
-                      recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva + 1;
+                      // recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva + 1;
                     } else if (recebe_referencia_orcamento_copiado.length === 6) {
 
                       let recebe_nivel_etapa_reorganizada;
@@ -48652,7 +48854,7 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
 
                       // Pega a etapa selecionada corretamente (ex: "010.001" ou "09.001") usando split
                       // const partes = retorno_referencia_orcamento.referencia.split('.');
-                      
+
                       const partes = recebe_referencia_orcamento.split(".");
 
                       const etapaSelecionada = partes[0] + '.' + partes[1]; // Garante pegar a etapa corretamente
@@ -49138,20 +49340,168 @@ function adicionarRegistrosNaLinhaCopiados(event, linha) {
 
                   console.log(recebe_niveis_orcamento_reserva);
 
-                  for (let index = 0; index < ordenar_por_referencia_servicos_abaixo.length; index++) {
-                    // let recebe_nivel_registro_servico_abaixo_selecionado_convertido_inteiro = parseInt(retorno_filhos_reorganizar[index].nivel_orcamento_reserva);
+                  let maiorNumeroServicoRamo = 0;
+                  let prefixoRamo = null;
 
-                    let recebe_novo_nivel_servico_orcamento = recebe_maior_nivel_orcamento_reserva + 1;
+                  // if (ehServicoSelecionado) {
+                  //   ordenar_por_referencia_servicos_abaixo.forEach(item => {
+                  //     const ref =
+                  //       item.referencia_orcamento_reserva ?? item.referencia_orcamento;
+
+                  //     if (!ref) return;
+
+                  //     const partes = ref.split('.').map(n => parseInt(n, 10));
+
+                  //     // garante 4 blocos
+                  //     if (partes.length !== 4) return;
+
+                  //     prefixoRamo = partes
+                  //       .slice(0, 3)
+                  //       .map((n, i) =>
+                  //         i === 0
+                  //           ? String(n).padStart(2, '0')
+                  //           : String(n).padStart(3, '0')
+                  //       )
+                  //       .join('.');
+
+                  //     maiorNumeroServicoRamo = Math.max(
+                  //       maiorNumeroServicoRamo,
+                  //       partes[3]
+                  //     );
+                  //   });
+                  // }
+
+                  // let maiorNumeroServicoRamo = 0;
+                  // let prefixoRamo = null;
+
+                  if (ehServicoSelecionado) {
+
+                    const analisarReferencia = (ref) => {
+                      if (!ref) return;
+
+                      const partes = ref.split('.').map(n => parseInt(n, 10));
+                      if (partes.length !== 4) return;
+
+                      const prefixoAtual = partes
+                        .slice(0, 3)
+                        .map((n, i) =>
+                          i === 0
+                            ? String(n).padStart(2, '0')
+                            : String(n).padStart(3, '0')
+                        )
+                        .join('.');
+
+                      if (!prefixoRamo) {
+                        prefixoRamo = prefixoAtual;
+                      }
+
+                      if (prefixoAtual === prefixoRamo) {
+                        maiorNumeroServicoRamo = Math.max(maiorNumeroServicoRamo, partes[3]);
+                      }
+                    };
+
+                    // 🔹 serviços que já existiam abaixo
+                    ordenar_por_referencia_servicos_abaixo.forEach(item => {
+                      analisarReferencia(
+                        item.referencia_orcamento_reserva ?? item.referencia_orcamento
+                      );
+                    });
+
+                    // 🔹 serviços já colados nesta execução
+                    registros_colados_reorganizados.forEach(item => {
+                      analisarReferencia(item.referencia_registro_colado_reorganizado);
+                    });
+                  }
+
+                  // for (let index = 0; index < ordenar_por_referencia_servicos_abaixo.length; index++) {
+
+                  //   let recebe_novo_nivel_servico_orcamento =
+                  //     recebe_maior_nivel_orcamento_reserva + 1;
+
+                  //   let novaReferencia;
+
+                  //   if (ehServicoSelecionado) {
+
+                  //     maiorNumeroServicoRamo++;
+
+                  //     // novaReferencia =
+                  //     //   prefixoRamo + '.' + String(maiorNumeroServicoRamo).padStart(3, '0');
+
+                  //     novaReferencia = ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento_reserva ??
+                  //     ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento;
+
+                  //   } else {
+                  //     // comportamento antigo preservado
+                  //     novaReferencia =
+                  //       ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento_reserva ??
+                  //       ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento;
+                  //   }
+
+                  //   registros_servicos_abaixo_reorganizados.push({
+                  //     novo_nivel_servico_atualizado_abaixo_selecionado: recebe_novo_nivel_servico_orcamento,
+                  //     referencia_servico_atualizado_abaixo_selecionado: novaReferencia,
+                  //     codigo_servico_atualizado_abaixo_selecionado:
+                  //       ordenar_por_referencia_servicos_abaixo[index].codigo_orcamento_reserva ??
+                  //       ordenar_por_referencia_servicos_abaixo[index].codigo_orcamento
+                  //   });
+
+                  //   recebe_maior_nivel_orcamento_reserva++;
+                  // }
+
+                  const prefixoReferenciaSelecionada = recebe_referencia_orcamento
+                    .split('.')
+                    .slice(0, 3)
+                    .join('.');
+
+                  for (let index = 0; index < ordenar_por_referencia_servicos_abaixo.length; index++) {
+
+                    let recebe_novo_nivel_servico_orcamento =
+                      recebe_maior_nivel_orcamento_reserva + 1;
+
+                    let novaReferencia;
+
+                    const referenciaAtual =
+                      ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento_reserva ??
+                      ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento;
+
+                    const partesReferenciaAtual = referenciaAtual.split('.');
+                    const prefixoReferenciaAtual = partesReferenciaAtual.slice(0, 3).join('.');
+
+                    if (ehServicoSelecionado) {
+
+                      // 🔹 SOMENTE se for do mesmo ramo
+                      if (prefixoReferenciaAtual === prefixoReferenciaSelecionada) {
+
+                        maiorNumeroServicoRamo++;
+
+                        // ajusta apenas o último bloco
+                        partesReferenciaAtual[3] = String(maiorNumeroServicoRamo).padStart(3, '0');
+
+                        novaReferencia = partesReferenciaAtual.join('.');
+
+                      } else {
+                        // outro ramo → mantém referência
+                        novaReferencia = referenciaAtual;
+                      }
+
+                    } else {
+                      // comportamento antigo preservado
+                      novaReferencia = referenciaAtual;
+                    }
 
                     registros_servicos_abaixo_reorganizados.push({
                       novo_nivel_servico_atualizado_abaixo_selecionado: recebe_novo_nivel_servico_orcamento,
-                      referencia_servico_atualizado_abaixo_selecionado: ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento_reserva ?? ordenar_por_referencia_servicos_abaixo[index].referencia_orcamento,
-                      codigo_servico_atualizado_abaixo_selecionado: ordenar_por_referencia_servicos_abaixo[index].codigo_orcamento_reserva ?? ordenar_por_referencia_servicos_abaixo[index].codigo_orcamento
+                      referencia_servico_atualizado_abaixo_selecionado: novaReferencia,
+                      codigo_servico_atualizado_abaixo_selecionado:
+                        ordenar_por_referencia_servicos_abaixo[index].codigo_orcamento_reserva ??
+                        ordenar_por_referencia_servicos_abaixo[index].codigo_orcamento
                     });
 
-                    recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_antes_do_item_selecionado.nivel_orcamento++;
                     recebe_maior_nivel_orcamento_reserva++;
                   }
+
+
+
 
                   $.ajax({
                     url: "../../API/OrcamentoAPI.php",
