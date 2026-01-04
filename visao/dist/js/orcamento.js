@@ -47161,20 +47161,10 @@ function adicionarRegistrosNaLinhaRecortados(linha) {
                       let novaNumeracaoFormatada;
 
                       // Pega a etapa selecionada corretamente (ex: "010.001" ou "09.001") usando split
-                      const partes = retorno_referencia_orcamento.referencia.split('.');
-                      const etapaSelecionada = partes[0] + '.' + partes[1]; // Garante pegar a etapa corretamente
+                      // const partes = retorno_referencia_orcamento.referencia.split('.');
+                      // const etapaSelecionada = partes[0] + '.' + partes[1]; // Garante pegar a etapa corretamente
 
-                      // Inicializa contador_incremental_servico se ainda não existir
-                      if (typeof contador_incremental_servico === "undefined") {
-                        if (recebe_ultimo_referencia_ultimo_servico !== undefined) {
-                          const ultimaRefNumerica = recebe_ultimo_referencia_ultimo_servico.split('.').pop();
-                          contador_incremental_servico = parseInt(ultimaRefNumerica, 10) || 0;
-                        } else {
-                          contador_incremental_servico = 0;
-                        }
-                      }
 
-                      contador_incremental_servico++;
 
                       function deveManterNiveis(itensRecortados, ultimoNivelAntes) {
                         debugger;
@@ -47192,25 +47182,100 @@ function adicionarRegistrosNaLinhaRecortados(linha) {
                         let recebe_verifica_nivel = deveManterNiveis(registrosRecortados, recebe_maior_nivel_registros_recortados_servico);
 
                         if (recebe_verifica_nivel) {
-                          if (recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva ?? recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento === recebe_maior_nivel_registros_recortados_verificacao) {
+
+                          const nivelAtual =
+                            recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva ??
+                            recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento;
+
+                          if (nivelAtual === recebe_maior_nivel_registros_recortados_verificacao) {
                             // recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
                             recebe_nivel_orcamento_servico = registrosRecortados[orcamento].nivel_orcamento;
                           } else if (recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva > registrosRecortados[orcamento].nivel_orcamento) {
                             // recebe_nivel_orcamento_servico = registrosRecortados[orcamento].nivel_orcamento;
-                            recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
+                            recebe_nivel_orcamento_servico = nivelAtual + 1;
                             recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva++;
                           }
                         } else {
-                          recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
+                          // recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
+                          recebe_nivel_orcamento_servico = nivelAtual + 1;
                         }
+                      }
+
+                      // Inicializa contador_incremental_servico se ainda não existir
+                      if (typeof contador_incremental_servico === "undefined") {
+                        if (recebe_ultimo_referencia_ultimo_servico !== undefined) {
+                          const ultimaRefNumerica = recebe_ultimo_referencia_ultimo_servico.split('.').pop();
+                          contador_incremental_servico = parseInt(ultimaRefNumerica, 10) || 0;
+                        } else {
+                          contador_incremental_servico = 0;
+                        }
+                      }
+
+                      // contador_incremental_servico++;
+                      if (recebe_ultimo_nivel_ultimo_servico > 0) {
+                        contador_incremental_servico++;
+                        let novaParteFinal = String(contador_incremental_servico).padStart(3, "0");
+
+                        // const partes = retorno_referencia_orcamento.referencia.split('.');
+
+                        const partes = recebe_ultimo_referencia_ultimo_servico.split(".");
+
+                        const baseReferencia = [
+                          partes[0],                             // mantém como veio, ex: "06" ou "010"
+                          partes[1].padStart(3, '0'),
+                          partes[2].padStart(3, '0')
+                        ].join('.');
+
+                        recebe_nivel_etapa_subetapa_orcamento_selecionado = baseReferencia;
+                        recebe_novo_servico_orcamento_reorganizado = baseReferencia + "." + novaParteFinal;
+                      } else {
+                        // const partes = retorno_referencia_orcamento.referencia.split('.'); // Ex: ["06", "001", "001"]
+                        // const baseReferencia = [
+                        //   partes[0],                             // mantém como veio, ex: "06" ou "010"
+                        //   partes[1].padStart(3, '0'),
+                        //   partes[2].padStart(3, '0')
+                        // ].join('.');
+
+                        // // contador_servico_subetapa_copiar já deve ser número (ex: 1, 2, 3...)
+                        // const novaParteFinal = String(contador_servico_subetapa).padStart(3, "0");
+
+                        // recebe_nivel_etapa_subetapa_orcamento_selecionado = baseReferencia;
+                        // recebe_novo_servico_orcamento_reorganizado = baseReferencia + "." + novaParteFinal;
+
+                        const partes = retorno_referencia_orcamento.referencia.split('.');
+
+                        // base sempre será a ETAPA (xx.xxx)
+                        let baseReferencia = '';
+
+                        if (partes.length === 2) {
+                          // já é etapa → ex: 04.001
+                          baseReferencia = [
+                            partes[0],
+                            partes[1].padStart(3, '0')
+                          ].join('.');
+                        } else if (partes.length >= 3) {
+                          // veio serviço/subetapa → ex: 06.001.001
+                          baseReferencia = [
+                            partes[0],
+                            partes[1].padStart(3, '0')
+                          ].join('.');
+                        }
+
+                        // contador_servico_subetapa já deve ser número (1, 2, 3...)
+                        const novaParteFinal = String(contador_servico_subetapa).padStart(3, '0');
+
+                        recebe_nivel_etapa_subetapa_orcamento_selecionado = baseReferencia;
+                        recebe_novo_servico_orcamento_reorganizado =
+                          baseReferencia + '.000.' + novaParteFinal;
+
                       }
 
 
                       // Formata o número do serviço
-                      novaNumeracaoFormatada = String(contador_incremental_servico).padStart(3, "0");
+                      // novaNumeracaoFormatada = String(contador_incremental_servico).padStart(3, "0");
 
-                      // Gera a nova referência: etapa + ".000." + incremento
-                      recebe_novo_servico_orcamento_reorganizado = `${etapaSelecionada}.000.${novaNumeracaoFormatada}`;
+                      // // Gera a nova referência: etapa + ".000." + incremento
+                      // recebe_novo_servico_orcamento_reorganizado = `${etapaSelecionada}.000.${novaNumeracaoFormatada}`;
 
                       // Grava o registro no array
                       registros_colados_reorganizados.push({
@@ -47284,7 +47349,7 @@ function adicionarRegistrosNaLinhaRecortados(linha) {
                       // });
 
 
-
+                      contador_servico_subetapa++;
                       if (recebe_ultimo_nivel_ultimo_servico > 0) {
                         recebe_ultimo_nivel_ultimo_servico++;
                       }
@@ -47344,7 +47409,8 @@ function adicionarRegistrosNaLinhaRecortados(linha) {
                           // }
                           //estava sendo usado nos niveis 1,2 e aqui
                         } else {
-                          recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
+                          // recebe_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
+                          recebe_nivel_orcamento_servico = nivelAtual + 1;
                         }
 
 
