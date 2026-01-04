@@ -408,7 +408,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else if ($processo_orcamento === "excluir_orcamentos_originais_apos_recortar") {
         $valores_orcamentos_originais = $_POST["valores_orcamentos_recortados_excluir"];
 
-        $resultado_excluir_orcamentos_originais_apos_recortar = $orcamento_controladora->excluirRegistrosOriginaisAoAposRecortar($valores_orcamentos_originais);
+        $recebe_controle_registro_reserva = $_POST["controle_registro_reserva"];
+
+        $recebe_booleano_controle_registro_reserva = filter_var($recebe_controle_registro_reserva, FILTER_VALIDATE_BOOLEAN);
+
+        $resultado_excluir_orcamentos_originais_apos_recortar = $orcamento_controladora->excluirRegistrosOriginaisAoAposRecortar($recebe_booleano_controle_registro_reserva,$valores_orcamentos_originais);
 
         echo json_encode($resultado_excluir_orcamentos_originais_apos_recortar);
     }

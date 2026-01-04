@@ -371,8 +371,9 @@ class OrcamentoControladora
         return $this->orcamento->buscarOrcamentosAposCopiarReajustar();
     }
 
-    public function excluirRegistrosOriginaisAoAposRecortar($recebe_valores_recortados_orcamentos)
+    public function excluirRegistrosOriginaisAoAposRecortar(bool $recebe_booleano_controle_registro_reserva,$recebe_valores_recortados_orcamentos)
     {
+        $this->orcamento->setGravacao_Registros_Reserva($recebe_booleano_controle_registro_reserva);
         $this->orcamento->setRegistros_Copiados_Recortados($recebe_valores_recortados_orcamentos);
         return $this->orcamento->excluirRegistrosOriginaisAoAposRecortar();
     }

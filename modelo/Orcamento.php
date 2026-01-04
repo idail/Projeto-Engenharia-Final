@@ -2540,10 +2540,13 @@ ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva;
                 $registros_filhos = $registros[$i]['registros_filhos'];
 
                 // 1️⃣ Verificar se existe na tabela controle_registro_reserva
-                $sqlControle = "SELECT COUNT(*) AS total
-                                FROM controle_registro_reserva
-                                WHERE codigo_obra_registro_reserva = :codigo_obra
-                                  AND nome_unidade_construtiva_registro_reserva = :nome_unidade_construtiva";
+                // $sqlControle = "SELECT COUNT(*) AS total
+                //                 FROM controle_registro_reserva
+                //                 WHERE codigo_obra_registro_reserva = :codigo_obra
+                //                   AND nome_unidade_construtiva_registro_reserva = :nome_unidade_construtiva";
+
+                $sqlControle = "select controle_registro_reserva from controle_registro_reserva where codigo_obra_registro_reserva = :codigo_obra
+                                   AND nome_unidade_construtiva_registro_reserva = :nome_unidade_construtiva";
                 $stmtControle = Conexao::Obtem()->prepare($sqlControle);
                 $stmtControle->bindValue(':codigo_obra', $registro_pai['codigo_obra']);
                 $stmtControle->bindValue(':nome_unidade_construtiva', $registro_pai['nome_unidade_construtiva']);
@@ -2551,7 +2554,7 @@ ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva;
                 $resultadoControle = $stmtControle->fetch(PDO::FETCH_ASSOC);
 
                 // 2️⃣ Definir tabela e colunas dinamicamente
-                if ($resultadoControle['total'] > 0) {
+                if ($resultadoControle['controle_registro_reserva'] > 0) {
                     $tabela = 'orcamento_reserva';
                     $this->setVerifica_Nome_Tabela_Orcamento($tabela);
                     $coluna = [
@@ -2586,6 +2589,7 @@ ORDER BY nivel_orcamento_reserva, referencia_orcamento_reserva;
                         'preco_total_orcamento' => 'preco_total_orcamento',
                         'codigo_servicos' => 'codigo_servicos_composicao_orcamento',
                         'registro_colado' => 'registro_colado_orcamento',
+                        'codigo_pai' => 'codigo_pai_colado_orcamento',
                         'codigo_usuario' => 'codigo_usuario_orcamento',
                     ];
                 }
@@ -3105,18 +3109,33 @@ ORDER BY o.codigo_orcamento ASC
 
     public function excluirRegistrosOriginaisAoAposRecortar()
     {
-        if ($this->getVerifica_Nome_Tabela_Orcamento() === "orcamento") {
-            $tabela = "orcamento";
-            $nivel = "nivel_orcamento";
-            $referencia = "referencia_orcamento";
-            $codigo = "codigo_orcamento";
-            $codigo_pai = "codigo_pai_colado_orcamento";
-        } else {
+        // if ($this->getVerifica_Nome_Tabela_Orcamento() === "orcamento") {
+        //     $tabela = "orcamento";
+        //     $nivel = "nivel_orcamento";
+        //     $referencia = "referencia_orcamento";
+        //     $codigo = "codigo_orcamento";
+        //     $codigo_pai = "codigo_pai_colado_orcamento";
+        // } else {
+        //     $tabela = "orcamento_reserva";
+        //     $nivel = "nivel_orcamento_reserva";
+        //     $referencia = "referencia_orcamento_reserva";
+        //     $codigo = "codigo_orcamento_reserva";
+        //     $codigo_pai = "codigo_pai_colado_orcamento_reserva";
+        // }
+
+        if($this->getGravacao_Registros_Reserva())
+        {
             $tabela = "orcamento_reserva";
             $nivel = "nivel_orcamento_reserva";
             $referencia = "referencia_orcamento_reserva";
             $codigo = "codigo_orcamento_reserva";
             $codigo_pai = "codigo_pai_colado_orcamento_reserva";
+        }else{
+            $tabela = "orcamento";
+            $nivel = "nivel_orcamento";
+            $referencia = "referencia_orcamento";
+            $codigo = "codigo_orcamento";
+            $codigo_pai = "codigo_pai_colado_orcamento";
         }
 
         try {
