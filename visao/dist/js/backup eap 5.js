@@ -1315,3 +1315,64 @@ async function monta_nivel_etapa() {
                 // } else {
 
                 // }
+
+                // if (recebe_ultimo_nivel_ultimo_servico > 0) {
+                      //   recebe_nivel_orcamento_servico = recebe_ultimo_nivel_ultimo_servico + 1;
+
+                      //   contador_incremental_servico++; // 👈 incrementa a cada novo item
+
+                      //   recebe_nivel_etapa_subetapa_orcamento_recortado = recebe_referencia_orcamento_recortado.substring(11, 13);
+                      //   recebe_nivel_etapa_subetapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 10);
+
+                      //   novaNumeracaoFormatada = String(contador_incremental_servico).padStart(3, "0");
+
+                      //   // recebe_novo_servico_orcamento_reorganizado =
+                      //   //   recebe_nivel_etapa_subetapa_orcamento_selecionado + ".000." + recebe_nivel_etapa_subetapa_orcamento_recortado + novaNumeracaoFormatada;
+
+                      //   recebe_novo_servico_orcamento_reorganizado =
+                      //     recebe_nivel_etapa_subetapa_orcamento_selecionado + ".000.000." + novaNumeracaoFormatada;
+                      // } else {
+                      //   recebe_nivel_orcamento_servico = registrosRecortados[orcamento].nivel_orcamento;
+                      //   recebe_nivel_etapa_subetapa_orcamento_recortado = recebe_referencia_orcamento_recortado.substring(13, 14);
+                      //   recebe_nivel_etapa_subetapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 2);
+                      //   recebe_novo_servico_orcamento_reorganizado = recebe_nivel_etapa_subetapa_orcamento_selecionado + ".000.000.00" + contador_servico_celula_construtiva;
+                      // }
+
+
+                      // if (recebe_ultimo_nivel_ultimo_servico > 0) {
+                      //   recebe_nivel_orcamento_servico = recebe_ultimo_nivel_ultimo_servico + 1;
+
+                      //   recebe_ultimo_numero_ultima_referencia_servico = recebe_ultimo_referencia_ultimo_servico.substring(13, 14);
+                      //   recebe_ultimo_numero_ultima_referencia_servico++;
+
+                      //   recebe_nivel_etapa_subetapa_orcamento_recortado = recebe_referencia_orcamento_recortado.substring(13, 14);
+                      //   recebe_nivel_etapa_subetapa_orcamento_selecionado = retorno_referencia_orcamento.referencia.substring(0, 2);
+                      //   recebe_novo_servico_orcamento_reorganizado = recebe_nivel_etapa_subetapa_orcamento_selecionado + ".000.000.00" + recebe_nivel_etapa_subetapa_orcamento_recortado;
+                      // } else {
+
+                      // }
+
+                      // if (registrosRecortados[orcamento].nivel_orcamento < recebe_maior_nivel_registros_recortados) {
+                      //   // recebe_novo_nivel_orcamento_servico = retorno_referencia_orcamento.nivel + 1;
+                      //   // recebe_novo_nivel_orcamento_servico = recebe_maior_nivel_registros_recortados + 1;
+                      //   recebe_novo_nivel_orcamento_servico = recebe_nivel_ultimo_servico_selecionado_antes_do_item_selecionado_recortar.nivel_orcamento_reserva + 1;
+                      //   recebe_nivel_orcamento_servico = recebe_novo_nivel_orcamento_servico;
+                      //   console.log(recebe_nivel_orcamento_servico);
+                      // } else {
+                      //   recebe_nivel_orcamento_servico = registrosRecortados[orcamento].nivel_orcamento;
+                      //   console.log(recebe_nivel_orcamento_servico);
+                      // }
+
+                      // if (recebe_verifica_registros_recortados_iguais) {
+                      //   recebe_nivel_orcamento_servico = registrosRecortados[orcamento].nivel_orcamento;
+                      // } else {
+                      //   if (registrosRecortados[orcamento].nivel_orcamento < recebe_maior_nivel_registros_recortados) {
+                      //     // recebe_novo_nivel_orcamento_servico = retorno_referencia_orcamento.nivel + 1;
+                      //     recebe_novo_nivel_orcamento_servico = recebe_maior_nivel_registros_recortados + 1;
+                      //     recebe_nivel_orcamento_servico = recebe_novo_nivel_orcamento_servico;
+                      //     console.log(recebe_nivel_orcamento_servico);
+                      //   }else{
+                      //     recebe_nivel_orcamento_servico = registrosRecortados[orcamento].nivel_orcamento;
+                      //     console.log(recebe_nivel_orcamento_servico);
+                      //   }
+                      // }
