@@ -3864,6 +3864,8 @@ let recebe_todos_registros_abaixo_celula_construtiva_selecionada;
 
 let recebe_todos_registros_abaixo_celula_construtiva_selecionada_orcamento_reserva;
 
+let recebe_servico_abaixo_subetapa;
+
 async function montaNivelReferenciasOrcamento(
   recebe_codigo_obra_orcamento,
   recebe_nivel_orcamento,
@@ -6082,6 +6084,42 @@ async function verifica_nivel_inicial_etapa_orcamento_reserva(valor_codigo_obra)
         processo_orcamento: "busca_contagem_referencia_inicial_nivel_etapa_orcamento_reserva",
         valor_nivel_orcamento_reserva: 2,
         valor_codigo_obra_orcamento_reserva: valor_codigo_obra,
+        valor_nome_unidade_construtiva_orcamento: recebe_nome_unidade_construtiva_geral,
+      },
+      success: function (retorno_referencia_nivel_inicial_etapa_orcamento) {
+        debugger;
+        console.log("Dados recebidos:", retorno_referencia_nivel_inicial_etapa_orcamento);
+        resolve(retorno_referencia_nivel_inicial_etapa_orcamento.referencia_orcamento_reserva); // Retorna os dados obtidos
+      },
+      error: function (xhr, status, error) {
+        console.error("Erro na requisição:", error);
+        reject(error); // Retorna erro caso a requisição falhe
+      },
+    });
+  });
+}
+
+async function executaBuscaServicosAbaixoSubetapa(recebe_referencia) {
+  try {
+    recebe_servico_abaixo_subetapa = await verifica_busca_servicos_abaixo_subetapa(
+      recebe_referencia
+    );
+    console.log("Resultado final:", recebe_servico_abaixo_subetapa);
+    // Agora você pode usar `resultado` normalmente
+  } catch (erro) {
+    console.error("Erro ao buscar referência:", erro);
+  }
+}
+
+async function verifica_busca_servicos_abaixo_subetapa(recebe_referencia) {
+  return new Promise((resolve, reject) => {
+    $.ajax({
+      url: "../../API/OrcamentoAPI.php",
+      type: "get",
+      dataType: "json",
+      data: {
+        processo_orcamento: "buscar_registros_filhos_orcamento_subetapa_selecionado",
+        valor_referencia_orcamento: recebe_referencia,
         valor_nome_unidade_construtiva_orcamento: recebe_nome_unidade_construtiva_geral,
       },
       success: function (retorno_referencia_nivel_inicial_etapa_orcamento) {
@@ -36316,6 +36354,25 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             await executaBuscaNivelEtapaOrcamentoReserva();
             await executarBuscaSubEtapa();
             await executarBuscaSubEtapaOrcamentoReserva();
+            await executaBuscaReferenciaServicoOrcamentoReserva(retorno_referencia_orcamento);
+
+            await executaBuscaServicosAbaixoSubetapa(recebe_subetapa_servico_orcamento);
+
+            console.log(recebe_referencia_nivel_orcamento);
+
+            console.log(recebe_referencia_nivel_celula_construtiva_orcamento_reserva);
+
+            console.log(recebe_etapa_servico_orcamento);
+
+            console.log(recebe_referencia_nivel_etapa_orcamento_reserva);
+
+            console.log(recebe_subetapa_servico_orcamento);
+
+            console.log(recebe_referencia_nivel_subetapa_orcamento_reserva);
+
+            console.log(recebe_referencia_servico_orcamento_reserva);
+
+            console.log(recebe_servico_abaixo_subetapa);
 
             // const referenciaAnterior = retorno_referencia_orcamento?.referencia || null;
 
@@ -36405,7 +36462,20 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             // ================================
             if (nivelAtualSelecionado === 'subetapa') {
 
-              const partes = recebe_referencia_nivel_subetapa_orcamento_reserva.split('.');
+              // const partes = recebe_referencia_nivel_subetapa_orcamento_reserva.split('.');
+
+              const referenciaBase =
+                recebe_referencia_nivel_subetapa_orcamento_reserva
+                ?? recebe_subetapa_servico_orcamento;
+
+              if (!referenciaBase) {
+                console.warn('Referência base não encontrada para subetapa/serviço');
+                return;
+              }
+
+              const partes = referenciaBase.split('.');
+
+
               celulaAtual = partes[0];
               etapaAtual = partes[1];
               subetapaAtual = partes[2];
@@ -36427,24 +36497,105 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
               etapaAtual = '000';
               subetapaAtual = '000';
 
-            } else {
-              // 🔥 NENHUM NÍVEL FOI SELECIONADO
-              // 👉 CONTINUA A PARTIR DO ÚLTIMO SERVIÇO
-
-              if (referenciaAnterior) {
-                const partes = referenciaAnterior.split('.');
-
-                if (partes.length === 4) {
-                  celulaAtual = partes[0];
-                  etapaAtual = partes[1];
-                  subetapaAtual = partes[2];
-                }
-              }
             }
+            // else {
+
+            //   // 🔥 NENHUM NÍVEL FOI SELECIONADO
+            //   // 👉 CONTINUA A PARTIR DO ÚLTIMO SERVIÇO
+
+            //   if (referenciaAnterior) {
+            //     const partes = referenciaAnterior.split('.');
+
+            //     if (partes.length === 4) {
+            //       celulaAtual = partes[0];
+            //       etapaAtual = partes[1];
+            //       subetapaAtual = partes[2];
+            //     }
+            //   }
+            // }
 
             // ================================
             // 2️⃣ INCREMENTO DO SERVIÇO
             // ================================
+            // if (referenciaAnterior) {
+            //   const partes = referenciaAnterior.split('.');
+
+            //   if (partes.length === 4) {
+            //     const mesmoContexto =
+            //       partes[0] === celulaAtual &&
+            //       partes[1] === etapaAtual &&
+            //       partes[2] === subetapaAtual;
+
+            //     if (mesmoContexto) {
+            //       const ultimoServico = parseInt(partes[3], 10);
+            //       if (!isNaN(ultimoServico)) {
+            //         numeroServico = ultimoServico + 1;
+            //       }
+            //     }
+            //   }
+            // }
+
+            // // ================================
+            // // 3️⃣ CÓDIGO FINAL
+            // // ================================
+            // const codigoServico = `${celulaAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
+            //   .toString()
+            //   .padStart(3, '0')}`;
+
+            // recebe_referencia_orcamento_valor_total = codigoServico;
+
+            // let celulaAtual = null;
+            // let etapaAtual = null;
+            // let subetapaAtual = null;
+            // let numeroServico = 1;
+
+            // ================================
+            // 1️⃣ DEFINIR CONTEXTO ATUAL
+            // ================================
+
+            function getMaiorReferenciaEtapa(lista) {
+              if (!Array.isArray(lista) || lista.length === 0) return null;
+
+              return lista
+                .map(i => i.referencia)
+                .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+                .pop();
+            }
+
+
+            // 🔹 CÉLULA CONSTRUTIVA
+            const refCelula =
+              recebe_referencia_nivel_celula_construtiva_orcamento_reserva ||
+              recebe_referencia_nivel_orcamento;
+
+            if (refCelula) {
+              celulaAtual = refCelula.split('.')[0];
+            }
+
+            // 🔹 ETAPA (ÚNICO ARRAY)
+            let refEtapa =
+              recebe_referencia_nivel_etapa_orcamento_reserva ||
+              getMaiorReferenciaEtapa(recebe_etapa_servico_orcamento);
+
+            if (refEtapa) {
+              const partes = refEtapa.split('.');
+              etapaAtual = partes[1];
+            }
+
+            // 🔹 SUBETAPA
+            const refSubetapa =
+              recebe_referencia_nivel_subetapa_orcamento_reserva ||
+              recebe_subetapa_servico_orcamento;
+
+            if (refSubetapa) {
+              const partes = refSubetapa.split('.');
+              subetapaAtual = partes[2];
+            }
+
+            // ================================
+            // 2️⃣ VERIFICAR SE INCREMENTA
+            // ================================
+
             if (referenciaAnterior) {
               const partes = referenciaAnterior.split('.');
 
@@ -36466,11 +36617,13 @@ function monta_servico_orcamento(recebe_codigo_obra, event) {
             // ================================
             // 3️⃣ CÓDIGO FINAL
             // ================================
+
             const codigoServico = `${celulaAtual}.${etapaAtual}.${subetapaAtual}.${numeroServico
               .toString()
               .padStart(3, '0')}`;
 
             recebe_referencia_orcamento_valor_total = codigoServico;
+
 
 
 
